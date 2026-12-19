@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 416" role="img" aria-labelledby="title">
+  <title id="title">Nomad Programmer — Gonbo Rangjon at sunrise</title>
+  <style>
+    .ink{fill:#063237}.paper{fill:#fff1d2}.gold{fill:#ffa12d}
+    #shell{animation:stamp .42s ease-out both;transform-origin:200px 208px}
+    #sky{animation:rise .65s .27s both}
+    #ridge{animation:ink .74s .09s ease-in-out both;stroke-dasharray:1}
+    #rock{animation:appear .36s .53s both}
+    #pass{animation:road .5s .69s both}
+    #ride{animation:arrive .46s 1.15s both}
+    #nomad,#programmer{animation:lift .36s .86s both}
+    #programmer{animation-delay:.96s}
+    @keyframes stamp{from{opacity:0;transform:scale(.86) rotate(-6deg)}}
+    @keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    @keyframes rise{from{transform:translateY(107px);opacity:0}}
+    @keyframes appear{from{opacity:0}}
+    @keyframes road{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+    @keyframes lift{from{opacity:0;transform:translateY(16px)}}
+    @keyframes arrive{from{opacity:0;transform:translateX(-72px)}}
+    #still:target ~ * * ,#still:target ~ *{animation:none}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <defs>
+    <path id="outline" d="M200 12A178 178 0 0 1 378 190V301Q378 325 357 336L216 401Q200 408 184 401L43 336Q22 325 22 301V190A178 178 0 0 1 200 12Z"/>
+    <clipPath id="window"><path d="M39 226V190a161 161 0 0 1 322 0v36Z"/></clipPath>
+    <path id="peak" pathLength="1" d="M27 199 81 169 109 174 140 142 153 113 162 106 172 80 184 73 191 55 197 56 203 44 214 57 223 60 230 78 237 73 244 93 271 111 281 141 307 168 321 162 373 191"/>
+    <path id="fir" fill="#063237" d="M0 0-10 24H-6L-15 39H-9L-19 56H19L9 39H15L6 24H10Z"/>
+  </defs>
+  <g id="still"/>
+  <g id="shell">
+    <use href="#outline" class="ink" stroke="#fff1d2" stroke-width="11"/>
+    <g clip-path="url(#window)">
+      <path class="paper" d="M30 24h340v205H30z"/>
+      <g id="sky">
+        <circle fill="#ef592c" cx="280" cy="126" r="38"/>
+        <path class="gold" d="M31 148H370v52H31zM62 122h40q15-20 29 0h17v5H62z"/>
+        <path class="paper" d="M294 129h65v5h-75z"/>
+      </g>
+      <g id="rock">
+        <use href="#peak" class="ink"/>
+        <path class="ink" d="M26 198 143 168 270 157 373 190V230H26Z"/>
+        <path class="paper" d="M201 54 189 88 178 93 169 122 129 170 164 146 184 118 179 139 204 99 197 103 204 76 218 91 211 65ZM221 78 238 118 259 144 245 109 236 95 235 100ZM208 106 195 135 173 160 199 144 208 124 235 163Z"/>
+        <path fill="#387174" d="M253 113 278 155 304 176 275 162ZM91 187 138 164 127 179Z"/>
+        <use href="#fir" x="64" y="141"/><use href="#fir" transform="translate(90 158) scale(.74)"/>
+        <use href="#fir" transform="translate(338 139) scale(1.12)"/>
+      </g>
+      <use id="ridge" href="#peak" pathLength="1" fill="none" stroke="#063237" stroke-width="5" stroke-linejoin="round"/>
+      <g id="pass" class="paper">
+        <path d="M202 165C258 175 117 181 172 193S275 206 234 226H131C258 204 127 205 145 188S228 176 202 165Z"/>
+      </g>
+    </g>
+    <g transform="translate(41 237)"><g id="nomad" class="gold" fill-rule="evenodd">
+      <path d="M0 58V0H16L40 31V0H56V58H40L16 27V58Z"/>
+      <path d="M92 0A29 29 0 1 0 92 58A29 29 0 1 0 92 0M92 15A12 14 0 1 0 92 43A12 14 0 1 0 92 15"/>
+      <path d="M128 58V0H146L161 25 176 0H194V58H178V26L162 50H160L144 26V58Z"/>
+      <path d="M199 58 221 0H241L263 58H245L242 48H220L217 58ZM224 35H238L231 15Z"/>
+      <path d="M268 0H291C332 0 332 58 291 58H268ZM285 15V43H291C310 43 310 15 291 15Z"/>
+    </g>
+    </g><g id="programmer" class="paper">
+      <text x="200" y="326" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold" letter-spacing="3.5" textLength="230" lengthAdjust="spacingAndGlyphs">PROGRAMMER</text>
+      <path d="m74 307-14 10 14 10M326 307l14 10-14 10" fill="none" stroke="#ffa12d" stroke-width="4"/>
+    </g>
+    <g transform="translate(24 46) scale(.88)"><g id="ride" class="paper">
+      <g fill="none" stroke="#fff1d2" stroke-width="5">
+        <circle cx="175" cy="365" r="11"/><circle cx="226" cy="365" r="13"/>
+        <path d="m175 365 24-4 12-18 15 22m-16-21-7-9" stroke-linejoin="round"/>
+      </g>
+      <path d="M160 339h23v14h-23zM181 343l13 2 6-6h10l5 8-12 19h-12l-7-16h-3zM211 332l6 1 4 11 11 3-17 2Z"/>
+      <path class="gold" d="M189 347h19l-6 7h-9z"/>
+    </g></g>
+  </g>
+</svg>
+
+

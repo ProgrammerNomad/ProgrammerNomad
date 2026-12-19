@@ -1,0 +1,125 @@
+.intro {
+  --x: 50vw;
+  --y: 50dvh;
+  --signal: #ffa12d;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  color: var(--paper);
+  background: radial-gradient(
+    ellipse at center,
+    #113739 0%,
+    #081b1c 46%,
+    #060f10 95%
+  );
+}
+:global([data-theme="light"]) .intro {
+  background: radial-gradient(ellipse, #fff8e6, #e7ddc7);
+  --signal: #993b17;
+}
+:global(html[data-expedition]) .intro,
+.intro[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+}
+.intro::backdrop {
+  background: transparent;
+}
+:global(html):has(.intro[open]) {
+  overflow: hidden;
+}
+.intro button {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  right: 5vw;
+  padding: 14px;
+  font: 12px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  cursor: pointer;
+  color: var(--signal);
+}
+.intro button:focus-visible {
+  outline: 1px solid;
+}
+.dial {
+  position: relative;
+  width: min(63vw, 49dvh, 380px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.dial img {
+  width: 100%;
+  height: auto;
+}
+.dial::before,
+.dial::after {
+  content: "";
+  position: absolute;
+  inset: -19%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    currentColor 0 0.28deg,
+    transparent 0.28deg 3deg
+  );
+  mask: radial-gradient(closest-side, transparent 97%, black 97.5%);
+  opacity: 0.35;
+  animation: bearing 1.8s ease-out both;
+}
+.dial::after {
+  background: repeating-conic-gradient(
+    var(--signal) 0 0.5deg,
+    transparent 0.5deg 30deg
+  );
+  mask: radial-gradient(closest-side, transparent 93%, black 93.5%);
+  opacity: 1;
+}
+.intro[data-exit] {
+  animation: openPass 0.72s cubic-bezier(0.67, 0, 0.23, 1) forwards;
+}
+.intro[data-exit] .dial {
+  animation: fold 0.42s ease-in forwards;
+}
+@keyframes bearing {
+  from {
+    transform: rotate(-36deg) scale(0.75);
+    opacity: 0;
+  }
+}
+@keyframes fold {
+  to {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+}
+@property --expedition-radius {
+  syntax: "<length>";
+  initial-value: 0px;
+  inherits: false;
+}
+.intro[data-exit] {
+  mask-image: radial-gradient(
+    circle at var(--x) var(--y),
+    transparent var(--expedition-radius),
+    black calc(var(--expedition-radius) + 2px)
+  );
+}
+@keyframes openPass {
+  from {
+    --expedition-radius: 0px;
+  }
+  to {
+    --expedition-radius: 150vmax;
+    opacity: 0;
+  }
+}

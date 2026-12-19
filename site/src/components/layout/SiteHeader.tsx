@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { PRIMARY_NAV } from "@/lib/navigation";
 import { HEADER_COORDINATES } from "@/lib/seo/site-config";
 import { ThemeToggle } from "./ThemeToggle";
+import styles from "./Peak.module.css";
 
 export function SiteHeader({ children }: { children?: React.ReactNode }) {
   const pathname = usePathname();
@@ -42,9 +43,17 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           aria-label="Nomad Programmer home"
           className="group -my-1 flex items-center gap-3 rounded-sm py-1 font-mono uppercase tracking-[0.25em] text-paper transition hover:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
         >
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-lime shadow-[0_0_8px_#b5ff43]" />
-          </span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 48 48"
+            className={cn(styles.peak, "size-7 shrink-0 sm:size-9")}
+          >
+            <circle cx="24" cy="24" r="23" fill="#fff1d2" />
+            <circle className={styles.sun} cx="33" cy="17" r="6" fill="#ef592c" />
+            <path fill="#063237" d="M3 33 14 23 19 13 22 12 24 6 29 16 34 21 38 28 45 33A23 23 0 0 1 3 33" />
+            <path fill="#fff1d2" d="m24 12-1 7-7 9 7-5 2-6 5 5Z" />
+            <path className={styles.road} fill="#fff1d2" d="M24 28c8 2-10 4-3 7s9 5 3 10h-8c15-8-4-7 1-12s10-3 7-5" />
+          </svg>
           <div className="flex flex-col gap-0.5">
             <span className="text-xs font-semibold">Nomad Programmer</span>
             <span className="hidden text-[10px] tracking-widest text-paper/45 group-hover:text-lime sm:block">

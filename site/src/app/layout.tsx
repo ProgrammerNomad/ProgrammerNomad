@@ -12,8 +12,16 @@ import "./atlas.css";
 import "./v3.css";
 import { GlobalSearch } from "@/components/layout/GlobalSearch";
 import { getSearchIndex } from "@/lib/content/search-index";
+import { ExpeditionIntro } from "@/components/home/ExpeditionIntro";
 
-const themeBootstrap = `try { var storedTheme = localStorage.getItem("nomad-programmer-theme"); document.documentElement.dataset.theme = storedTheme === "light" ? "light" : "dark"; } catch (_) {}`;
+const themeBootstrap = `try { var storedTheme = localStorage.getItem("nomad-programmer-theme"); document.documentElement.dataset.theme = storedTheme === "light" ? "light" : "dark"; } catch (_) {}
+try {
+  if (location.pathname === "/" && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      (!sessionStorage.getItem("nomad-expedition-v2") || new URLSearchParams(location.search).has("intro"))) {
+    document.documentElement.dataset.expedition = "start";
+    setTimeout(function () { delete document.documentElement.dataset.expedition; }, 4200);
+  }
+} catch (_) {}`;
 
 const display = Syne({
   subsets: ["latin"],
@@ -46,6 +54,7 @@ export default async function RootLayout({
         <Script id="theme-bootstrap" strategy="beforeInteractive">
           {themeBootstrap}
         </Script>
+        <ExpeditionIntro />
         <BackgroundAmbient />
         <div className="relative z-10">
           <PersonJsonLd />
