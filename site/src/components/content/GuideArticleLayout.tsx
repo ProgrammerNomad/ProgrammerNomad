@@ -9,7 +9,7 @@ import type { RelatedArticle } from "@/lib/content/related";
 import type { TocItem } from "@/lib/content/toc";
 import type { ReactNode } from "react";
 import type { BaseFrontmatter } from "@/lib/validation/schemas";
-import { cn } from "@/lib/utils";
+
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArticleFlow } from "./ArticleFlow";
 
@@ -58,45 +58,54 @@ export function GuideArticleLayout({
             { label: entry.title },
           ]}
         />
-        <div className="reading-heading">
-          <MetaLabel>{metaParts.join(" · ")}</MetaLabel>
-          {entry.tags.length > 0 ? (
-            <p className="mt-3 flex flex-wrap gap-2">
-              {entry.tags.slice(0, 3).map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded border border-paper/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-paper/60"
-                >
-                  {tag}
-                </span>
-              ))}
+        <div
+          className={
+            showCover ? "grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]" : ""
+          }
+        >
+          <div className="reading-heading min-w-0 [overflow-wrap:anywhere]">
+            <MetaLabel>{metaParts.join(" · ")}</MetaLabel>
+            {entry.tags.length > 0 ? (
+              <p className="mt-3 flex flex-wrap gap-2">
+                {entry.tags.slice(0, 3).map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded border border-paper/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-paper/60"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </p>
+            ) : null}
+            <h1 className="mt-4 font-display text-4xl font-semibold md:text-5xl">
+              {entry.title}
+            </h1>
+            <p className="mt-4 max-w-prose text-lg text-paper/70">
+              {entry.summary}
             </p>
+            <div className="mt-6">
+              <ShareButtons title={entry.title} path={path} />
+            </div>
+          </div>
+
+          {showCover ? (
+            <div className="relative aspect-[16/10] overflow-hidden border border-paper/10">
+              <Image
+                src={entry.cover!}
+                alt=""
+                fill
+                className={
+                  entry.cover?.endsWith(".svg")
+                    ? "object-contain"
+                    : "object-cover"
+                }
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                priority
+              />
+            </div>
           ) : null}
-          <h1 className="mt-4 font-display text-4xl font-semibold md:text-5xl">
-            {entry.title}
-          </h1>
-          <p className="mt-4 max-w-prose text-lg text-paper/70">
-            {entry.summary}
-          </p>
-          <div className="mt-6">
-            <ShareButtons title={entry.title} path={path} />
-          </div>
         </div>
-
-        {showCover ? (
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden border border-paper/10">
-            <Image
-              src={entry.cover!}
-              alt=""
-              fill
-              className="object-cover"
-              sizes="(max-width: 1152px) 100vw, 1152px"
-              priority
-            />
-          </div>
-        ) : null}
-
-        <div className={cn("article-columns", showCover ? "mt-12" : "mt-12")}>
+        <div className="article-columns mt-12">
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <TableOfContents items={toc} />
           </aside>

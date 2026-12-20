@@ -6,6 +6,8 @@ import { shouldAllowIndexing, siteUrl } from "@/lib/env";
 import { fetchChannelVideos } from "@/lib/youtube/rss";
 import type { WorkFrontmatter } from "@/lib/validation/schemas";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!shouldAllowIndexing()) return [];
 

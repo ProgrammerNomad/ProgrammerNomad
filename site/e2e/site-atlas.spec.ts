@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 const routes = [
   "/work",
-  "/work/jodkit",
+  "/work/laracorekit",
   "/work/indian-railway-station-search",
   "/field-notes",
   "/field-notes/madhmaheshwar",
@@ -116,7 +116,7 @@ test("global search keyboard, filters, no-results and focus restoration", async 
   const dialog = page.getByRole("dialog", { name: "Find your next path." });
   await expect(dialog).toBeVisible();
   await dialog.getByRole("searchbox").fill("Laravel");
-  await expect(dialog.getByRole("link", { name: /JodKit/ })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /^LaraCoreKit\b/i })).toBeVisible();
   await dialog.getByRole("button", { name: "Journeys", exact: true }).click();
   await expect(dialog.getByText(/No paths found/)).toBeVisible();
   await dialog.getByRole("button", { name: "Clear search" }).click();
@@ -131,17 +131,17 @@ test("project filters, direct repositories and conceptual diagram selection", as
 }) => {
   await page.goto("/work");
   await page.getByRole("button", { name: "IoT", exact: true }).click();
-  await expect(page.getByText("1 projects in view")).toBeVisible();
+  await expect(page.getByText("2 projects in view")).toBeVisible();
   await page.getByLabel("Find a tool").fill("does not exist");
   await expect(page.getByText("No projects match this search.")).toBeVisible();
   await page.getByRole("button", { name: "Reset filters" }).click();
   await expect(
     page.getByRole("link", { name: /BreakGuard/ }).first(),
-  ).toHaveAttribute("href", /github.com/);
-  await page.goto("/work/jodkit");
-  await page.getByRole("button", { name: /Billing hooks/ }).click();
+  ).toHaveAttribute("href", "/work/breakguard");
+  await page.goto("/work/laracorekit");
+  await page.getByRole("button", { name: /Testing defaults/ }).click();
   await expect(page.locator("#capability-detail")).toContainText(
-    "Billing hooks are packaged",
+    "Testing defaults form part",
   );
 });
 

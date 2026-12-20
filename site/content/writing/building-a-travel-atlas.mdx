@@ -85,7 +85,7 @@ The first pair lands in the same bucket. The much closer second pair falls on op
 
 ## A place name has another job
 
-There is a related problem in [CountryKit](https://github.com/ProgrammerNomad/CountryKit), my open-source collection of country data. When a form needs to display a country and store its code, the reader and the program need different things from the same record. The reader wants a familiar name. The program wants an identifier that survives a change in wording.
+There is a related problem in a collection of country data. When a form needs to display a country and store its code, the reader and the program need different things from the same record. The reader wants a familiar name. The program wants an identifier that survives a change in wording.
 
 I'd use that distinction again if this atlas grew down to street level. Give each place a permanent ID, store the display label separately and make each visit point to the ID. Correcting a coordinate would then move a marker without changing its address. Today the rounded key still does both jobs, so editing coordinates deserves a link check.
 

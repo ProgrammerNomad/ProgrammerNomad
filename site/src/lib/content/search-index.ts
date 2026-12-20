@@ -6,8 +6,7 @@ import type { WorkFrontmatter } from "@/lib/validation/schemas";
 import type { SearchRecord } from "@/lib/search";
 
 export async function getSearchIndex(): Promise<SearchRecord[]> {
-  const [work, travel, writing, destinations] = await Promise.all([
-    getAllEntries<WorkFrontmatter>("work"),
+  const [travel, writing, destinations] = await Promise.all([
     getAllEntries("field-notes"),
     getAllEntries("writing"),
     getTravelDestinations(),
@@ -19,13 +18,6 @@ export async function getSearchIndex(): Promise<SearchRecord[]> {
       kind: "Pages",
       summary: "Explore Nomad Programmer",
       tags: [],
-    })),
-    ...work.map(({ frontmatter: f }) => ({
-      title: f.title,
-      href: f.detailPage ? `/work/${f.slug}` : f.repoUrl,
-      kind: "Projects",
-      summary: f.summary,
-      tags: f.tech,
     })),
     ...travel.map(({ frontmatter: f }) => ({
       title: f.title,
@@ -49,4 +41,15 @@ export async function getSearchIndex(): Promise<SearchRecord[]> {
       tags: [],
     })),
   ];
+}
+
+export async function projectSearchRecords(): Promise<SearchRecord[]> {
+  const entries = await getAllEntries<WorkFrontmatter>("work");
+  return entries.map(({ frontmatter: f }) => ({
+    title: f.title,
+    href: f.detailPage ? "/work/" + f.slug : f.repoUrl,
+    kind: "Projects",
+    summary: f.summary,
+    tags: f.tech,
+  }));
 }

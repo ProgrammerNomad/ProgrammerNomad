@@ -7,8 +7,8 @@ import { parseEntries } from "./youtube/rss";
 describe("atlas search", () => {
   const records = [
     {
-      title: "JodKit",
-      href: "/work/jodkit",
+      title: "LaraCoreKit",
+      href: "/work/laracorekit",
       kind: "Projects",
       summary: "Laravel modules",
       tags: ["PHP"],

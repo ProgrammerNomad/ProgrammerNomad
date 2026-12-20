@@ -168,14 +168,6 @@
     "fork": false
   },
   {
-    "name": "greeznet_be_test",
-    "url": "https://github.com/ProgrammerNomad/greeznet_be_test",
-    "description": "",
-    "language": "JavaScript",
-    "license": "",
-    "fork": false
-  },
-  {
     "name": "In-App-Purchase-logic",
     "url": "https://github.com/ProgrammerNomad/In-App-Purchase-logic",
     "description": "A framework-independent blueprint for Android, iOS, and backend in-app purchases. Use it to design subscriptions, permanent unlocks, consumable balances, purchase restoration, account ownership, and operational recovery in a new project.",
@@ -213,14 +205,6 @@
     "description": "",
     "language": "HTML",
     "license": "Apache-2.0",
-    "fork": false
-  },
-  {
-    "name": "jekyll-test",
-    "url": "https://github.com/ProgrammerNomad/jekyll-test",
-    "description": "",
-    "language": "CSS",
-    "license": "",
     "fork": false
   },
   {
@@ -413,14 +397,6 @@
     "description": "Nomad Alarm is a free, open-source, offline-first Flutter app for commuters and travelers. Set a destination, choose how far before arrival you want to be alerted, and the app monitors GPS in the background - even with the screen off - so you never miss your stop.",
     "language": "Dart",
     "license": "MIT",
-    "fork": false
-  },
-  {
-    "name": "nomad-progragrammer-test-npm",
-    "url": "https://github.com/ProgrammerNomad/nomad-progragrammer-test-npm",
-    "description": "",
-    "language": "JavaScript",
-    "license": "",
     "fork": false
   },
   {
@@ -640,14 +616,6 @@
     "fork": false
   },
   {
-    "name": "strapi-test",
-    "url": "https://github.com/ProgrammerNomad/strapi-test",
-    "description": "",
-    "language": "JavaScript",
-    "license": "",
-    "fork": false
-  },
-  {
     "name": "taxi-scou-2",
     "url": "https://github.com/ProgrammerNomad/taxi-scou-2",
     "description": "",
@@ -661,22 +629,6 @@
     "description": "",
     "language": "TypeScript",
     "license": "MIT",
-    "fork": false
-  },
-  {
-    "name": "test",
-    "url": "https://github.com/ProgrammerNomad/test",
-    "description": "",
-    "language": "",
-    "license": "",
-    "fork": false
-  },
-  {
-    "name": "test-next--for-aryan",
-    "url": "https://github.com/ProgrammerNomad/test-next--for-aryan",
-    "description": "",
-    "language": "JavaScript",
-    "license": "",
     "fork": false
   },
   {
@@ -854,325 +806,5 @@
     "language": "Shell",
     "license": "GPL-2.0",
     "fork": false
-  },
-  {
-    "name": "AdoBot-IO",
-    "url": "https://github.com/ProgrammerNomad/AdoBot-IO",
-    "description": "AdoBot NodeJS Server with socket.io",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "aleksandrhovhannisyan.com",
-    "url": "https://github.com/ProgrammerNomad/aleksandrhovhannisyan.com",
-    "description": "My online resume and blog, developed with Jekyll, HTML5, SASS, and JavaScript. Built with a mobile-first responsive design.",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "beautiful-jekyll",
-    "url": "https://github.com/ProgrammerNomad/beautiful-jekyll",
-    "description": "✨ Build a beautiful and simple website in literally minutes. Demo at https://beautifuljekyll.com",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "bootstrap",
-    "url": "https://github.com/ProgrammerNomad/bootstrap",
-    "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "Bubble-Twist",
-    "url": "https://github.com/ProgrammerNomad/Bubble-Twist",
-    "description": "A bubble shooter game made with Flutter and Flame",
-    "language": "Dart",
-    "license": "GPL-3.0",
-    "fork": true
-  },
-  {
-    "name": "cashfree-whmcs",
-    "url": "https://github.com/ProgrammerNomad/cashfree-whmcs",
-    "description": "",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "codespaces-quickstart",
-    "url": "https://github.com/ProgrammerNomad/codespaces-quickstart",
-    "description": "Get started with Rasa Pro in the browser using GitHub Codespaces",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "Dash-UI",
-    "url": "https://github.com/ProgrammerNomad/Dash-UI",
-    "description": "Bootstrap 5 Admin & Dashboard Template - Dash-UI. Dash UI Kit a free and open source components and templates kit fully coded with Bootstrap 5.",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "debian-server-tools",
-    "url": "https://github.com/ProgrammerNomad/debian-server-tools",
-    "description": "Tools and living docs 🧬 for Debian-based servers",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "fancy-product-designer",
-    "url": "https://github.com/ProgrammerNomad/fancy-product-designer",
-    "description": "Fancy Product Designer for developers in pure VanillaJS",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "forty-jekyll-theme",
-    "url": "https://github.com/ProgrammerNomad/forty-jekyll-theme",
-    "description": "A Jekyll version of the \"Forty\" theme by HTML5 UP.",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "gatsby-theme-portfolio",
-    "url": "https://github.com/ProgrammerNomad/gatsby-theme-portfolio",
-    "description": "Gatsby theme portfolio",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "InstagramUnfollowers",
-    "url": "https://github.com/ProgrammerNomad/InstagramUnfollowers",
-    "description": "Check if people follows you back on Instagram.",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "jekyll",
-    "url": "https://github.com/ProgrammerNomad/jekyll",
-    "description": "Jekyll is a blog-aware, static site generator in Ruby",
-    "language": "Ruby",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "jekyll-netlify-boilerplate",
-    "url": "https://github.com/ProgrammerNomad/jekyll-netlify-boilerplate",
-    "description": "A simple Jekyll template for creating a fast, static website on Netlify",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "jekyll-netlify-cms",
-    "url": "https://github.com/ProgrammerNomad/jekyll-netlify-cms",
-    "description": "A starter template for Jekyll and netlify CMS",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "jekyll-tutorial-with-netlify-cms",
-    "url": "https://github.com/ProgrammerNomad/jekyll-tutorial-with-netlify-cms",
-    "description": "the blog you get if you follow the step by step tutorial in the official Jekyll docs with Netlify CMS added",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "Library-Detector-for-Chrome",
-    "url": "https://github.com/ProgrammerNomad/Library-Detector-for-Chrome",
-    "description": "🔍  Extension that detects which JavaScript libraries are running on a page",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "linguist",
-    "url": "https://github.com/ProgrammerNomad/linguist",
-    "description": "Language Savant. If your repository's language is being reported incorrectly, send us a pull request!",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "lscache-laravel",
-    "url": "https://github.com/ProgrammerNomad/lscache-laravel",
-    "description": "LSCache for Laravel framework",
-    "language": "PHP",
-    "license": "GPL-3.0",
-    "fork": true
-  },
-  {
-    "name": "m1-mobile-login",
-    "url": "https://github.com/ProgrammerNomad/m1-mobile-login",
-    "description": "Magento 1.x Username Module to support username in the customer account",
-    "language": "",
-    "license": "OSL-3.0",
-    "fork": true
-  },
-  {
-    "name": "minima",
-    "url": "https://github.com/ProgrammerNomad/minima",
-    "description": "Minima is a one-size-fits-all Jekyll theme for writers.",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "mstore-api",
-    "url": "https://github.com/ProgrammerNomad/mstore-api",
-    "description": "The Wordpress plugin support for the API integration for Fluxstore, Mstore product",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "netdns2",
-    "url": "https://github.com/ProgrammerNomad/netdns2",
-    "description": "Native PHP DNS Resolver and Updater",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "next.js",
-    "url": "https://github.com/ProgrammerNomad/next.js",
-    "description": "The React Framework",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "Paytm_WHMCS_Kit",
-    "url": "https://github.com/ProgrammerNomad/Paytm_WHMCS_Kit",
-    "description": "",
-    "language": "PHP",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "photocraft",
-    "url": "https://github.com/ProgrammerNomad/photocraft",
-    "description": "PhotoCraft: An open-source, photo editor written by scratch in pure Rust",
-    "language": "Rust",
-    "license": "Apache-2.0",
-    "fork": true
-  },
-  {
-    "name": "powerline-shell",
-    "url": "https://github.com/ProgrammerNomad/powerline-shell",
-    "description": "A beautiful and useful prompt for your shell",
-    "language": "Python",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "PUM-WHMCS-7.xx",
-    "url": "https://github.com/ProgrammerNomad/PUM-WHMCS-7.xx",
-    "description": "",
-    "language": "PHP",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "react-stripe-menu",
-    "url": "https://github.com/ProgrammerNomad/react-stripe-menu",
-    "description": "A clone of Stripe's animated menu using React, Styled Components and React-Flip-Toolkit",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "snipcart-jekyll",
-    "url": "https://github.com/ProgrammerNomad/snipcart-jekyll",
-    "description": "Demo for a Snipcart powered e-commerce store built with Jekyll",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "stanford-rc.github.io",
-    "url": "https://github.com/ProgrammerNomad/stanford-rc.github.io",
-    "description": "Stanford Research Computing Center Documentation Portal",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "thunderbird-desktop",
-    "url": "https://github.com/ProgrammerNomad/thunderbird-desktop",
-    "description": "The official repository for the Thunderbird desktop email client.",
-    "language": "",
-    "license": "",
-    "fork": true
-  },
-  {
-    "name": "uAssets",
-    "url": "https://github.com/ProgrammerNomad/uAssets",
-    "description": "Resources for uBlock Origin, uMatrix: static filter lists, ready-to-use rulesets, etc.",
-    "language": "",
-    "license": "GPL-3.0",
-    "fork": true
-  },
-  {
-    "name": "uBlock",
-    "url": "https://github.com/ProgrammerNomad/uBlock",
-    "description": "uBlock Origin - An efficient blocker for Chromium and Firefox. Fast and lean.",
-    "language": "JavaScript",
-    "license": "GPL-3.0",
-    "fork": true
-  },
-  {
-    "name": "wappalyzer",
-    "url": "https://github.com/ProgrammerNomad/wappalyzer",
-    "description": "The last commit of Wappalyzer before it went private",
-    "language": "",
-    "license": "GPL-3.0",
-    "fork": true
-  },
-  {
-    "name": "whoiser",
-    "url": "https://github.com/ProgrammerNomad/whoiser",
-    "description": "🌍 Easy to use WHOIS info for domains, TLDs and IPs",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "winget-pkgs",
-    "url": "https://github.com/ProgrammerNomad/winget-pkgs",
-    "description": "The Microsoft community Windows Package Manager manifest repository",
-    "language": "",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "wpress-extract2",
-    "url": "https://github.com/ProgrammerNomad/wpress-extract2",
-    "description": "wpress-extract2 is a command-line tool designed to extract files from .wpress archives created by the All-in-One WP Migration WordPress plugin. This improved version builds upon the original wpress-extract, offering enhanced error handling, optimized performance, and a more user-friendly experience.",
-    "language": "JavaScript",
-    "license": "MIT",
-    "fork": true
-  },
-  {
-    "name": "zpanelx",
-    "url": "https://github.com/ProgrammerNomad/zpanelx",
-    "description": "ZPanel is a web hosting control panel written in PHP for Windows and *NIX host OS's.",
-    "language": "PHP",
-    "license": "",
-    "fork": true
   }
 ]

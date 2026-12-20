@@ -31,11 +31,7 @@ export async function getRelatedArticles(
   ];
 
   return candidates
-    .filter(
-      (e) =>
-        e.slug !== slug &&
-        e.tags.some((t) => tags.includes(t)),
-    )
+    .filter((e) => e.slug !== slug && e.tags.some((t) => tags.includes(t)))
     .slice(0, limit)
     .map((e) => ({ href: e.href, title: e.title }));
 }

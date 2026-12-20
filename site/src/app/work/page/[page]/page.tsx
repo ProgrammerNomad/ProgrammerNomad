@@ -25,14 +25,7 @@ export async function generateMetadata({
   );
 }
 
-export async function generateStaticParams() {
-  const entries = await getAllEntries<WorkFrontmatter>("work");
-  const pages = totalPages(entries.length);
-  if (pages <= 1) return [];
-  return Array.from({ length: pages - 1 }, (_, i) => ({
-    page: String(i + 2),
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export default async function WorkPaginatedPage({
   params,
@@ -41,7 +34,9 @@ export default async function WorkPaginatedPage({
 }) {
   const { page: pageParam } = await params;
   const page = Number(pageParam);
-  const entries = await getAllEntries<WorkFrontmatter>("work");
+  const entries = (await getAllEntries<WorkFrontmatter>("work")).filter(
+    (e) => !e.frontmatter.directoryOnly,
+  );
   const pages = totalPages(entries.length);
 
   if (!Number.isInteger(page) || page < 2 || page > pages) notFound();

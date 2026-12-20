@@ -1,5 +1,11 @@
+import { cache } from "react";
+import { getPublishedSlugs } from "./loader";
 import Image from "next/image";
-import { AtlasLens, OfflineLab, PangiEdit } from "@/components/content/FieldExperiments";
+import {
+  AtlasLens,
+  OfflineLab,
+  PangiEdit,
+} from "@/components/content/FieldExperiments";
 import { getTravelDestinations } from "@/lib/travel/merge-places";
 import { getPosterPaths } from "@/components/hero/poster-paths";
 import Link from "next/link";
@@ -228,7 +234,13 @@ export function ArchitectureDiagram({
 
 type AnchorProps = ComponentPropsWithoutRef<"a">;
 
-function MdxLink({ href, children, ...rest }: AnchorProps) {
+const publicSlugs = cache(async () => new Set(await getPublishedSlugs("work")));
+async function MdxLink({ href, children, ...rest }: AnchorProps) {
+  if (
+    href?.startsWith("/work/") &&
+    !(await publicSlugs()).has(href.split("/")[2])
+  )
+    return <>another project</>;
   const isExternal = href?.startsWith("http");
   if (isExternal) {
     return (
@@ -277,7 +289,13 @@ export const mdxComponents = {
   OfflineLab,
   async AtlasExplorer() {
     const center = { lat: 26, lng: 78 };
-    return <AtlasLens places={await getTravelDestinations()} paths={getPosterPaths(center)} center={center} />;
+    return (
+      <AtlasLens
+        places={await getTravelDestinations()}
+        paths={getPosterPaths(center)}
+        center={center}
+      />
+    );
   },
   Callout,
   Figure,

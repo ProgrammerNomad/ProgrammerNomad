@@ -16,7 +16,7 @@ test("draft work slug returns 404", async ({ request }) => {
 });
 
 test("published work slug returns 200", async ({ request }) => {
-  const res = await request.get("/work/jodkit");
+  const res = await request.get("/work/laracorekit");
   expect(res.status()).toBe(200);
 });
 
@@ -28,4 +28,13 @@ test("keyboard focus visible on skip link target", async ({ page }) => {
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
+});
+
+test("unavailable project stays out of the public site", async ({ request }) => {
+  expect((await request.get("/work/jodkit")).status()).toBe(404);
+  for (const path of ["/work", "/about", "/sitemap.xml"]) {
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+    expect(await response.text()).not.toMatch(/jodkit/i);
+  }
 });

@@ -4,23 +4,6 @@ export const projectDiagrams: Record<
   string,
   { label: string; detail: string }[]
 > = {
-  jodkit: [
-    {
-      label: "Authentication",
-      detail:
-        "Reusable authentication modules in an opinionated Laravel starter kit.",
-    },
-    {
-      label: "Billing hooks",
-      detail:
-        "Billing hooks are packaged alongside the modules; integration details remain in the repository.",
-    },
-    {
-      label: "Admin patterns",
-      detail:
-        "Shared admin patterns and modular service providers capture repeated scaffolding decisions.",
-    },
-  ],
   laracorekit: [
     {
       label: "Module boundaries",

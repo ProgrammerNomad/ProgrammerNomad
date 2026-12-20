@@ -1,6 +1,8 @@
 import fs from "fs/promises";
 import path from "path";
 import matter from "gray-matter";
+import { visibleUrls } from "./visibility";
+import repos from "../../../content/github-repos.json";
 import fg from "fast-glob";
 import {
   collectionSchemas,
@@ -13,9 +15,7 @@ import {
 const contentRoot = path.join(process.cwd(), "content");
 
 export type ContentFrontmatter =
-  | BaseFrontmatter
-  | PageFrontmatter
-  | WorkFrontmatter;
+  BaseFrontmatter | PageFrontmatter | WorkFrontmatter;
 
 export type ContentEntry<T extends ContentFrontmatter = BaseFrontmatter> = {
   filePath: string;
@@ -23,11 +23,31 @@ export type ContentEntry<T extends ContentFrontmatter = BaseFrontmatter> = {
   frontmatter: T;
 };
 
+const publicUrls = new Set(
+  repos.filter((r) => r.fork === false).map((repo) => repo.url.toLowerCase()),
+);
+
+function isVisible(
+  live: ReadonlySet<string> | null,
+  collection: CollectionId,
+  entry: ContentEntry<ContentFrontmatter>,
+) {
+  if (!entry.frontmatter.published) return false;
+  if (collection !== "work") return true;
+  const work = entry.frontmatter as WorkFrontmatter;
+  const url = work.repoUrl?.toLowerCase();
+  return (
+    !work.repoUnavailable && publicUrls.has(url) && live?.has(url) === true
+  );
+}
+
 function schemaFor(collection: CollectionId) {
   return collectionSchemas[collection];
 }
 
-export async function getAllMdxPaths(collection: CollectionId): Promise<string[]> {
+export async function getAllMdxPaths(
+  collection: CollectionId,
+): Promise<string[]> {
   const dir = path.join(contentRoot, collection);
   try {
     await fs.access(dir);
@@ -74,18 +94,21 @@ async function readEntry<T extends ContentFrontmatter>(
   return parseEntry<T>(collection, filePath, raw, true);
 }
 
-export async function getAllEntries<T extends ContentFrontmatter = BaseFrontmatter>(
+export async function getAllEntries<
+  T extends ContentFrontmatter = BaseFrontmatter,
+>(
   collection: CollectionId,
   options: { includeDrafts?: boolean } = {},
 ): Promise<ContentEntry<T>[]> {
   const { includeDrafts = false } = options;
+  const live = collection === "work" ? await visibleUrls() : null;
   const paths = await getAllMdxPaths(collection);
   const entries: ContentEntry<T>[] = [];
 
   for (const filePath of paths) {
     const raw = await fs.readFile(filePath, "utf8");
     const entry = parseEntry<T>(collection, filePath, raw, false);
-    if (!includeDrafts && !entry.frontmatter.published) {
+    if (!includeDrafts && !isVisible(live, collection, entry)) {
       continue;
     }
     entries.push(entry);
@@ -98,14 +121,14 @@ export async function getAllEntries<T extends ContentFrontmatter = BaseFrontmatt
   );
 }
 
-export async function getEntryBySlug<T extends ContentFrontmatter = BaseFrontmatter>(
-  collection: CollectionId,
-  slug: string,
-): Promise<ContentEntry<T> | null> {
+export async function getEntryBySlug<
+  T extends ContentFrontmatter = BaseFrontmatter,
+>(collection: CollectionId, slug: string): Promise<ContentEntry<T> | null> {
+  const live = collection === "work" ? await visibleUrls() : null;
   const paths = await getAllMdxPaths(collection);
   for (const filePath of paths) {
     const entry = await readEntry<T>(collection, filePath);
-    if (entry.frontmatter.slug === slug) {
+    if (entry.frontmatter.slug === slug && isVisible(live, collection, entry)) {
       return entry;
     }
   }
@@ -150,8 +173,6 @@ export async function getEntriesByTag(
   return entries.filter((e) => e.frontmatter.tags.includes(tag));
 }
 
-export function isWorkFrontmatter(
-  fm: BaseFrontmatter,
-): fm is WorkFrontmatter {
+export function isWorkFrontmatter(fm: BaseFrontmatter): fm is WorkFrontmatter {
   return "role" in fm;
 }

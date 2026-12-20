@@ -13,8 +13,25 @@ export const metadata = indexPageMetadata(
   "/work",
 );
 
+export const dynamic = "force-dynamic";
+
 export default async function WorkIndexPage() {
-  const entries = await getAllEntries<WorkFrontmatter>("work");
+  const all = await getAllEntries<WorkFrontmatter>("work");
+  const entries = all.filter((e) => !e.frontmatter.directoryOnly);
+  const byUrl = new Map(
+    all
+      .filter((e) => e.frontmatter.detailPage)
+      .map(({ frontmatter: f }) => [f.repoUrl.toLowerCase(), f]),
+  );
+  const directory = repos.flatMap((repo) => {
+    const page = byUrl.get(repo.url.toLowerCase());
+    if (!page) return [];
+    return {
+      ...repo,
+      slug: page.slug,
+      description: page.summary || repo.description,
+    };
+  });
   const featuredOrder = [
     "shiprocket-woo-shipping",
     "indian-railway-station-search",
@@ -39,12 +56,25 @@ export default async function WorkIndexPage() {
         <p className="atlas-meta mt-8">
           {entries.length} selected projects / Web · Mobile · IoT
         </p>
-        <a href="#repositories" className="atlas-button mt-5">Browse all {repos.length} GitHub repositories ↓</a>
+        {directory.length > 0 && (
+          <a href="#repositories" className="atlas-button mt-5">
+            Browse all {directory.length} GitHub repositories ↓
+          </a>
+        )}
       </AtlasHeading>
-      <div className="mt-12">
-        <WorkFilterGrid entries={ordered.map((e) => e.frontmatter)} />
-      </div>
-      <RepositoryIndex />
+      {entries.length > 0 && (
+        <div className="mt-12">
+          <WorkFilterGrid entries={ordered.map((e) => e.frontmatter)} />
+        </div>
+      )}
+      {directory.length ? (
+        <RepositoryIndex repos={directory} />
+      ) : (
+        <p className="mt-12" role="status">
+          No verified public projects are available right now. Please check back
+          shortly.
+        </p>
+      )}
     </Container>
   );
 }

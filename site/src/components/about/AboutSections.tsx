@@ -26,7 +26,7 @@ export function Timeline({
   );
 }
 
-export function CompanyCards() {
+export function CompanyCards({ workPaths }: { workPaths: Set<string> }) {
   const companies = [
     {
       name: "Mobrilz",
@@ -35,9 +35,9 @@ export function CompanyCards() {
       blurb: "Product engineering and platform leadership.",
     },
     {
-      name: "JodKit",
+      name: "LaraCoreKit",
       role: "Open source",
-      href: "/work/jodkit",
+      href: "/work/laracorekit",
       blurb: "Modular Laravel starter kit for teams.",
     },
     {
@@ -46,7 +46,7 @@ export function CompanyCards() {
       href: "https://srapsware.com",
       blurb: "Software consultancy and delivery.",
     },
-  ];
+  ].filter((c) => !c.href.startsWith("/work/") || workPaths.has(c.href));
 
   return (
     <div className="grid gap-4 md:grid-cols-3">
@@ -79,12 +79,14 @@ export function CompanyCards() {
 }
 
 export function SkillsGrid({
+  workPaths,
   skills,
 }: {
+  workPaths: Set<string>;
   skills: { name: string; category: string }[];
 }) {
   const projects: Record<string, string> = {
-    Laravel: "/work/jodkit",
+    Laravel: "/work/laracorekit",
     "Next.js": "/work/indian-railway-station-search",
     Python: "/work/dashpix",
     TypeScript: "/work/likhaeditor",
@@ -101,7 +103,7 @@ export function SkillsGrid({
               .filter((s) => s.category === category)
               .map((s) => (
                 <li key={s.name}>
-                  {projects[s.name] ? (
+                  {workPaths.has(projects[s.name]) ? (
                     <Link href={projects[s.name]}>
                       {s.name} <span aria-hidden="true">↗</span>
                     </Link>

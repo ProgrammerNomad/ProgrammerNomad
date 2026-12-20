@@ -14,6 +14,8 @@ import { getTravelDestinations } from "@/lib/travel/merge-places";
 import { fetchChannelVideos } from "@/lib/youtube/rss";
 import type { WorkFrontmatter } from "@/lib/validation/schemas";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const [stats, work, fieldNotes, writing, videos, destinations] =
     await Promise.all([
@@ -29,7 +31,9 @@ export default async function HomePage() {
   const photoStory = travel.find(
     (e) => e.frontmatter.cover && !e.frontmatter.cover.includes("placeholder"),
   );
-  const dispatches = writing.filter((post) => post.frontmatter.featured).slice(0, 3);
+  const dispatches = writing
+    .filter((post) => post.frontmatter.featured)
+    .slice(0, 3);
 
   return (
     <div className={styles.home}>
@@ -39,26 +43,28 @@ export default async function HomePage() {
       </Container>
       <Container>
         <JourneyShelf destinations={destinations} />
-        <section className="editorial-section">
-          <div className="section-topline">
-            <div>
-              <p className="atlas-meta">01 / The software lab</p>
-              <h2>
-                Useful things.
-                <br />
-                Built in the open.
-              </h2>
+        {featured.length > 0 && (
+          <section className="editorial-section">
+            <div className="section-topline">
+              <div>
+                <p className="atlas-meta">01 / The software lab</p>
+                <h2>
+                  Useful things.
+                  <br />
+                  Built in the open.
+                </h2>
+              </div>
+              <Link className="atlas-button" href="/work">
+                All projects ↗
+              </Link>
             </div>
-            <Link className="atlas-button" href="/work">
-              All projects ↗
-            </Link>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {featured.map(({ frontmatter }) => (
-              <WorkProjectCard key={frontmatter.slug} entry={frontmatter} />
-            ))}
-          </div>
-        </section>
+            <div className="grid gap-6 md:grid-cols-3">
+              {featured.map(({ frontmatter }) => (
+                <WorkProjectCard key={frontmatter.slug} entry={frontmatter} />
+              ))}
+            </div>
+          </section>
+        )}
         <section className="editorial-section" data-section="travel">
           <div className="section-topline">
             <div>

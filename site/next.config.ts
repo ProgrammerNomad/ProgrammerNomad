@@ -4,6 +4,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Scope tracing to site/ (dual lockfiles at repo root + site); do not use repo parent on Netlify.
   outputFileTracingRoot: path.resolve(__dirname),
+  outputFileTracingIncludes: {
+    "/*": ["./content/**/*.mdx", "./content/about/*.json"],
+  },
   images: {
     dangerouslyAllowSVG: true,
     remotePatterns: [

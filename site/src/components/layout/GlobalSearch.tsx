@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Search, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { searchRecords, type SearchRecord } from "@/lib/search";
 
 export function GlobalSearch({ records }: { records: SearchRecord[] }) {
@@ -11,11 +11,27 @@ export function GlobalSearch({ records }: { records: SearchRecord[] }) {
   const returnFocus = useRef<HTMLElement | null>(null);
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("All");
-  const results = searchRecords(records, query, kind);
-  const open = () => {
+  const [projects, setProjects] = useState<SearchRecord[]>([]);
+  const results = searchRecords([...records, ...projects], query, kind);
+  const pending = useRef<AbortController | null>(null);
+  const open = useCallback(() => {
+    pending.current?.abort();
+    const controller = new AbortController();
+    pending.current = controller;
+    setProjects([]);
+    void fetch("/api/project-search", {
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows) => {
+        if (!controller.signal.aborted && Array.isArray(rows))
+          setProjects(rows);
+      })
+      .catch(() => {});
     returnFocus.current = document.activeElement as HTMLElement;
     dialog.current?.showModal();
-  };
+  }, []);
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -28,15 +44,12 @@ export function GlobalSearch({ records }: { records: SearchRecord[] }) {
           return;
         e.preventDefault();
         if (dialog.current?.open) dialog.current.close();
-        else {
-          returnFocus.current = document.activeElement as HTMLElement;
-          dialog.current?.showModal();
-        }
+        else open();
       }
     };
     document.addEventListener("keydown", handle);
     return () => document.removeEventListener("keydown", handle);
-  }, []);
+  }, [open]);
   return (
     <>
       <button

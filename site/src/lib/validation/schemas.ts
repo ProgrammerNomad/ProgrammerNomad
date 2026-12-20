@@ -33,6 +33,7 @@ export const geoSchema = z.object({
 export const workFrontmatterSchema = baseFrontmatterSchema.extend({
   role: z.string().optional(),
   repoUrl: z.string().url(),
+  directoryOnly: z.boolean().optional(),
   repoUnavailable: z.boolean().optional(),
   demoUrl: z.string().url().optional(),
   tech: z.array(z.string()).default([]),

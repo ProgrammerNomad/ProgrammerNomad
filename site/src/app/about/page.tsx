@@ -12,7 +12,7 @@ import {
 } from "@/components/about/AboutSections";
 import { LifeTimeline, type LifeEvent } from "@/components/about/LifeTimeline";
 import { AboutPortrait } from "@/components/about/AboutPortrait";
-import { getPageEntry } from "@/lib/content/loader";
+import { getPublishedSlugs, getPageEntry } from "@/lib/content/loader";
 import { renderMdx } from "@/lib/content/mdx";
 import { indexPageMetadata } from "@/lib/seo/metadata";
 
@@ -30,7 +30,12 @@ async function loadJson<T>(file: string): Promise<T> {
   return JSON.parse(raw) as T;
 }
 
+export const dynamic = "force-dynamic";
+
 export default async function AboutPage() {
+  const workPaths = new Set(
+    (await getPublishedSlugs("work")).map((slug) => "/work/" + slug),
+  );
   const page = await getPageEntry("about");
   if (!page) notFound();
   const body = await renderMdx(page.body);
@@ -121,14 +126,14 @@ export default async function AboutPage() {
           Companies & open source
         </h2>
         <div className="mt-8">
-          <CompanyCards />
+          <CompanyCards workPaths={workPaths} />
         </div>
       </section>
 
       <section className="mt-16">
         <h2 className="font-display text-2xl text-paper">Skills & stack</h2>
         <div className="mt-6">
-          <SkillsGrid skills={skills} />
+          <SkillsGrid workPaths={workPaths} skills={skills} />
         </div>
       </section>
 
