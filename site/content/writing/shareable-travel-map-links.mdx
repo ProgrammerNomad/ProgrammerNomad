@@ -1,0 +1,43 @@
+---
+title: "Build Shareable Travel Map Links With URLSearchParams"
+slug: "shareable-travel-map-links"
+summary: "Keep a selected destination in the URL, preserve other filters and test what happens when a visitor shares a link or presses Back."
+date: "2026-12-20"
+published: false
+tags: ["Engineering","Web"]
+cover: "/images/writing/shareable-travel-map-links.png"
+ogImage: "/images/writing/shareable-travel-map-links.png"
+---
+
+A reader finds a mountain photograph on a map and copies the address. Their friend opens the link and sees the entire country. The map remembered the selection in the browser, but the address never changed.
+
+## Choose what belongs in the address
+
+For a public travel journal, a stable story slug is usually enough. Keep precise private locations and temporary interface details out of the link. Decide which other filters should survive. In this example the visitor is already looking at photographs.
+
+```js
+const url = new URL("https://example.org/travel?view=photos");
+url.searchParams.set("place", "pangi-lahaul-2026");
+console.log(url.pathname + url.search);
+// /travel?view=photos&place=pangi-lahaul-2026
+```
+
+The [URLSearchParams set method](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/set) replaces the value for that key. Choosing another story therefore leaves a single selected place. The view remains intact.
+
+## Read the selection in one place
+
+When the page opens, look up the requested slug in the collection of published destinations. Pass that result to the marker, heading and story link. If the slug is missing or unknown, show an overview with a clear way to select a place.
+
+When someone explicitly chooses a new destination, use your router to navigate to the updated address. Moving the pointer across a marker shouldn't fill the browser's history with dozens of temporary choices.
+
+<Figure src="/images/writing/shareable-travel-map-links-guide.svg" alt="Restore a map view. Address - Read the place slug. Collection - Find a public story. Map - Select the marker. Panel - Show title and photo." caption="The marker and the panel should use the same selected record." width={840} height={560} />
+
+## Test the return journey
+
+1. Open the overview and select Pangi.
+2. Select a second destination.
+3. Press Back and check the selected marker, heading and photograph.
+4. Copy the address into a fresh tab. Confirm the same story opens.
+5. Remove the place parameter. The photo filter should remain.
+
+Try a similar exercise with the [travel atlas](/field-notes). The exact URL format can differ. The useful promise is that the person receiving a shared link can find what the sender meant.

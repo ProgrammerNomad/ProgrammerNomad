@@ -1,0 +1,43 @@
+---
+title: "How to Build a Travel Blog With Markdown and MDX"
+slug: "travel-blog-mdx"
+summary: "Design a travel post with a stable slug, a gallery and a draft flag, then check the links and metadata before publishing."
+date: "2026-12-20"
+published: false
+tags: ["Web","Writing"]
+cover: "/images/writing/travel-blog-mdx.png"
+ogImage: "/images/writing/travel-blog-mdx.png"
+---
+
+Start with a single trip. If publishing it means copying the title into a homepage card, a map popup and a sharing preview by hand, the next trip will multiply the maintenance. Give the story one source file and let each page read what it needs.
+
+## Keep the identity stable
+
+Here is a sample header for a project that reads YAML frontmatter. These fields are a site convention. Your loader decides what they mean.
+
+```yaml
+---
+title: "An evening beside the river"
+slug: "evening-river-walk"
+date: "2026-10-10"
+published: false
+summary: "A short walk told through three photographs."
+tags: ["Photography"]
+---
+```
+
+Give the story a permanent address based on the slug. If you improve the headline later, leave the address intact. Store the date of the visit separately when it differs from publication.
+
+## Choose where MDX helps
+
+Ordinary paragraphs and links work well for most of a journal. A reusable figure becomes useful when every photograph needs a caption and a consistent layout. This site's [Madhmaheshwar photo story](/writing/madhmaheshwar-trek-photo-guide) uses the same figure component more than once.
+
+Keep the image path, visual description and caption close to the paragraph they support. A photograph should survive a future redesign without requiring you to rebuild the surrounding page.
+
+<Figure src="/images/writing/travel-blog-mdx-guide.svg" alt="One source file. MDX header - Title and slug. Body - Story and figures. Public list - Published posts only. Outputs - Page and sitemap." caption="A single publication decision controls discovery." width={840} height={560} />
+
+## Publish through one filter
+
+Have the archive, individual page, search, map and sitemap use the same publication decision. Test a draft by looking for its exact title in the public search and opening its direct address. Check again when the entry is published.
+
+Before the second story, deliberately try a duplicate slug and a missing image in a local copy. The useful error names the file and the field you need to fix. See [the static-first architecture note](/writing/static-first-architecture) for how this portfolio approaches build-time checks.

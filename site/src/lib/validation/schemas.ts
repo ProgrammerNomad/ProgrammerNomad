@@ -12,6 +12,7 @@ export const baseFrontmatterSchema = z.object({
   tags: z.array(z.string()).default([]),
   cover: z.string().optional(),
   ogImage: z.string().optional(),
+  featured: z.boolean().optional(),
 });
 
 export const workCategorySchema = z.enum([
@@ -19,6 +20,8 @@ export const workCategorySchema = z.enum([
   "Python",
   "TypeScript",
   "IoT",
+  "Mobile",
+  "JavaScript",
 ]);
 
 export const geoSchema = z.object({

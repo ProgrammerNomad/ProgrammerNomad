@@ -1,0 +1,39 @@
+---
+title: "An Async Handoff Template for Remote Developers"
+slug: "async-handoff-template"
+summary: "Write a short end-of-day update that lets another developer reproduce a problem, make a decision and continue without a meeting."
+date: "2026-12-20"
+published: false
+tags: ["Remote Work","Engineering"]
+cover: "/images/writing/async-handoff-template.png"
+ogImage: "/images/writing/async-handoff-template.png"
+---
+
+“Almost done, please check” arrives just before the author boards a train. A reviewer opens the branch and finds two failing tests. Are those expected? Can they change the code? Which result is the author waiting for?
+
+A good handoff removes those questions while both people are still around.
+
+## Copy this into the issue
+
+- **Current state.** What works, and where can I see it?
+- **Reproduction.** Which input shows the remaining problem?
+- **Decision needed.** What can the next person decide without you?
+- **Owner and time.** Who agreed to take it, and when will you check back?
+
+Use links to the approved project workspace. Avoid copying customer records or private logs into the update.
+
+## A worked example
+
+“Trip filter preview is ready on the review branch. Select India, open any result, then use Back. The visible list returns to India but the dropdown reads All. The direct link test passes. The Back navigation test fails.
+
+“Please review the idea of reading both controls from the URL. I can implement it tomorrow. Priya agreed to review the behaviour by 10:00 UTC. Leave the change unmerged until the test passes.”
+
+Notice how little of the day's activity appears in that note. The reader needs the broken sequence and the boundaries of the request. The three approaches you discarded belong in a separate decision note if they matter.
+
+<Figure src="/images/writing/async-handoff-template-guide.svg" alt="A review in four lines. State - Preview ready. Trigger - Back after filtering. Decision - Use URL for both?. Owner - Priya by 10:00 UTC." caption="A sample handoff keeps the decision and its owner together." width={840} height={560} />
+
+## Close the handoff
+
+Give the reviewer a chance to accept before leaving. If nobody picks it up, mark it unassigned and follow your team's normal escalation process for urgent work.
+
+When you return, add the outcome to the original issue. Someone investigating the same defect next month should be able to follow the conversation from symptom to fix. For a practical implementation of the example, see [shareable travel filters](/writing/shareable-travel-map-links).

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560" font-family="Arial,sans-serif" fill="#fff7dd">
+  <rect width="840" height="560" rx="18" fill="#102629"/>
+  <text x="42" y="75" font-size="49" font-weight="bold">A ten-minute trial</text>
+  <path d="M42 110H798" stroke="#447071" stroke-width="2"/>
+  <g transform="translate(42 201.66666666666669)" font-size="36">
+    <text y="12" fill="#ffb077">01 to 03</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">Listen for gaps</text>
+  </g>
+  <g transform="translate(42 335)" font-size="36">
+    <text y="12" fill="#ffb077">04 to 07</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">Share small text</text>
+  </g>
+  <g transform="translate(42 468.3333333333333)" font-size="36">
+    <text y="12" fill="#ffb077">08 to 10</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">Leave and rejoin</text>
+  </g>
+</svg>

@@ -1,8 +1,8 @@
-# NomadProgrammer.in — Visual Experience Upgrade V3
+# NomadProgrammer.in - Visual Experience Upgrade V3
 
 Date: 15 October 2026  
 Status: proposed roadmap; implementation requires milestone approval  
-Repository baseline: `9ef1d12` — `Update about page layout and navigation with new index styling`
+Repository baseline: `9ef1d12` - `Update about page layout and navigation with new index styling`
 
 ## 1. Direction: more substance, not more effects
 
@@ -57,7 +57,7 @@ Publication counts use `published: true`, matching the content model; file exist
 
 All 16 local JPG files were readable by Sharp. A literal local-image-path scan found no missing production references; the only unmatched path was a test fixture. This does **not** prove images are correctly cropped, decoded in the browser or free of blank regions. Inspect those visually before declaring image defects.
 
-### Already implemented — refine, do not rebuild
+### Already implemented - refine, do not rebuild
 
 - `HomeOpening`, `HeroArt`, `HeroCanvas`, `HeroPoster`: distinctive opening, autoplay with pause controls, static fallback and About-linked signature.
 - `getTravelDestinations()` in `src/lib/travel/merge-places.ts`: used by both homepage and travel index. Grouping lives in `destinations.ts`.
@@ -94,7 +94,7 @@ Confirmed broken images or inaccessible controls found during baseline review ta
 
 ## 4. Shared design system: extend the existing one
 
-Keep the current fonts and palette. Lime should signal actions, selection and the brand signature—not decorate every border. Preserve readable warm-white body copy and quiet metadata. Use existing travel/technical accent distinctions sparingly.
+Keep the current fonts and palette. Lime should signal actions, selection and the brand signature-not decorate every border. Preserve readable warm-white body copy and quiet metadata. Use existing travel/technical accent distinctions sparingly.
 
 | Information | Existing foundation | V3 refinement |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ Do not extract a universal component just because two areas have a border. Reuse
 
 ## 5. Page-by-page experience plan
 
-### Homepage — an introduction with things worth opening
+### Homepage - an introduction with things worth opening
 
 **Keep:** headline, portrait/About link, Projects and Journeys as primary actions, existing renderer and static atlas.
 
@@ -120,11 +120,11 @@ Do not extract a universal component just because two areas have a border. Reuse
 
 Selection updates the panel; it should not unexpectedly navigate while someone uses arrow keys in a select. Explicit activation opens the story. A place with multiple visits should expose them rather than silently choosing an arbitrary one. A pin with no story remains a pin with a clear explanation.
 
-**Mobile:** copy and primary actions first; profile link next; globe and selector below. Keep native page scrolling over the globe. Journey cards stack or use ordinary scroll with obvious controls—no forced horizontal scroll sequence.
+**Mobile:** copy and primary actions first; profile link next; globe and selector below. Keep native page scrolling over the globe. Journey cards stack or use ordinary scroll with obvious controls-no forced horizontal scroll sequence.
 
 **Files:** `src/app/page.tsx`, `src/components/home/HomeOpening.tsx`, `HomeOpening.module.css`, `src/components/hero/HeroArt.tsx`; shared travel data only if required by the approved milestone. Do not rewrite `HeroCanvas` to add media panels.
 
-#### Globe geography refinement — V3-M2a
+#### Globe geography refinement - V3-M2a
 
 **Objective:** the globe reads clearly as Earth, with recognizable coastlines and restrained country borders, while destination markers remain the strongest interaction cue. Preserve the existing Three.js/React Three Fiber renderer, automatic rotation, pause controls and shared destination records.
 
@@ -151,11 +151,11 @@ Expected files: `src/components/hero/globe-utils.ts`, `HeroCanvas.tsx`, `HeroPos
 
 Acceptance: review India/South Asia, Africa, Europe, the Americas and the dateline at several orientations; check the selected pin against both the globe and travel map. Coastlines must remain recognizable at 320/360/390px, with no page overflow. Inspect rotating and paused states for flicker, incorrect hidden-side lines and marker overlap. Verify keyboard controls, reduced motion, missing/corrupt geography data, WebGL fallback, offscreen/tab-hidden pausing, delivered asset size and frame cost against the baseline. Report remaining simplification limits rather than claiming every border is precise. Capture desktop/mobile screenshots and stop for approval before V3-M2b.
 
-### Work index and project details — show the actual engineering
+### Work index and project details - show the actual engineering
 
 **Index:** retain filters and published/repository-only behavior. Give each featured project its own visual vocabulary:
 
-- Shiprocket: an explicitly labelled capability schematic—WooCommerce orders, PHP integration, labels/tracking. Do not imply unverified request order, queues or infrastructure.
+- Shiprocket: an explicitly labelled capability schematic-WooCommerce orders, PHP integration, labels/tracking. Do not imply unverified request order, queues or infrastructure.
 - Railway search: a name/code input-to-result concept, clearly labelled as an illustrative workflow until a genuine UI capture is available. Do not fabricate station data.
 - LikhaEditor: embed/edit/document-model capability composition; use a genuine editor screenshot when provided, never a mock screenshot passed off as the product.
 
@@ -165,7 +165,7 @@ Expand one project first. Include repository file/commit evidence for technical 
 
 **Files:** `src/components/work/ProjectVisual.tsx`, `WorkProjectCard.tsx`, `CapabilityDiagram.tsx`, `WorkFilterGrid.tsx`; `src/lib/content/project-diagrams.ts`; `src/app/work/page.tsx`, `src/app/work/[slug]/page.tsx`; the approved project’s `content/work/*.mdx`.
 
-### Travel index and journals — a connected, truthful atlas
+### Travel index and journals - a connected, truthful atlas
 
 Retain map and list alternatives. Add a photo-led view containing only destinations with real images; do not invent a photo for every pin. Keep selection and return links stable across views.
 
@@ -177,7 +177,7 @@ Globe orbital decoration and the footer route are brand motifs, not records of t
 
 **Files:** `src/components/travel/TravelAtlas.tsx`, `TravelMap.tsx`, `TravelMapSection.tsx`, `TravelStoryLayout.tsx`; `src/components/content/PhotoGallery.tsx`; `src/lib/travel/merge-places.ts`, `destinations.ts`, `story-presentation.ts`; `src/app/field-notes/page.tsx`, `[slug]/page.tsx`; approved field-note records and `content/travel/places.json`.
 
-### About — a documented personal story
+### About - a documented personal story
 
 Keep the current opening and portrait. Present the existing four milestones as a readable vertical chronology, with company/project links beside the relevant event. Expandable details are optional, not empty accordion shells. Confirm dates and claims before adding precision.
 
@@ -187,7 +187,7 @@ Group the six skills by their existing categories, with relevant project links w
 
 **Files:** `src/app/about/page.tsx`, `src/components/about/AboutSections.tsx`, `content/about/timeline.json`, `skills.json`, `content/pages/about.mdx` and scoped styles.
 
-### Writing, tags and archives — a useful notebook, not a padded library
+### Writing, tags and archives - a useful notebook, not a padded library
 
 Feature the one published essay strongly and keep field guides explicitly labelled as a separate collection. Introduce filters only when enough published content makes them useful. Do not publish the two draft essays to fill the page.
 
@@ -195,7 +195,7 @@ Refine reading width, heading rhythm, figure captions, table overflow and code c
 
 **Files:** `src/app/writing/page.tsx`, `[slug]/page.tsx`, `tags/[tag]/page.tsx`, `page/[page]/page.tsx`; `GuideArticleLayout.tsx`, `ReadingProgress.tsx`, `CodeBlockCopy.tsx`, `PostExtras.tsx`; approved writing MDX.
 
-### Videos and film details — curated viewing
+### Videos and film details - curated viewing
 
 Retain the featured release and actual thumbnails. Populate categories only after reviewing real video metadata and agreeing editorial groupings. Separate shorts from long-form films only when metadata supports that distinction; do not guess from a title or thumbnail alone.
 
@@ -203,7 +203,7 @@ Add explicit story links to matching film details. Plan durable metadata for cur
 
 **Files:** `src/app/videos/page.tsx`, `[videoId]/page.tsx`; `src/components/video/*`; `content/youtube/playlists.json`; `src/lib/youtube/rss.ts` only if a separately approved durability change is needed.
 
-### Gear — explain a working kit
+### Gear - explain a working kit
 
 Organize around coding, capture and editing. Existing category icons are sufficient until the user adds photos. Add practical “used for / limitations / related guide” text only from confirmed information. A small workflow can explain coding offline or moving from capture to editing, without asserting unsupported equipment connections.
 
@@ -211,7 +211,7 @@ Keep “owned,” “previously used” and “recommended” distinct. Generic 
 
 **Files:** `src/app/gear/page.tsx`, `content/gear/items.json`; relevant guide links. Introduce a gear component only when the richer approved record structure requires it.
 
-### Contact — clear, calm and reliable
+### Contact - clear, calm and reliable
 
 Preserve the lightweight form, real email route, inquiry selector and truthful submission feedback. Refine helper text by inquiry type without hiding essential fields. Review error announcements, CAPTCHA focus/recovery, native validation without JS and the narrow-screen keyboard experience.
 
@@ -252,7 +252,7 @@ The user will supply new images later. Their absence must not block accurate tex
 
 For each new asset, record source/owner, usage permission, associated story/project, intrinsic dimensions, alt text, caption, crop/focal point and review status. Preserve source originals. Do not send personal images to a generation service without a separate request.
 
-Proposed optional metadata should extend existing MDX/JSON and Zod schemas—not replace the content pipeline:
+Proposed optional metadata should extend existing MDX/JSON and Zod schemas-not replace the content pipeline:
 
 - Preview kind: screenshot, verified diagram, conceptual diagram or typographic fallback.
 - Project evidence: repository revision/file references, outcome source and date.
@@ -305,10 +305,10 @@ Before edits: verify Git status/commit, capture `/` and `/work` at desktop/mobil
 
 Expected edit set:
 
-- `src/components/work/ProjectVisual.tsx` — dispatch the three content-backed preview variants; preserve cover precedence and generic fallback for other projects.
-- Proposed `src/components/work/ProjectPreview.module.css` — isolated layouts and responsive styles; no broad `atlas.css` rewrite.
-- `src/lib/content/project-diagrams.ts` — only if existing capability labels need a reusable preview mapping; no new unsupported technical assertions.
-- `e2e/site-atlas.spec.ts` or a focused new `e2e/project-previews.spec.ts` — preview semantics, links and bounds.
+- `src/components/work/ProjectVisual.tsx` - dispatch the three content-backed preview variants; preserve cover precedence and generic fallback for other projects.
+- Proposed `src/components/work/ProjectPreview.module.css` - isolated layouts and responsive styles; no broad `atlas.css` rewrite.
+- `src/lib/content/project-diagrams.ts` - only if existing capability labels need a reusable preview mapping; no new unsupported technical assertions.
+- `e2e/site-atlas.spec.ts` or a focused new `e2e/project-previews.spec.ts` - preview semantics, links and bounds.
 
 `WorkProjectCard.tsx` should change only if its existing interface cannot accommodate the preview. No content publication, homepage reorder, renderer changes, new external assets, dependency additions or deployment edits. Because `ProjectVisual` is shared, explicitly review the three corresponding detail routes as well as the index/homepage.
 
@@ -361,6 +361,6 @@ Protect existing URLs, content publication decisions, root GitHub profile `READM
 
 ## 10. Completion criteria and next decision
 
-“V3 complete” requires accepted visual evidence for every page family, passing current checks, a clear asset handoff and no unresolved critical responsive/accessibility defects. Missing personal images or unverified outcomes must be listed as pending content—not described as finished and not replaced with fabricated material.
+“V3 complete” requires accepted visual evidence for every page family, passing current checks, a clear asset handoff and no unresolved critical responsive/accessibility defects. Missing personal images or unverified outcomes must be listed as pending content-not described as finished and not replaced with fabricated material.
 
 **Recommended approval:** V3-M0 baseline review, followed by the bounded V3-M1 featured-project preview task. Nothing in this roadmap authorizes immediate implementation. Keep the footer and established visual language; earn the next improvement through real content, specific visuals and careful review.

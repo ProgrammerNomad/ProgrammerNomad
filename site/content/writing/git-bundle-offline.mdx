@@ -1,0 +1,45 @@
+---
+title: "Git Bundle Tutorial: Move a Repository Without Internet"
+slug: "git-bundle-offline"
+summary: "Create an offline bundle of a local Git branch, verify it and clone a separate practice copy before a trip."
+date: "2026-12-20"
+published: false
+tags: ["Engineering","Developer Tools"]
+cover: "/images/writing/git-bundle-offline.png"
+ogImage: "/images/writing/git-bundle-offline.png"
+---
+
+A folder copied from an editor can miss the history behind a project. A Git bundle packages selected Git references and their reachable objects in one file. It is useful for moving an authorised project between your own machines when the second machine will be offline.
+
+## Try one branch first
+
+Use a small practice repository with a committed local main branch. Choose fresh names for the output file and destination directory. Run the commands from inside the original repository.
+
+```sh
+git status --short
+git rev-parse main
+git bundle create ../journal.bundle main
+git bundle verify ../journal.bundle
+git bundle list-heads ../journal.bundle
+```
+
+Save the identifier printed by the second command. If you see uncommitted changes in the first result, remember that they are outside the bundle. A new photograph sitting beside the article also stays behind unless it is part of the selected history.
+
+## Prove the copy works
+
+Clone the file into a new directory and compare the resulting commit with the original.
+
+```sh
+git clone -b main ../journal.bundle ../journal-check
+git -C ../journal-check rev-parse HEAD
+```
+
+Matching identifiers confirm the expected tip. Now open an article and run the ordinary preview. The clone can contain the right commit and still lack installed dependencies, external media or services required by the project.
+
+<Figure src="/images/writing/git-bundle-offline-guide.svg" alt="Verify the transfer. Original - Record main tip. Bundle - Check references. Clone - Compare HEAD. Preview - Open a real article." caption="Matching commit IDs are one step in a full rehearsal." width={840} height={560} />
+
+## Decide what should travel
+
+The selected history can include files removed from the current version. Use only repositories and storage approved for the trip. Don't distribute a bundle merely because the current folder looks suitable for publication.
+
+Keep the original until the second machine passes the checks. The [Git bundle documentation](https://git-scm.com/docs/git-bundle) also covers incremental bundles that depend on earlier commits. A complete single-branch example is easier to verify on a fresh machine. Pair it with an [offline coding rehearsal](/field-notes/offline-coding-travel).

@@ -35,7 +35,7 @@ export default async function WorkIndexPage() {
         description="Tools, libraries, and experiments. Explore what they do, how they fit together, and the source behind them."
       >
         <p className="atlas-meta mt-8">
-          {entries.length} projects / PHP · Python · TypeScript · IoT
+          {entries.length} projects / Web · Mobile · IoT
         </p>
       </AtlasHeading>
       <div className="mt-12">

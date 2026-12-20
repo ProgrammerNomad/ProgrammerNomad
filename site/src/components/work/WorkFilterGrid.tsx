@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { WorkFrontmatter } from "@/lib/validation/schemas";
 import { WorkProjectCard } from "@/components/work/WorkProjectCard";
 
-const FILTERS = ["All", "PHP", "Python", "TypeScript", "IoT"] as const;
+const FILTERS = ["All", "PHP", "Python", "TypeScript", "IoT", "Mobile", "JavaScript"] as const;
 
 export function WorkFilterGrid({ entries }: { entries: WorkFrontmatter[] }) {
   const [active, setActive] = useState<(typeof FILTERS)[number]>("All");

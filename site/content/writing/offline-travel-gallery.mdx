@@ -1,0 +1,77 @@
+---
+title: "Can you code in the Himalayas? Start with a missing lake"
+slug: "offline-travel-gallery"
+summary: "Take five photographs from my Madhmaheshwar trek, switch off a simulated connection and build a travel gallery that still makes sense when three files go missing."
+date: "2026-12-20"
+published: true
+featured: true
+tags: ["Engineering", "Travel"]
+cover: "/images/travel/madhmaheshwar/03.jpg"
+ogImage: "/images/travel/madhmaheshwar/03.jpg"
+---
+
+The most expensive mistake in an offline travel journal might be a perfectly good photograph with the wrong caption.
+
+Take my [Madhmaheshwar trek](/field-notes/madhmaheshwar). There are five pictures in that gallery. The temple is first. The meadow is second. The lake, with a cloud reflected so clearly that the sky appears to be under your feet, is fourth.
+
+Now imagine the connection drops after the temple and the lake have loaded. A careless bit of code removes the missing images, keeps the captions and labels the lake “Meadow”. Everything looks tidy. Nothing crashes. The journal is quietly lying to you.
+
+## Break the gallery
+
+Try the little model below. It starts with two local copies. Turn the connection on, save the village, then go offline again. Remove the lake. Watch what happens to the last slot.
+
+<OfflineLab />
+
+This is a simulation running inside the article. The switches change the example's state. They don't disconnect your device or save photographs for later. The five images come from the actual September trek. The network failure is an experiment you can repeat at your desk.
+
+The important result is that the village stays third, even when the meadow is missing. There's a little empty space where an image ought to be. That gap is useful information.
+
+## The bug in six lines
+
+Here's a small version you can run in a JavaScript console. A number stands in for each file. Only the first and fourth are available.
+
+```js
+const names = ["Temple", "Meadow", "Village", "Lake", "Slopes"];
+const files = [1, 2, 3, 4, 5];
+const local = new Set([1, 4]);
+const visible = files.filter((id) => local.has(id));
+const captions = visible.map((id, i) => [id, names[i]]);
+console.log(captions);
+```
+
+The second result pairs file 4 with Meadow. The filter changed the meaning of the index. You don't need a mountain, a flaky hotspot or a particularly unlucky moment to reproduce it.
+
+## Keep the photograph and its name together
+
+Build a record before asking whether the file is available. Run this after the first example.
+
+```js
+const shots = files.map((id, i) => ({ id, name: names[i] }));
+const cards = shots.map((shot) => ({
+  ...shot,
+  available: local.has(shot.id),
+}));
+console.table(cards);
+```
+
+Now the fourth row says Lake. You can render all five cards with placeholders or show only available records. In either case the caption travels with the ID. In a real journal I'd write the name and file into the same record at the start, which also removes the initial dependency on two lists having the same order.
+
+<Figure
+  src="/images/travel/madhmaheshwar/04.jpg"
+  alt="A still alpine lake reflects clouds and the silhouette of a person standing near the water"
+  caption="Frame 04. The thin figure on the bank has a second life in the water."
+/>
+
+## What an offline app owes you
+
+One of my open-source projects, [Nomad Alarm](https://github.com/ProgrammerNomad/Nomad-Alarm), asks a related question. A traveller chooses a destination and how far ahead they want an alert. The app uses background GPS to monitor the approach. The interesting design problem is deciding which information must already be on the device when the connection goes away.
+
+For this gallery I can answer that question very precisely. If the promise is “read the journal”, I need text, captions and the order of the photographs. If the promise is “see the lake”, I need the actual image bytes as well. A saved URL alone will give me a very accurate description of what I can't see.
+
+## A test before the next trip
+
+Pick a page of your own. Write down the one thing it should still do offline. Load it once, disconnect, close the tab and open it again. Then repeat with an image you never opened. Record the difference between what survived in an open tab and what survived a fresh start.
+
+That last check is where this particular demo ends. It doesn't install an offline copy of Nomad Programmer. Building the real storage layer would be the next project.
+
+So what part of this work could you do in the mountains? You could reproduce the caption bug, write both versions and check every row at a table with no signal. You'd still want a connected test for the first download. That's a much more useful division of the day than hoping for four bars at the lake.

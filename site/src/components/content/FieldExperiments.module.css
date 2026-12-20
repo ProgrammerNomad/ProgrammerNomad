@@ -1,0 +1,148 @@
+.panel {
+  margin: 2.5rem 0;
+  padding: clamp(12px, 3vw, 24px);
+  background: #101d1d;
+  color: #faf6e9;
+  border: 1px solid #46605a;
+  font:
+    1rem/1.6 var(--font-body),
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.panel b,
+.panel a {
+  color: #ceff6c;
+}
+.panel small {
+  display: block;
+  color: #c3d2cc;
+}
+.panel button,
+.panel select {
+  cursor: pointer;
+  background: #182b2b;
+  border: 1px solid #65837e;
+  color: inherit;
+  font:
+    0.88rem/1.5 var(--font-mono),
+    monospace;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.panel button[aria-pressed="true"] {
+  color: #102020;
+  background: #ceff6c;
+  border-color: #ceff6c;
+}
+.panel button[aria-pressed="true"] small {
+  color: #233;
+}
+.panel :is(button, select, a):focus-visible {
+  outline: 3px solid #ffa469;
+  outline-offset: 3px;
+}
+.panel select {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+}
+.controls,
+.strip,
+.gallery {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 1rem;
+}
+.viewer,
+.strip button,
+.gallery span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #050a0b;
+}
+.panel .viewer img,
+.panel .strip img,
+.panel .gallery img {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.viewer {
+  aspect-ratio: 1.32;
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0.75rem;
+}
+.strip button {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.55;
+  border-width: 3px;
+  padding: 0;
+}
+@media (max-width: 420px) {
+  .controls button {
+    flex: 1;
+    padding-inline: 4px;
+    font-size: .78rem;
+  }
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(105px, 100%), 1fr));
+  margin-top: 1rem;
+}
+.gallery button {
+  padding: 5px;
+}
+.gallery span {
+  aspect-ratio: 1.2;
+  margin-bottom: 6px;
+  color: #adc3b9;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.atlas svg {
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
+}
+.atlas a {
+  display: block;
+  text-decoration: underline;
+  margin: 0.6rem 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: develop 0.38s ease-out;
+  }
+  .pulse {
+    transform-origin: 0 0;
+    animation: locate 0.45s ease-out;
+  }
+}
+@keyframes develop {
+  from {
+    opacity: 0.5;
+    clip-path: inset(0 20% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@keyframes locate {
+  from {
+    transform: scale(2);
+    opacity: 0.25;
+  }
+}

@@ -13,7 +13,7 @@ import { indexPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = indexPageMetadata(
   "Writing – Nomad Programmer",
-  "Tech tutorials, architecture notes, and career tips by Shiv Singh.",
+  "Interactive travel stories, open-source projects and engineering notes from Shiv Singh, with photographs from the Indian Himalayas.",
   "/writing",
 );
 
@@ -34,9 +34,9 @@ export default async function WritingIndexPage() {
       />
       <nav className="reading-paths" aria-label="Choose a reading path">
         <a href="#engineering-notes">
-          <span className="atlas-meta">01 / Engineering</span>
-          <strong>Understand the decisions.</strong>
-          <span>Architecture, code and the reasoning behind them. ↘</span>
+          <span className="atlas-meta">01 / Writing</span>
+          <strong>Code and travel.</strong>
+          <span>Developer tutorials, remote work and trips across India. ↘</span>
         </a>
         <a href="#practical-guides">
           <span className="atlas-meta">02 / Out in the field</span>
@@ -48,8 +48,8 @@ export default async function WritingIndexPage() {
         <div className="writing-index-grid">
           <div>
             <p className="atlas-meta">
-              Engineering / {entries.length} published{" "}
-              {entries.length === 1 ? "essay" : "essays"}
+              Writing / {entries.length} published{" "}
+              {entries.length === 1 ? "article" : "articles"}
             </p>
             <p className="mt-4 text-paper/65 leading-relaxed">
               A quieter place to follow an idea all the way through.

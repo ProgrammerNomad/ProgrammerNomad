@@ -29,10 +29,7 @@ export default async function HomePage() {
   const photoStory = travel.find(
     (e) => e.frontmatter.cover && !e.frontmatter.cover.includes("placeholder"),
   );
-  const dispatches = [
-    ...writing,
-    ...fieldNotes.filter((e) => isFieldGuide(e.frontmatter)).slice(0, 2),
-  ];
+  const dispatches = writing.filter((post) => post.frontmatter.featured).slice(0, 3);
 
   return (
     <div className={styles.home}>
@@ -129,10 +126,10 @@ export default async function HomePage() {
               <Link
                 key={f.slug}
                 className="dispatch-link"
-                href={`/${writing.some((w) => w.frontmatter.slug === f.slug) ? "writing" : "field-notes"}/${f.slug}`}
+                href={`/writing/${f.slug}`}
               >
                 <span className="atlas-meta">
-                  {f.date} / {isFieldGuide(f) ? "Field guide" : "Engineering"}
+                  {f.date} / {f.tags[0] ?? "Writing"}
                 </span>
                 <h3>{f.title} ↗</h3>
                 <p className="text-sm leading-relaxed text-paper/65">

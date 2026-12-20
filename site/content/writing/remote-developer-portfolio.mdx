@@ -1,0 +1,34 @@
+---
+title: "A Developer Portfolio for Remote Jobs: What to Show"
+slug: "remote-developer-portfolio"
+summary: "Turn one small programming project into evidence of independent work with a reproducible example, a decision note and an honest limitation."
+date: "2026-12-20"
+published: false
+tags: ["Career","Engineering"]
+cover: "/images/writing/remote-developer-portfolio.png"
+ogImage: "/images/writing/remote-developer-portfolio.png"
+---
+
+Give a stranger five minutes with your portfolio. Could they explain a choice you made, run an example and tell you what remains unfinished? Those are useful signals for a remote team that may review your work while you're asleep.
+
+## Pick a problem small enough to demonstrate
+
+Take a station finder like [Indian Railway Station Search](/work/indian-railway-station-search). A portfolio exercise inspired by it could ask one question. How should search behave when somebody types only part of a station name?
+
+Create a tiny fictional dataset with two similar names and one unique code. Put those examples directly on the page. A visitor can now judge the result without knowing your data or installing the app.
+
+## Show a decision in motion
+
+Imagine the records are Hill Road, Hill Town and River End. A search for “hill” should show both matches. An exact station code could select just one. Explain why that distinction matters when a traveller is in a hurry.
+
+Include a test for a blank query. Does it return every row or show a prompt? Either can work. State the decision and show the corresponding output. One well-captioned image of that state is more informative than three angles of the same landing page.
+
+<Figure src="/images/writing/remote-developer-portfolio-guide.svg" alt="Search test cases. hill - Two nearby matches. Exact code - One station. Blank input - Prompt for a name." caption="Three example inputs for the fictional station finder." width={840} height={560} />
+
+## Leave a trail for the next developer
+
+Put the shortest setup path beside the repository link. List the runtime you tested, the command to run the example and one expected result. Ask a friend to follow it without a call.
+
+End with a limitation you can defend. For this exercise, “The sample covers English names and codes. I haven't tested transliteration” tells a reviewer exactly where the evidence ends.
+
+If your own part was the search component, name it. Credit collaborators for the data and interface. A precise account gives the interviewer a much better opening question.

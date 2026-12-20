@@ -18,7 +18,7 @@ export async function generateMetadata({
   if (!tag) return {};
   return indexPageMetadata(
     `${tag} – Writing`,
-    `Engineering notes tagged ${tag}.`,
+    `Explore Nomad Programmer articles and practical guides tagged ${tag}.`,
     `/writing/tags/${tagToParam(tag)}`,
   );
 }

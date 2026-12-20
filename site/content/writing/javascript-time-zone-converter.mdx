@@ -1,0 +1,47 @@
+---
+title: "Build a Time Zone Converter in JavaScript for Remote Teams"
+slug: "javascript-time-zone-converter"
+summary: "Use Intl.DateTimeFormat to show a dated meeting in India and London, including a test that catches a change of calendar day."
+date: "2026-12-20"
+published: false
+tags: ["Engineering","Remote Work"]
+cover: "/images/writing/javascript-time-zone-converter.png"
+ogImage: "/images/writing/javascript-time-zone-converter.png"
+---
+
+A travel dashboard needs to answer two questions. What time is the call where I am, and is it still the same day for the other person? A clock that only shows hours and minutes can get the second answer wrong even when the first is perfect.
+
+## Start with an instant
+
+Use a value with an explicit offset. The Z suffix below means UTC. Both labels refer to the same moment. Paste this example into a browser console.
+
+```js
+const meeting = new Date("2026-01-14T20:00:00Z");
+function label(zone) {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: zone,
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).format(meeting);
+}
+console.log(label("Asia/Kolkata"));
+console.log(label("Europe/London"));
+```
+
+The India label should show Thursday 15 January at 01:30. London should show Wednesday 14 January at 20:00. The precise punctuation can vary. Display the city beside each output so readers can identify it without guessing.
+
+## Test the easy mistake
+
+Change the month to July and run the snippet again. London's local hour moves with its summer clock while India's stays the same. A fixed addition based on the January result would now be wrong. The [Intl.DateTimeFormat options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat) explain how the named zone controls formatting.
+
+<Figure src="/images/writing/javascript-time-zone-converter-guide.svg" alt="One instant in January. UTC - Wed 14 at 20:00. London - Wed 14 at 20:00. Delhi - Thu 15 at 01:30." caption="The same meeting lands on two calendar dates." width={840} height={560} />
+
+## Know what this converter accepts
+
+The input is an already agreed moment. A form that accepts “9 am next Tuesday in London” needs a separate step to resolve that local time to an instant. Don't append Z to local input just to make the string parse.
+
+Keep both the date and time in the calendar invitation. Use the [overlap worksheet](/writing/remote-work-time-zones) to decide whether that late call needs to happen at all.

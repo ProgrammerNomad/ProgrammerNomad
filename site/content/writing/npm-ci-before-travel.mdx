@@ -1,0 +1,44 @@
+---
+title: "npm ci Before a Trip: Test a Fresh Project Setup"
+slug: "npm-ci-before-travel"
+summary: "Check a Node project in a disposable checkout, spot lockfile problems and find which steps still depend on the network."
+date: "2026-12-20"
+published: false
+tags: ["Developer Tools","Engineering"]
+cover: "/images/writing/npm-ci-before-travel.png"
+ogImage: "/images/writing/npm-ci-before-travel.png"
+---
+
+The project runs beautifully from the folder you've used for six months. Then you open a second checkout on a trip and discover a missing dependency. A rehearsal in a fresh directory can expose that difference while you still have a reliable connection.
+
+## Prepare a disposable checkout
+
+Choose a trusted project you maintain that uses npm and commits a package-lock.json. Read the project's setup notes and match the Node and npm versions used by the team. Work in a separate clone because npm ci removes the existing node_modules directory before installing.
+
+```sh
+node --version
+npm --version
+npm ci
+npm run
+```
+
+The last command lists available scripts. Choose the test and build scripts the project actually defines. For a project with standard names, try the following.
+
+```sh
+npm test
+npm run build
+```
+
+## Read a failed install carefully
+
+If the lockfile and package manifest disagree, npm ci exits instead of rewriting the lockfile. Check whether you opened the right directory and whether the repository expects specific install options. Follow the project's dependency update process while online. The [npm ci reference](https://docs.npmjs.com/cli/npm-ci/) explains the lockfile requirements and configuration.
+
+<Figure src="/images/writing/npm-ci-before-travel-guide.svg" alt="A clean install test. Online - Install from lockfile. Baseline - Run normal tests. Offline - Repeat a local test. Build - Note remote inputs." caption="Separate an installation problem from a network dependency." width={840} height={560} />
+
+## Run a second rehearsal
+
+With the dependencies installed, disconnect from the network and rerun a small local test. Then try the build. Record the first task that needs a remote resource. A font download, live content feed or integration test can make a perfectly installed application depend on connectivity.
+
+Keep the working checkout intact. A successful online install doesn't promise that you can reinstall everything from an empty directory later.
+
+For the trip, write two short lists. Put local tests and editing tasks on one, remote checks and publication on the other. The [offline development field guide](/field-notes/offline-coding-travel) covers how to choose work from those lists when connectivity changes.

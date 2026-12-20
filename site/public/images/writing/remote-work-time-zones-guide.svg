@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560" font-family="Arial,sans-serif" fill="#fff7dd">
+  <rect width="840" height="560" rx="18" fill="#102629"/>
+  <text x="42" y="75" font-size="49" font-weight="bold">Overlap in India time</text>
+  <path d="M42 110H798" stroke="#447071" stroke-width="2"/>
+  <g transform="translate(42 185)" font-size="36">
+    <text y="12" fill="#8ddaff">09:30</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">India starts</text>
+  </g>
+  <g transform="translate(42 285)" font-size="36">
+    <text y="12" fill="#8ddaff">13:30</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">Shared time starts</text>
+  </g>
+  <g transform="translate(42 385)" font-size="36">
+    <text y="12" fill="#8ddaff">14:00</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">Review until 15:00</text>
+  </g>
+  <g transform="translate(42 485)" font-size="36">
+    <text y="12" fill="#8ddaff">17:30</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">Shared time ends</text>
+  </g>
+</svg>

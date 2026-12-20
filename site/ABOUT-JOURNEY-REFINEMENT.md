@@ -1,4 +1,4 @@
-# About timeline — The Unfolding Journey
+# About timeline - The Unfolding Journey
 
 ## Why change it
 

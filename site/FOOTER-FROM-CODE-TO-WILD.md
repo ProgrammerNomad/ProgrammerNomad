@@ -1,4 +1,4 @@
-# Footer — From Code to Wild
+# Footer - From Code to Wild
 
 Local refinement of baseline commit `853ee8e`. Existing footer navigation, social/contact links and copyright are unchanged. No routes, content pipelines, dependencies or deployment configuration changed.
 

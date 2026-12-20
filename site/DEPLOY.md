@@ -34,7 +34,7 @@ Publish must **not** equal Base (`site`). If the UI has Publish = `site`, the pl
    |----------|---------|
    | `SITE_ENV` | `production` on main (optional if `CONTEXT=production`) |
    | `YOUTUBE_CHANNEL_ID` | Channel ID for RSS (defaults in code to @NomadProgrammer if unset) |
-   | `YOUTUBE_API_KEY` | **Recommended** — Data API fallback when RSS fails; also home video count |
+   | `YOUTUBE_API_KEY` | **Recommended** - Data API fallback when RSS fails; also home video count |
    | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Plausible analytics |
    | `NEWSLETTER_EMBED_URL` | iframe URL for contact page newsletter |
 
@@ -53,7 +53,7 @@ Publish must **not** equal Base (`site`). If the UI has Publish = `site`, the pl
    - Client POST: `POST /__forms.html` with `Content-Type: application/x-www-form-urlencoded` and body from `FormData` via [`src/lib/netlify-form.ts`](src/lib/netlify-form.ts) (not JSON).
    - Local `npm run dev` does not submit (`NETLIFY` unset); production uses `NETLIFY=true`.
 
-   **reCAPTCHA (Netlify-managed, default):** Per [spam filters](https://docs.netlify.com/manage/forms/spam-filters/) — `data-netlify-recaptcha="true"` on the form plus an empty widget `div` in the blueprint and live form. No Google keys in the repo; Netlify injects the widget on the published site.
+   **reCAPTCHA (Netlify-managed, default):** Per [spam filters](https://docs.netlify.com/manage/forms/spam-filters/) - `data-netlify-recaptcha="true"` on the form plus an empty widget `div` in the blueprint and live form. No Google keys in the repo; Netlify injects the widget on the published site.
 
    **reCAPTCHA (your own Google v2 keys, optional):** [Google reCAPTCHA Admin](https://www.google.com/admin/recaptcha) → Netlify env:
 

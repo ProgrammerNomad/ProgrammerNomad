@@ -1,0 +1,46 @@
+---
+title: "Git Worktree Tutorial: Handle a Fix Without Losing Your Place"
+slug: "git-worktree-travel"
+summary: "Create a second working directory for an urgent change while keeping unfinished work intact, then check and remove the extra worktree."
+date: "2026-12-20"
+published: false
+tags: ["Engineering","Developer Tools"]
+cover: "/images/writing/git-worktree-travel.png"
+ogImage: "/images/writing/git-worktree-travel.png"
+---
+
+You're halfway through rewriting a gallery when a teammate asks for a small correction to a published article. You want the correction based on the existing main branch and the half-finished gallery left exactly where it is. A linked Git worktree gives each job its own directory.
+
+## Check your starting point
+
+Use a practice repository with a local branch named main. Run these commands from its root. Choose an unused sibling directory and a new branch name.
+
+```sh
+git status --short
+git worktree list
+git worktree add -b fix-caption ../caption-fix main
+git -C ../caption-fix status
+```
+
+The second directory should report the fix-caption branch. Your uncommitted gallery edits stay in the original directory. If you're away from the network, main refers to your local copy. Check it against the shared branch when you reconnect.
+
+## Keep the change small
+
+Open the new folder in a separate editor window. Correct the caption, inspect the diff and run the relevant content check. Record the correction in a commit on the new branch using your usual review process. Dependencies and ignored local files from your first folder may be absent here.
+
+Return to the first window and compare its status with the first command. You should still see the unfinished work.
+
+<Figure src="/images/writing/git-worktree-travel-guide.svg" alt="Two working folders. Original - Gallery edits stay. Starting point - Committed main. Second folder - Caption correction. Review - Check the new branch." caption="The correction starts from main while the unfinished gallery stays in its folder." width={840} height={560} />
+
+## Retire the extra directory
+
+Once the correction is committed and safely accounted for, inspect the second folder for untracked or ignored files you need to keep. From the original directory, run these commands only when the extra directory is disposable.
+
+```sh
+git worktree remove ../caption-fix
+git worktree list
+```
+
+If Git refuses, inspect the reason before proceeding. The branch remains after removing the linked directory. The [Git worktree manual](https://git-scm.com/docs/git-worktree) explains how the directories share repository data.
+
+Two worktrees on one laptop still depend on the same device. For a portable copy of committed history, read about [Git bundles](/writing/git-bundle-offline).

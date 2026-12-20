@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560" font-family="Arial,sans-serif" fill="#fff7dd">
+  <rect width="840" height="560" rx="18" fill="#102629"/>
+  <text x="42" y="75" font-size="49" font-weight="bold">What time is free?</text>
+  <path d="M42 110H798" stroke="#447071" stroke-width="2"/>
+  <g transform="translate(42 185)" font-size="36">
+    <text y="12" fill="#ffb077">Short walk</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">Rishikesh</text>
+  </g>
+  <g transform="translate(42 285)" font-size="36">
+    <text y="12" fill="#ffb077">Most mornings</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">Mandrem</text>
+  </g>
+  <g transform="translate(42 385)" font-size="36">
+    <text y="12" fill="#ffb077">A full day</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">Jaipur</text>
+  </g>
+  <g transform="translate(42 485)" font-size="36">
+    <text y="12" fill="#ffb077">Several days</text>
+    <path d="M245 0h44m-12-12 12 12-12 12" fill="none" stroke="#7ba7a0" stroke-width="4"/>
+    <text x="318" text-anchor="start" y="12" font-size="37">Mountain road trip</text>
+  </g>
+</svg>

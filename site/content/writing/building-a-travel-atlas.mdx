@@ -1,0 +1,63 @@
+---
+title: "Three trips to Manali, one pin on my travel globe"
+slug: "building-a-travel-atlas"
+summary: "Build an interactive travel map that remembers repeat visits. Inspect the live records behind my globe and try the rounding problem hiding inside one line of TypeScript."
+date: "2026-12-20"
+published: true
+featured: true
+tags: ["Engineering", "Travel"]
+cover: "/images/travel/rishikesh-2026/03.jpg"
+ogImage: "/images/travel/rishikesh-2026/03.jpg"
+---
+
+There's a surprisingly difficult question hiding under the spinning globe on my homepage. How many times have I been to Manali?
+
+The archive has an entry called [Manali](/field-notes/manali-2022), another called [Manali, Keylong and Jispa](/field-notes/manali-lahaul-2023), and a third called [Manali and Jispa](/field-notes/manali-jispa-2025). Three entries. Put a dot on the globe for each of them and the reader still sees one dot. Put only the latest entry there and two journeys disappear.
+
+My answer is to let a pin own a list of stories. The globe counts places. The list remembers visits. And the answer to the original question is a little less satisfying than a number. Those are the three visits this archive can prove.
+
+## Look behind the pin
+
+Start with Manali below. Then choose Nainital and finally Pangi Valley. The little globe uses the same boundary lines and destination records as the homepage. Its camera stays still so you can see how little the position changes compared with the story list.
+
+<AtlasExplorer />
+
+The interesting part of that control is the number in brackets. A designer could make the pin bigger for every visit, but that would hide neighbouring towns in the most crowded part of the map. Putting the number in a list also gives someone using a keyboard a way to reach a place smaller than their fingertip.
+
+## The line that decides what counts
+
+A field note can have a label, coordinates and an address. The map also accepts supplemental places. The merge gives published notes priority when a supplemental pin would land on an occupied spot. Then the grouping function uses this expression from the site.
+
+```ts
+const id = `${place.lat.toFixed(2)}:${place.lng.toFixed(2)}`;
+```
+
+For Manali the key is `32.24:77.19`. If the key already exists, the function keeps the original coordinates and label and adds the story address only if it's new. That's why linking the same article twice doesn't magically produce another trip.
+
+Try this little counterexample in a browser console. The numbers are invented to make the edge case visible.
+
+```js
+const key = (lat) => lat.toFixed(2);
+console.log(key(32.2351), key(32.2449));
+console.log(key(32.2449), key(32.2451));
+```
+
+The first pair lands in the same bucket. The much closer second pair falls on opposite sides of a rounding boundary. If I used this rule to count individual cafés on a street, I'd get some wonderfully implausible results.
+
+<Figure
+  src="/images/travel/rishikesh-2026/01.jpg"
+  alt="A bridge crosses a wide riverbed near Shivpuri, with roads meeting it on opposite banks"
+  caption="A bridge, two banks and many possible meeting points. A single Shivpuri pin is enough to open a journal, but much too vague for a rendezvous."
+/>
+
+## A place name has another job
+
+There is a related problem in [CountryKit](https://github.com/ProgrammerNomad/CountryKit), my open-source collection of country data. When a form needs to display a country and store its code, the reader and the program need different things from the same record. The reader wants a familiar name. The program wants an identifier that survives a change in wording.
+
+I'd use that distinction again if this atlas grew down to street level. Give each place a permanent ID, store the display label separately and make each visit point to the ID. Correcting a coordinate would then move a marker without changing its address. Today the rounded key still does both jobs, so editing coordinates deserves a link check.
+
+## What I leave off the map
+
+Open [the Pangi ride](/writing/pangi-motorcycle-photo-essay). There is a photograph of a road, a photograph of a motorcycle and a valley pin. They are enough to tell a story. They don't describe every turn between the photographs.
+
+A smooth arc would be easy to draw. It would also answer a question the archive never recorded. For now the most accurate line between those photographs is the one a reader draws in their head.

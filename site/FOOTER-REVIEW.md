@@ -1,4 +1,4 @@
-# Living Wordmark — scoped review
+# Living Wordmark - scoped review
 
 Starting point: clean Git working tree at `364979d` (`Refactor layout components and enhance accessibility features`).
 
@@ -13,29 +13,29 @@ Starting point: clean Git working tree at `364979d` (`Refactor layout components
 
 ## Changed files
 
-- `src/components/layout/FooterWordmark.tsx` — isolated one-time entrance observer and real text / route markup.
-- `src/components/layout/FooterWordmark.module.css` — scoped typography, responsive sizing, reveal, route, hover and accessibility styles.
-- `src/components/layout/SiteFooter.tsx` — retained footer content, quieter hierarchy, wordmark integration.
-- `src/components/hero/HeroArt.tsx` — default rotation follows the motion preference.
-- `src/components/home/HomeOpening.tsx` — portrait/name About link.
-- `src/components/home/HomeOpening.module.css` — link fit, arrow, hover and focus treatment.
-- `e2e/footer-wordmark.spec.ts` — 12 new browser checks.
-- `e2e/home-m1.spec.ts` — updated two initial globe-control expectations for autoplay.
-- `FOOTER-REVIEW.md` — this handoff.
+- `src/components/layout/FooterWordmark.tsx` - isolated one-time entrance observer and real text / route markup.
+- `src/components/layout/FooterWordmark.module.css` - scoped typography, responsive sizing, reveal, route, hover and accessibility styles.
+- `src/components/layout/SiteFooter.tsx` - retained footer content, quieter hierarchy, wordmark integration.
+- `src/components/hero/HeroArt.tsx` - default rotation follows the motion preference.
+- `src/components/home/HomeOpening.tsx` - portrait/name About link.
+- `src/components/home/HomeOpening.module.css` - link fit, arrow, hover and focus treatment.
+- `e2e/footer-wordmark.spec.ts` - 12 new browser checks.
+- `e2e/home-m1.spec.ts` - updated two initial globe-control expectations for autoplay.
+- `FOOTER-REVIEW.md` - this handoff.
 
 No unrelated page content, renderer, destination data, content pipeline, dependency, route, or deployment configuration was changed.
 
 ## Verification
 
-- `npm run typecheck` — passed.
-- `npm test` — 22 tests passed (rerun with the required Windows filesystem permission after the sandbox blocked Vitest's module resolution).
-- `npm run build` — passed, 77 pages generated; homepage first-load JS remains approximately 118 kB.
-- `npx playwright test --workers=2` against the production server — 45 tests passed.
+- `npm run typecheck` - passed.
+- `npm test` - 22 tests passed (rerun with the required Windows filesystem permission after the sandbox blocked Vitest's module resolution).
+- `npm run build` - passed, 77 pages generated; homepage first-load JS remains approximately 118 kB.
+- `npx playwright test --workers=2` against the production server - 45 tests passed.
 - Loaded-font bounds checked at 320, 360, 390, 699, 700, 768, 1024, 1440 and 1920px, including both sides of the line-break breakpoint.
 - Tested one-time entrance/no scroll replay, finished hover sweep, runtime reduced-motion change, no-JS rendering, preserved footer links, keyboard and portrait-click About navigation, globe autoplay/pause and fallback.
 - Existing all-page-family responsive, route, search, gallery, filters, video and contact regression checks passed.
 - Real in-app browser visual review at 320px (development), and 390px, 768px and 1440px (production). Manually followed the signature link to About; verified the live atlas reports rotating without pressing Play.
-- `git diff --check` — passed.
+- `git diff --check` - passed.
 
 No known outstanding issues in this scope. Safari/Firefox and physical-device testing were not performed. Nothing was deployed and the agent did not create a commit. During final verification, commit `8775a35` appeared containing the main changes; it was preserved. A final route-stroke scaling correction, its regression assertion, and this review note were made afterward.
 

@@ -1,4 +1,7 @@
 import Image from "next/image";
+import { AtlasLens, OfflineLab, PangiEdit } from "@/components/content/FieldExperiments";
+import { getTravelDestinations } from "@/lib/travel/merge-places";
+import { getPosterPaths } from "@/components/hero/poster-paths";
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { CodeBlockCopy } from "@/components/content/CodeBlockCopy";
@@ -270,6 +273,12 @@ function MdxH3({
 }
 
 export const mdxComponents = {
+  PangiEdit,
+  OfflineLab,
+  async AtlasExplorer() {
+    const center = { lat: 26, lng: 78 };
+    return <AtlasLens places={await getTravelDestinations()} paths={getPosterPaths(center)} center={center} />;
+  },
   Callout,
   Figure,
   CodeBlock,
