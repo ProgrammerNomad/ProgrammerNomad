@@ -78,14 +78,14 @@ export default async function WorkDetailPage({
           </h1>
           <p className="mt-4 max-w-prose text-lg text-paper/70">{fm.summary}</p>
           <div className="mt-6 flex flex-wrap gap-4 font-mono text-xs uppercase tracking-widest">
-            <Link
+            {fm.repoUnavailable ? <span>Public repository unavailable</span> : <Link
               href={fm.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-lime hover:underline"
             >
               GitHub →
-            </Link>
+            </Link>}
             {fm.demoUrl ? (
               <Link
                 href={fm.demoUrl}

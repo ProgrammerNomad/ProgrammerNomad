@@ -1,3 +1,5 @@
+import { WritingCards } from "@/components/writing/WritingCards";
+import { WRITING_PAGE_SIZE } from "@/lib/utils";
 import {
   PaginationLinks,
   paginateEntries,
@@ -7,7 +9,6 @@ import { getAllEntries } from "@/lib/content/loader";
 import Link from "next/link";
 import { AtlasHeading } from "@/components/ui/AtlasHeading";
 import { isFieldGuide } from "@/lib/content/field-guides";
-import { readingTimeMinutes } from "@/lib/content/reading-time";
 
 import { indexPageMetadata } from "@/lib/seo/metadata";
 
@@ -19,7 +20,7 @@ export const metadata = indexPageMetadata(
 
 export default async function WritingIndexPage() {
   const entries = await getAllEntries("writing");
-  const pageEntries = paginateEntries(entries, 1);
+  const pageEntries = paginateEntries(entries, 1, WRITING_PAGE_SIZE);
   const guides = (await getAllEntries("field-notes")).filter((e) =>
     isFieldGuide(e.frontmatter),
   );
@@ -36,7 +37,9 @@ export default async function WritingIndexPage() {
         <a href="#engineering-notes">
           <span className="atlas-meta">01 / Writing</span>
           <strong>Code and travel.</strong>
-          <span>Developer tutorials, remote work and trips across India. ↘</span>
+          <span>
+            Developer tutorials, remote work and trips across India. ↘
+          </span>
         </a>
         <a href="#practical-guides">
           <span className="atlas-meta">02 / Out in the field</span>
@@ -45,35 +48,11 @@ export default async function WritingIndexPage() {
         </a>
       </nav>
       <div id="engineering-notes" className="mt-12 scroll-mt-24">
-        <div className="writing-index-grid">
-          <div>
-            <p className="atlas-meta">
-              Writing / {entries.length} published{" "}
-              {entries.length === 1 ? "article" : "articles"}
-            </p>
-            <p className="mt-4 text-paper/65 leading-relaxed">
-              A quieter place to follow an idea all the way through.
-            </p>
-          </div>
-          <div>
-            {pageEntries.map(({ frontmatter: f, body }) => (
-              <Link
-                key={f.slug}
-                href={`/writing/${f.slug}`}
-                className="dispatch-link"
-              >
-                <p className="atlas-meta">
-                  {f.date} / {readingTimeMinutes(body)} min read
-                </p>
-                <h2 className="font-display text-3xl my-5">{f.title} ↗</h2>
-                <p className="atlas-description">{f.summary}</p>
-                <p className="atlas-meta mt-6">{f.tags.join(" / ")}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
+        <p className="atlas-meta mb-6">{entries.length} articles</p>
+        <WritingCards entries={pageEntries} />
         <PaginationLinks
           basePath="/writing"
+          pageSize={WRITING_PAGE_SIZE}
           itemCount={entries.length}
           currentPage={1}
         />

@@ -56,12 +56,14 @@ export function PaginationLinks({
   basePath,
   itemCount,
   currentPage,
+  pageSize = PAGE_SIZE,
 }: {
   basePath: string;
   itemCount: number;
   currentPage: number;
+  pageSize?: number;
 }) {
-  const pages = totalPages(itemCount);
+  const pages = totalPages(itemCount, pageSize);
   if (pages <= 1) return null;
 
   return (
@@ -98,7 +100,11 @@ export function PaginationLinks({
   );
 }
 
-export function paginateEntries<T>(entries: T[], page: number): T[] {
-  const start = (page - 1) * PAGE_SIZE;
-  return entries.slice(start, start + PAGE_SIZE);
+export function paginateEntries<T>(
+  entries: T[],
+  page: number,
+  pageSize = PAGE_SIZE,
+): T[] {
+  const start = (page - 1) * pageSize;
+  return entries.slice(start, start + pageSize);
 }

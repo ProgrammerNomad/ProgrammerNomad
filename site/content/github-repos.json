@@ -1,0 +1,1178 @@
+[
+  {
+    "name": "Animated-Theme-Toggle-with-Next.js-and-React-Spring",
+    "url": "https://github.com/ProgrammerNomad/Animated-Theme-Toggle-with-Next.js-and-React-Spring",
+    "description": "This project demonstrates how to create an animated dark/light mode toggle in a Next.js application using React Spring.",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "baileys-whatsapp-vercel-free-api",
+    "url": "https://github.com/ProgrammerNomad/baileys-whatsapp-vercel-free-api",
+    "description": "Baileys whatsapp vercel free api",
+    "language": "JavaScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "BreakGuard",
+    "url": "https://github.com/ProgrammerNomad/BreakGuard",
+    "description": "BreakGuard is a Windows health-discipline application that enforces regular breaks during long working hours by locking the screen, turning off the monitor via API, and requiring secure two-step authentication to unlock.",
+    "language": "Python",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "builtwith-data-downloader",
+    "url": "https://github.com/ProgrammerNomad/builtwith-data-downloader",
+    "description": "A Python application to download technology stack data from BuiltWith API with automatic pagination support.",
+    "language": "Python",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Bulk-Actions-Manager",
+    "url": "https://github.com/ProgrammerNomad/Bulk-Actions-Manager",
+    "description": "Filter, preview, modify, export, schedule, and manage large amounts of WordPress content safely using batch processing.",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "codespaces-preact",
+    "url": "https://github.com/ProgrammerNomad/codespaces-preact",
+    "description": "",
+    "language": "JavaScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "computerwaala",
+    "url": "https://github.com/ProgrammerNomad/computerwaala",
+    "description": "computerwaala website",
+    "language": "HTML",
+    "license": "Apache-2.0",
+    "fork": false
+  },
+  {
+    "name": "CountryKit",
+    "url": "https://github.com/ProgrammerNomad/CountryKit",
+    "description": "Developer-friendly country dataset with ISO codes, calling codes, currencies, languages & flags (JSON ready).",
+    "language": "JavaScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "cPanel-File-Permission-Issues-Fix-Script-",
+    "url": "https://github.com/ProgrammerNomad/cPanel-File-Permission-Issues-Fix-Script-",
+    "description": "cPanel File Permission Issues Fix Script",
+    "language": "Shell",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "create-a-circular-polygon",
+    "url": "https://github.com/ProgrammerNomad/create-a-circular-polygon",
+    "description": "",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "DailyDevLog",
+    "url": "https://github.com/ProgrammerNomad/DailyDevLog",
+    "description": "DailyDevLog is an AI-powered tool that automatically generates a human-readable daily summary of your GitHub commits. It fetches commits from your repository for the current day, sends commit messages to OpenAI's GPT-4 model, and produces a clear, concise work summary.",
+    "language": "Python",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "DashPiX",
+    "url": "https://github.com/ProgrammerNomad/DashPiX",
+    "description": "DashPiX is a fullscreen smart dashboard for Raspberry Pi that displays real-time weather, clock, and notifications on an HDMI screen. Perfect for home, office, or public spaces.",
+    "language": "Python",
+    "license": "GPL-3.0",
+    "fork": false
+  },
+  {
+    "name": "data-scrap",
+    "url": "https://github.com/ProgrammerNomad/data-scrap",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "database-api-for-laravel",
+    "url": "https://github.com/ProgrammerNomad/database-api-for-laravel",
+    "description": "",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Date-and-Time-Range-Picker",
+    "url": "https://github.com/ProgrammerNomad/Date-and-Time-Range-Picker",
+    "description": "This project provides a user-friendly date and time range picker using jQuery UI Datepicker and Timepicker plugins. It allows users to select a start and end date/time, with features to prevent invalid date ranges and automatically open the end date picker after a start date is selected.",
+    "language": "HTML",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "domains-monitor",
+    "url": "https://github.com/ProgrammerNomad/domains-monitor",
+    "description": "A Python-based toolkit for downloading and processing domain data from domains-monitor.com API.",
+    "language": "Python",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Email-Address-Extractor",
+    "url": "https://github.com/ProgrammerNomad/Email-Address-Extractor",
+    "description": "This is a free online tool that allows you to quickly and easily extract email addresses from any text. Simply paste your text into the input box, and the tool will automatically identify and extract all valid email addresses.",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Epact",
+    "url": "https://github.com/ProgrammerNomad/Epact",
+    "description": "A first-principles search for the optimal week length.",
+    "language": "",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "festive-scenes",
+    "url": "https://github.com/ProgrammerNomad/festive-scenes",
+    "description": "Add an animated festival landscape to a React footer. Choose a scene yourself or use the India calendar to change it throughout the year. Page effects such as petals, fireworks and snow are optional.",
+    "language": "JavaScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "FynOS",
+    "url": "https://github.com/ProgrammerNomad/FynOS",
+    "description": "FynOS is a hobby operating system that starts as a 512-byte bootloader that prints text on bare metal and gradually grows into a C-based kernel, CLI shell, and later a GUI desktop.",
+    "language": "C",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "GitSyncWP",
+    "url": "https://github.com/ProgrammerNomad/GitSyncWP",
+    "description": "GitSyncWP is an open-source WordPress plugin that simplifies website backups by syncing your files and database to a GitHub repository. With features like version-controlled backups, scheduled syncs, and an intuitive UI, it ensures your WordPress site is secure and easy to restore.",
+    "language": "PHP",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "greeznet_be_test",
+    "url": "https://github.com/ProgrammerNomad/greeznet_be_test",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "In-App-Purchase-logic",
+    "url": "https://github.com/ProgrammerNomad/In-App-Purchase-logic",
+    "description": "A framework-independent blueprint for Android, iOS, and backend in-app purchases. Use it to design subscriptions, permanent unlocks, consumable balances, purchase restoration, account ownership, and operational recovery in a new project.",
+    "language": "Python",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "indian-railway-station-search",
+    "url": "https://github.com/ProgrammerNomad/indian-railway-station-search",
+    "description": "Indian Railway Station Search - A modern Next.js application with IRCTC-style autocomplete dropdown for searching railway stations across India. Features multi-language support, offline fallback, and responsive design.",
+    "language": "TypeScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Indian-Rupee-Symbol",
+    "url": "https://github.com/ProgrammerNomad/Indian-Rupee-Symbol",
+    "description": "How to create Indian Rupee Symbol in HTML?",
+    "language": "",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "InkSoft-WooCommerce-Product-Sync",
+    "url": "https://github.com/ProgrammerNomad/InkSoft-WooCommerce-Product-Sync",
+    "description": "InkSoft WooCommerce Product Sync",
+    "language": "PHP",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "jekyll-simple-template",
+    "url": "https://github.com/ProgrammerNomad/jekyll-simple-template",
+    "description": "",
+    "language": "HTML",
+    "license": "Apache-2.0",
+    "fork": false
+  },
+  {
+    "name": "jekyll-test",
+    "url": "https://github.com/ProgrammerNomad/jekyll-test",
+    "description": "",
+    "language": "CSS",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "jquery-countdown",
+    "url": "https://github.com/ProgrammerNomad/jquery-countdown",
+    "description": "Automatically exported from code.google.com/p/jquery-countdown",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "JSON-Auto-Formatter",
+    "url": "https://github.com/ProgrammerNomad/JSON-Auto-Formatter",
+    "description": "The project aims to create a Chrome extension that enhances the experience of viewing and interacting with JSON files directly in the browser",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "fork": false
+  },
+  {
+    "name": "kaprekar-magical-number-in-javascript",
+    "url": "https://github.com/ProgrammerNomad/kaprekar-magical-number-in-javascript",
+    "description": "kaprekar magical number in javascript",
+    "language": "JavaScript",
+    "license": "Apache-2.0",
+    "fork": false
+  },
+  {
+    "name": "LaraCoreKit",
+    "url": "https://github.com/ProgrammerNomad/LaraCoreKit",
+    "description": "Editable modular Laravel starter: public frontend, Filament admin and UI components. Install the complete project with Composer.",
+    "language": "Blade",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "laracorekit-demo-module",
+    "url": "https://github.com/ProgrammerNomad/laracorekit-demo-module",
+    "description": "Auto-resetting demo environment for Laravel applications with Filament integration. Perfect for showcasing your Laravel projects with automatic database resets every 30 minutes.",
+    "language": "PHP",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "laracorekit-website",
+    "url": "https://github.com/ProgrammerNomad/laracorekit-website",
+    "description": "LaraCoreKit promotional website, documentation viewer and hosted demo. Main starter: ProgrammerNomad/LaraCoreKit",
+    "language": "Blade",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "layout-based-next-js-pages-example",
+    "url": "https://github.com/ProgrammerNomad/layout-based-next-js-pages-example",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "likhaeditor",
+    "url": "https://github.com/ProgrammerNomad/likhaeditor",
+    "description": "LikhaEditor is a fully open-source, self-hosted, framework-agnostic rich text editor designed for developers who want zero lock-in, no cloud dependency, and maximum flexibility.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "Linux-Local-file-to-Youtube-4k-stream",
+    "url": "https://github.com/ProgrammerNomad/Linux-Local-file-to-Youtube-4k-stream",
+    "description": "Local file to youtube 4k stream by ffmpeg",
+    "language": "Shell",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "MailMergeKit",
+    "url": "https://github.com/ProgrammerNomad/MailMergeKit",
+    "description": "A powerful Microsoft Word Mail Merge extension that creates personalized Outlook draft emails with advanced features not available in native Office tools.",
+    "language": "C#",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "miers-car-custom-post",
+    "url": "https://github.com/ProgrammerNomad/miers-car-custom-post",
+    "description": "",
+    "language": "PHP",
+    "license": "Apache-2.0",
+    "fork": false
+  },
+  {
+    "name": "mobile-app",
+    "url": "https://github.com/ProgrammerNomad/mobile-app",
+    "description": "Informational mobile app for saubhagya india",
+    "language": "JavaScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "mobrilz-redirect",
+    "url": "https://github.com/ProgrammerNomad/mobrilz-redirect",
+    "description": "Mobrilz Redirect Page",
+    "language": "HTML",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "mobrilz-strapi2",
+    "url": "https://github.com/ProgrammerNomad/mobrilz-strapi2",
+    "description": "",
+    "language": "",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "mobrilz.com",
+    "url": "https://github.com/ProgrammerNomad/mobrilz.com",
+    "description": "",
+    "language": "",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Months-weeks-days-calculator",
+    "url": "https://github.com/ProgrammerNomad/Months-weeks-days-calculator",
+    "description": "calculate the number of selected month, number of the week and day in jQuery daterangepicker",
+    "language": "HTML",
+    "license": "Apache-2.0",
+    "fork": false
+  },
+  {
+    "name": "my-animated-theme-app",
+    "url": "https://github.com/ProgrammerNomad/my-animated-theme-app",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "my-tina-app",
+    "url": "https://github.com/ProgrammerNomad/my-tina-app",
+    "description": "",
+    "language": "",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "mysql-country-list",
+    "url": "https://github.com/ProgrammerNomad/mysql-country-list",
+    "description": "Mysql country list with Country Code, Country Name, Currency Code, languages, Phone Code",
+    "language": "",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "newfacts",
+    "url": "https://github.com/ProgrammerNomad/newfacts",
+    "description": "",
+    "language": "HTML",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "Next-JS-Landing-Page-Starter-Template",
+    "url": "https://github.com/ProgrammerNomad/Next-JS-Landing-Page-Starter-Template",
+    "description": "",
+    "language": "TypeScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "node-cloudflare-realip",
+    "url": "https://github.com/ProgrammerNomad/node-cloudflare-realip",
+    "description": "Secure Node.js utility to restore real visitor IPs behind Cloudflare by validating Cloudflare IP ranges.",
+    "language": "JavaScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "NomaBot",
+    "url": "https://github.com/ProgrammerNomad/NomaBot",
+    "description": "Standalone ESP32 desk pet for the LILYGO T-Display S3. Cyan square eyes blink and look around on their own. WiFi provides live clock and weather",
+    "language": "C++",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "Nomad-Alarm",
+    "url": "https://github.com/ProgrammerNomad/Nomad-Alarm",
+    "description": "Nomad Alarm is a free, open-source, offline-first Flutter app for commuters and travelers. Set a destination, choose how far before arrival you want to be alerted, and the app monitors GPS in the background - even with the screen off - so you never miss your stop.",
+    "language": "Dart",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "nomad-progragrammer-test-npm",
+    "url": "https://github.com/ProgrammerNomad/nomad-progragrammer-test-npm",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "NomadSSH",
+    "url": "https://github.com/ProgrammerNomad/NomadSSH",
+    "description": "NomadSSH is a professional, open-source SSH client designed for developers and operators who work across multiple machines and environments. Built with modern web technologies (Electron, React, TypeScript), it delivers a powerful terminal experience with zero-knowledge encrypted cloud sync, ensuring your SSH configurations follow you anywhere.",
+    "language": "TypeScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "NomaKey",
+    "url": "https://github.com/ProgrammerNomad/NomaKey",
+    "description": "Offline-First Authenticator for Android & Wear OS",
+    "language": "Kotlin",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "npx_card",
+    "url": "https://github.com/ProgrammerNomad/npx_card",
+    "description": "Know me on terminal",
+    "language": "JavaScript",
+    "license": "Apache-2.0",
+    "fork": false
+  },
+  {
+    "name": "oem",
+    "url": "https://github.com/ProgrammerNomad/oem",
+    "description": "",
+    "language": "CSS",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Password-Toggler",
+    "url": "https://github.com/ProgrammerNomad/Password-Toggler",
+    "description": "A lightweight Chrome extension that allows you to easily toggle password visibility with multiple interaction modes. Perfect for developers, testers, and anyone who wants quick access to view their passwords without constantly clicking the \"show password\" button.",
+    "language": "HTML",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Payoneer-WHMCS-Payment-Gateway",
+    "url": "https://github.com/ProgrammerNomad/Payoneer-WHMCS-Payment-Gateway",
+    "description": "",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "paytm-woo-gateway",
+    "url": "https://github.com/ProgrammerNomad/paytm-woo-gateway",
+    "description": "",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "PhonePe-WHMCS",
+    "url": "https://github.com/ProgrammerNomad/PhonePe-WHMCS",
+    "description": "PhonePe WHMCS",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Plesk-GDrive-AutoBackups",
+    "url": "https://github.com/ProgrammerNomad/Plesk-GDrive-AutoBackups",
+    "description": "This Plesk extension provides seamless integration with Google Drive for automated server backups. Built following Plesk extension development best practices.",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "pnrvinfra",
+    "url": "https://github.com/ProgrammerNomad/pnrvinfra",
+    "description": "",
+    "language": "TypeScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "post-importer-plugin",
+    "url": "https://github.com/ProgrammerNomad/post-importer-plugin",
+    "description": "A comprehensive WordPress plugin to import posts from JSON files with resumable functionality and AJAX processing to avoid server timeouts.",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "ProgrammerNomad",
+    "url": "https://github.com/ProgrammerNomad/ProgrammerNomad",
+    "description": "Public Profile for GitHub",
+    "language": "TypeScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "PublicInvoiceLink",
+    "url": "https://github.com/ProgrammerNomad/PublicInvoiceLink",
+    "description": "PublicInvoiceLink is a WHMCS addon that allows clients to access their invoices via secure public links without requiring login credentials. This link expires after a configurable number of days or when the invoice is paid or cancelled.",
+    "language": "PHP",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "QuickMyDump",
+    "url": "https://github.com/ProgrammerNomad/QuickMyDump",
+    "description": "Modern MySQL database export and import tool for PHP 8+ with resume capability for large databases.",
+    "language": "PHP",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "raindance",
+    "url": "https://github.com/ProgrammerNomad/raindance",
+    "description": "",
+    "language": "CSS",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "recaptcha",
+    "url": "https://github.com/ProgrammerNomad/recaptcha",
+    "description": "This repository provides a simple example of how to implement reCAPTCHA v3 in a PHP web form.",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "RedPilot",
+    "url": "https://github.com/ProgrammerNomad/RedPilot",
+    "description": "A Chrome Extension that helps you write better Reddit replies faster - powered by AI, built for humans.",
+    "language": "TypeScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "SessionPilot",
+    "url": "https://github.com/ProgrammerNomad/SessionPilot",
+    "description": "SessionPilot is a WordPress plugin that gives site admins complete visibility and control over logged-in user sessions. It replaces a combination of 2-3 paid plugins with one unified, fully free tool.",
+    "language": "PHP",
+    "license": "GPL-2.0",
+    "fork": false
+  },
+  {
+    "name": "shiprocket-woo-shipping",
+    "url": "https://github.com/ProgrammerNomad/shiprocket-woo-shipping",
+    "description": "This plugin simplifies the shipping process for your WooCommerce store by providing real-time rates, accurate serviceability information, and a streamlined checkout experience, all powered by Shiprocket's reliable shipping network.",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "shivsingh.net",
+    "url": "https://github.com/ProgrammerNomad/shivsingh.net",
+    "description": "Profile website",
+    "language": "CSS",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "simple-calculator",
+    "url": "https://github.com/ProgrammerNomad/simple-calculator",
+    "description": "This is a simple calculator application built using HTML, CSS, and JavaScript. It performs basic arithmetic operations such as addition, subtraction, multiplication, and division.",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "srapsware-openstack",
+    "url": "https://github.com/ProgrammerNomad/srapsware-openstack",
+    "description": "This is Repository for Openstack Auto Installtion with a normal help notification.",
+    "language": "",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "storefuse",
+    "url": "https://github.com/ProgrammerNomad/storefuse",
+    "description": "StoreFuse - Modular headless WooCommerce storefront framework built with Next.js.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "storefuse-bridge",
+    "url": "https://github.com/ProgrammerNomad/storefuse-bridge",
+    "description": "The official WordPress/WooCommerce companion plugin for StoreFuse.",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "storefuse-flutter",
+    "url": "https://github.com/ProgrammerNomad/storefuse-flutter",
+    "description": "",
+    "language": "Dart",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "Strapi-Next.js-Vercel-Pagination-Example",
+    "url": "https://github.com/ProgrammerNomad/Strapi-Next.js-Vercel-Pagination-Example",
+    "description": "Strapi, Next.js, Vercel Pagination Example",
+    "language": "JavaScript",
+    "license": "Apache-2.0",
+    "fork": false
+  },
+  {
+    "name": "strapi-plugin-vercel-deploy",
+    "url": "https://github.com/ProgrammerNomad/strapi-plugin-vercel-deploy",
+    "description": "Strapi v5 plugin to trigger and monitor deployments on Vercel.",
+    "language": "TypeScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "strapi-test",
+    "url": "https://github.com/ProgrammerNomad/strapi-test",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "taxi-scou-2",
+    "url": "https://github.com/ProgrammerNomad/taxi-scou-2",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "templatesKart-main",
+    "url": "https://github.com/ProgrammerNomad/templatesKart-main",
+    "description": "",
+    "language": "TypeScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "test",
+    "url": "https://github.com/ProgrammerNomad/test",
+    "description": "",
+    "language": "",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "test-next--for-aryan",
+    "url": "https://github.com/ProgrammerNomad/test-next--for-aryan",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "tina-cms",
+    "url": "https://github.com/ProgrammerNomad/tina-cms",
+    "description": "",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "fork": false
+  },
+  {
+    "name": "tostishop",
+    "url": "https://github.com/ProgrammerNomad/tostishop",
+    "description": "A blazing-fast, fully responsive WooCommerce theme designed for mobile-first eCommerce experiences.",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "TreeWeave",
+    "url": "https://github.com/ProgrammerNomad/TreeWeave",
+    "description": "A free, open-source, framework-agnostic tree visualization engine for building family trees, org charts, lineage graphs, and hierarchical data visualizations.",
+    "language": "JavaScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "ubuild-jekyll",
+    "url": "https://github.com/ProgrammerNomad/ubuild-jekyll",
+    "description": "",
+    "language": "HTML",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "UPS-Rate-with-OAuth-2.0-PHP",
+    "url": "https://github.com/ProgrammerNomad/UPS-Rate-with-OAuth-2.0-PHP",
+    "description": "UPS Rate with OAuth 2.0 (PHP)",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Usari-Life",
+    "url": "https://github.com/ProgrammerNomad/Usari-Life",
+    "description": "Usari Life",
+    "language": "Luau",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "WC-Multi-Currency-Manager",
+    "url": "https://github.com/ProgrammerNomad/WC-Multi-Currency-Manager",
+    "description": "A professional WooCommerce plugin for multi-currency management, designed to maximize international sales by allowing customers to view and pay in their local currency.",
+    "language": "PHP",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "WebTemplate",
+    "url": "https://github.com/ProgrammerNomad/WebTemplate",
+    "description": "",
+    "language": "CSS",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "whatsham",
+    "url": "https://github.com/ProgrammerNomad/whatsham",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "whmcs-full-crud-addon",
+    "url": "https://github.com/ProgrammerNomad/whmcs-full-crud-addon",
+    "description": "My custom WHMCS addon with full CRUD operations.",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "whmcs-Instamojo-payment-gateway",
+    "url": "https://github.com/ProgrammerNomad/whmcs-Instamojo-payment-gateway",
+    "description": "Whmcs Instamojo payment gateway",
+    "language": "PHP",
+    "license": "Apache-2.0",
+    "fork": false
+  },
+  {
+    "name": "WHMCS-Paypal",
+    "url": "https://github.com/ProgrammerNomad/WHMCS-Paypal",
+    "description": "A modern, open-source PayPal payment gateway module for WHMCS (v8.13.1+) with configurable fee options.",
+    "language": "PHP",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "WHMCS-Stripe-Lite",
+    "url": "https://github.com/ProgrammerNomad/WHMCS-Stripe-Lite",
+    "description": "WHMCS Stripe Lite is a lightweight alternative to the official Stripe payment gateway for WHMCS.",
+    "language": "PHP",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "WhoisExtractor-Chat",
+    "url": "https://github.com/ProgrammerNomad/WhoisExtractor-Chat",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "WhoisExtractor-Email-Tool",
+    "url": "https://github.com/ProgrammerNomad/WhoisExtractor-Email-Tool",
+    "description": "Extract, filter and dedupe emails locally from pasted text or selected text. Fast, private, and avoids browser freezes by using background parsing.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "woocommerce-amex-discount",
+    "url": "https://github.com/ProgrammerNomad/woocommerce-amex-discount",
+    "description": "",
+    "language": "JavaScript",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "WooCommerce-Gateway-Viva-Wallet",
+    "url": "https://github.com/ProgrammerNomad/WooCommerce-Gateway-Viva-Wallet",
+    "description": "This plugin extends WooCommerce with the Viva Wallet payment gateway, allowing you to accept payments using Viva Wallet's secure payment processing platform.",
+    "language": "PHP",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "WooCommerce-Razorpay-Link-Gateway",
+    "url": "https://github.com/ProgrammerNomad/WooCommerce-Razorpay-Link-Gateway",
+    "description": "Creates a Razorpay Payment Link via API and redirects buyer to that link.",
+    "language": "PHP",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "work-flow",
+    "url": "https://github.com/ProgrammerNomad/work-flow",
+    "description": "",
+    "language": "",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "WP_Paypal_Easy_Payment",
+    "url": "https://github.com/ProgrammerNomad/WP_Paypal_Easy_Payment",
+    "description": "Easy to use Wordpress plugin to accept paypal payment for a service or product or donation in one click. Can be used in the sidebar, posts and pages of your site.",
+    "language": "PHP",
+    "license": "",
+    "fork": false
+  },
+  {
+    "name": "Youtube-community-auto-quiz-posting",
+    "url": "https://github.com/ProgrammerNomad/Youtube-community-auto-quiz-posting",
+    "description": "Google Chrome extension for automatic quiz posting on YouTube community.",
+    "language": "HTML",
+    "license": "MIT",
+    "fork": false
+  },
+  {
+    "name": "zPanel",
+    "url": "https://github.com/ProgrammerNomad/zPanel",
+    "description": "This is zpanel sh Script to install zPanel",
+    "language": "Shell",
+    "license": "GPL-2.0",
+    "fork": false
+  },
+  {
+    "name": "AdoBot-IO",
+    "url": "https://github.com/ProgrammerNomad/AdoBot-IO",
+    "description": "AdoBot NodeJS Server with socket.io",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "aleksandrhovhannisyan.com",
+    "url": "https://github.com/ProgrammerNomad/aleksandrhovhannisyan.com",
+    "description": "My online resume and blog, developed with Jekyll, HTML5, SASS, and JavaScript. Built with a mobile-first responsive design.",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "beautiful-jekyll",
+    "url": "https://github.com/ProgrammerNomad/beautiful-jekyll",
+    "description": "✨ Build a beautiful and simple website in literally minutes. Demo at https://beautifuljekyll.com",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "bootstrap",
+    "url": "https://github.com/ProgrammerNomad/bootstrap",
+    "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "Bubble-Twist",
+    "url": "https://github.com/ProgrammerNomad/Bubble-Twist",
+    "description": "A bubble shooter game made with Flutter and Flame",
+    "language": "Dart",
+    "license": "GPL-3.0",
+    "fork": true
+  },
+  {
+    "name": "cashfree-whmcs",
+    "url": "https://github.com/ProgrammerNomad/cashfree-whmcs",
+    "description": "",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "codespaces-quickstart",
+    "url": "https://github.com/ProgrammerNomad/codespaces-quickstart",
+    "description": "Get started with Rasa Pro in the browser using GitHub Codespaces",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "Dash-UI",
+    "url": "https://github.com/ProgrammerNomad/Dash-UI",
+    "description": "Bootstrap 5 Admin & Dashboard Template - Dash-UI. Dash UI Kit a free and open source components and templates kit fully coded with Bootstrap 5.",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "debian-server-tools",
+    "url": "https://github.com/ProgrammerNomad/debian-server-tools",
+    "description": "Tools and living docs 🧬 for Debian-based servers",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "fancy-product-designer",
+    "url": "https://github.com/ProgrammerNomad/fancy-product-designer",
+    "description": "Fancy Product Designer for developers in pure VanillaJS",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "forty-jekyll-theme",
+    "url": "https://github.com/ProgrammerNomad/forty-jekyll-theme",
+    "description": "A Jekyll version of the \"Forty\" theme by HTML5 UP.",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "gatsby-theme-portfolio",
+    "url": "https://github.com/ProgrammerNomad/gatsby-theme-portfolio",
+    "description": "Gatsby theme portfolio",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "InstagramUnfollowers",
+    "url": "https://github.com/ProgrammerNomad/InstagramUnfollowers",
+    "description": "Check if people follows you back on Instagram.",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "jekyll",
+    "url": "https://github.com/ProgrammerNomad/jekyll",
+    "description": "Jekyll is a blog-aware, static site generator in Ruby",
+    "language": "Ruby",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "jekyll-netlify-boilerplate",
+    "url": "https://github.com/ProgrammerNomad/jekyll-netlify-boilerplate",
+    "description": "A simple Jekyll template for creating a fast, static website on Netlify",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "jekyll-netlify-cms",
+    "url": "https://github.com/ProgrammerNomad/jekyll-netlify-cms",
+    "description": "A starter template for Jekyll and netlify CMS",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "jekyll-tutorial-with-netlify-cms",
+    "url": "https://github.com/ProgrammerNomad/jekyll-tutorial-with-netlify-cms",
+    "description": "the blog you get if you follow the step by step tutorial in the official Jekyll docs with Netlify CMS added",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "Library-Detector-for-Chrome",
+    "url": "https://github.com/ProgrammerNomad/Library-Detector-for-Chrome",
+    "description": "🔍  Extension that detects which JavaScript libraries are running on a page",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "linguist",
+    "url": "https://github.com/ProgrammerNomad/linguist",
+    "description": "Language Savant. If your repository's language is being reported incorrectly, send us a pull request!",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "lscache-laravel",
+    "url": "https://github.com/ProgrammerNomad/lscache-laravel",
+    "description": "LSCache for Laravel framework",
+    "language": "PHP",
+    "license": "GPL-3.0",
+    "fork": true
+  },
+  {
+    "name": "m1-mobile-login",
+    "url": "https://github.com/ProgrammerNomad/m1-mobile-login",
+    "description": "Magento 1.x Username Module to support username in the customer account",
+    "language": "",
+    "license": "OSL-3.0",
+    "fork": true
+  },
+  {
+    "name": "minima",
+    "url": "https://github.com/ProgrammerNomad/minima",
+    "description": "Minima is a one-size-fits-all Jekyll theme for writers.",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "mstore-api",
+    "url": "https://github.com/ProgrammerNomad/mstore-api",
+    "description": "The Wordpress plugin support for the API integration for Fluxstore, Mstore product",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "netdns2",
+    "url": "https://github.com/ProgrammerNomad/netdns2",
+    "description": "Native PHP DNS Resolver and Updater",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "next.js",
+    "url": "https://github.com/ProgrammerNomad/next.js",
+    "description": "The React Framework",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "Paytm_WHMCS_Kit",
+    "url": "https://github.com/ProgrammerNomad/Paytm_WHMCS_Kit",
+    "description": "",
+    "language": "PHP",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "photocraft",
+    "url": "https://github.com/ProgrammerNomad/photocraft",
+    "description": "PhotoCraft: An open-source, photo editor written by scratch in pure Rust",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "fork": true
+  },
+  {
+    "name": "powerline-shell",
+    "url": "https://github.com/ProgrammerNomad/powerline-shell",
+    "description": "A beautiful and useful prompt for your shell",
+    "language": "Python",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "PUM-WHMCS-7.xx",
+    "url": "https://github.com/ProgrammerNomad/PUM-WHMCS-7.xx",
+    "description": "",
+    "language": "PHP",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "react-stripe-menu",
+    "url": "https://github.com/ProgrammerNomad/react-stripe-menu",
+    "description": "A clone of Stripe's animated menu using React, Styled Components and React-Flip-Toolkit",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "snipcart-jekyll",
+    "url": "https://github.com/ProgrammerNomad/snipcart-jekyll",
+    "description": "Demo for a Snipcart powered e-commerce store built with Jekyll",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "stanford-rc.github.io",
+    "url": "https://github.com/ProgrammerNomad/stanford-rc.github.io",
+    "description": "Stanford Research Computing Center Documentation Portal",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "thunderbird-desktop",
+    "url": "https://github.com/ProgrammerNomad/thunderbird-desktop",
+    "description": "The official repository for the Thunderbird desktop email client.",
+    "language": "",
+    "license": "",
+    "fork": true
+  },
+  {
+    "name": "uAssets",
+    "url": "https://github.com/ProgrammerNomad/uAssets",
+    "description": "Resources for uBlock Origin, uMatrix: static filter lists, ready-to-use rulesets, etc.",
+    "language": "",
+    "license": "GPL-3.0",
+    "fork": true
+  },
+  {
+    "name": "uBlock",
+    "url": "https://github.com/ProgrammerNomad/uBlock",
+    "description": "uBlock Origin - An efficient blocker for Chromium and Firefox. Fast and lean.",
+    "language": "JavaScript",
+    "license": "GPL-3.0",
+    "fork": true
+  },
+  {
+    "name": "wappalyzer",
+    "url": "https://github.com/ProgrammerNomad/wappalyzer",
+    "description": "The last commit of Wappalyzer before it went private",
+    "language": "",
+    "license": "GPL-3.0",
+    "fork": true
+  },
+  {
+    "name": "whoiser",
+    "url": "https://github.com/ProgrammerNomad/whoiser",
+    "description": "🌍 Easy to use WHOIS info for domains, TLDs and IPs",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "winget-pkgs",
+    "url": "https://github.com/ProgrammerNomad/winget-pkgs",
+    "description": "The Microsoft community Windows Package Manager manifest repository",
+    "language": "",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "wpress-extract2",
+    "url": "https://github.com/ProgrammerNomad/wpress-extract2",
+    "description": "wpress-extract2 is a command-line tool designed to extract files from .wpress archives created by the All-in-One WP Migration WordPress plugin. This improved version builds upon the original wpress-extract, offering enhanced error handling, optimized performance, and a more user-friendly experience.",
+    "language": "JavaScript",
+    "license": "MIT",
+    "fork": true
+  },
+  {
+    "name": "zpanelx",
+    "url": "https://github.com/ProgrammerNomad/zpanelx",
+    "description": "ZPanel is a web hosting control panel written in PHP for Windows and *NIX host OS's.",
+    "language": "PHP",
+    "license": "",
+    "fork": true
+  }
+]

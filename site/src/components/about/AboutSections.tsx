@@ -37,7 +37,7 @@ export function CompanyCards() {
     {
       name: "JodKit",
       role: "Open source",
-      href: "https://github.com/ProgrammerNomad/JodKit",
+      href: "/work/jodkit",
       blurb: "Modular Laravel starter kit for teams.",
     },
     {

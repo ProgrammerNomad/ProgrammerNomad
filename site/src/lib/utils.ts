@@ -7,6 +7,8 @@ export function cn(...inputs: ClassValue[]) {
 
 export const PAGE_SIZE = 12;
 
-export function totalPages(itemCount: number): number {
-  return Math.max(1, Math.ceil(itemCount / PAGE_SIZE));
+export const WRITING_PAGE_SIZE = 2;
+
+export function totalPages(itemCount: number, size = PAGE_SIZE): number {
+  return Math.max(1, Math.ceil(itemCount / size));
 }

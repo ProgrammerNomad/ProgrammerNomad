@@ -1,6 +1,7 @@
+import { WritingCards } from "@/components/writing/WritingCards";
+import { WRITING_PAGE_SIZE } from "@/lib/utils";
 import { notFound } from "next/navigation";
 import {
-  EntryListSimple,
   PaginationLinks,
   paginateEntries,
 } from "@/components/content/EntryList";
@@ -26,7 +27,7 @@ export async function generateMetadata({
 
 export async function generateStaticParams() {
   const entries = await getAllEntries("writing");
-  const pages = totalPages(entries.length);
+  const pages = totalPages(entries.length, WRITING_PAGE_SIZE);
   if (pages <= 1) return [];
   return Array.from({ length: pages - 1 }, (_, i) => ({
     page: String(i + 2),
@@ -41,11 +42,11 @@ export default async function WritingPaginatedPage({
   const { page: pageParam } = await params;
   const page = Number(pageParam);
   const entries = await getAllEntries("writing");
-  const pages = totalPages(entries.length);
+  const pages = totalPages(entries.length, WRITING_PAGE_SIZE);
 
   if (!Number.isInteger(page) || page < 2 || page > pages) notFound();
 
-  const pageEntries = paginateEntries(entries, page);
+  const pageEntries = paginateEntries(entries, page, WRITING_PAGE_SIZE);
 
   return (
     <Container className="py-16 md:py-24">
@@ -60,12 +61,10 @@ export default async function WritingPaginatedPage({
         Writing - Page {page}
       </h1>
       <div className="mt-12">
-        <EntryListSimple
-          entries={pageEntries.map((e) => e.frontmatter)}
-          hrefPrefix="/writing"
-        />
+        <WritingCards entries={pageEntries} />
         <PaginationLinks
           basePath="/writing"
+          pageSize={WRITING_PAGE_SIZE}
           itemCount={entries.length}
           currentPage={page}
         />

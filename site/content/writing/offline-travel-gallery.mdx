@@ -62,11 +62,58 @@ Now the fourth row says Lake. You can render all five cards with placeholders or
   caption="Frame 04. The thin figure on the bank has a second life in the water."
 />
 
+## Same temple, different file
+
+<Figure src="/images/writing/temple.webp" width={1600} height={2133} alt="Madhmaheshwar temple decorated with garlands, with a green hillside behind the stone tower" caption="Deepubhatt photographed the temple in June 2017. Compare the garlands with the first frame in the September 2026 gallery." />
+
+[Madmaheshwar Temple by Deepubhatt](https://commons.wikimedia.org/wiki/File:Madmaheshwar_Temple.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · Resized and converted to WebP under the same license.
+
+Here's a second bug you can reproduce without a network failure. Imagine saving the picture above as `temple.jpg`. A few months later you export your own photograph of the same building under the same name. Both are legitimate temple photographs. Only one belongs in your account of the trek.
+
+Give each file a home that records its origin. In this project, the first photograph in the trip gallery lives under `/images/travel/madhmaheshwar/01.jpg`. The reference picture above lives under `/images/writing/temple.webp`. The article carries its attribution. Keeping those paths separate gives you a way to spot a mix-up even when the screen is too small to see the details.
+
+If you build a gallery for several trips, take the idea one step further. Use a key such as `madhmaheshwar-2026/04` instead of the number four alone. The fourth frame in the [Pangi gallery](/writing/pangi-motorcycle-photo-essay) is a motorcycle. You'd notice that particular mix-up immediately. Two views of the same temple are a much better test.
+
+## What would you download on a weak connection?
+
+Imagine you have a few minutes at the guesthouse before you leave. Would you download one full-resolution picture or five small ones?
+
+For choosing the order of an essay I'd take the five small files. For checking whether the person beside the lake is in focus, I'd take the large lake image. Write down the task first. That decision makes the download queue surprisingly easy to design.
+
+Suppose each preview is 120 KB and each original is 4 MB. These are example sizes for planning. Five previews total 600 KB. Adding just the original lake picture takes the set to roughly 4.6 MB, compared with 20 MB for five originals. The smaller set still lets you rearrange the whole story and inspect the one detail that matters.
+
+Mark previews separately from originals. A little thumbnail appearing on screen doesn't establish that you can open the larger photograph. In a real download manager I'd show a progress message such as “5 previews ready, 1 of 5 originals ready” and keep the choice to fetch the rest for later.
+
 ## What an offline app owes you
 
 One of my open-source projects, [Nomad Alarm](https://github.com/ProgrammerNomad/Nomad-Alarm), asks a related question. A traveller chooses a destination and how far ahead they want an alert. The app uses background GPS to monitor the approach. The interesting design problem is deciding which information must already be on the device when the connection goes away.
 
 For this gallery I can answer that question very precisely. If the promise is “read the journal”, I need text, captions and the order of the photographs. If the promise is “see the lake”, I need the actual image bytes as well. A saved URL alone will give me a very accurate description of what I can't see.
+
+## Try the failure in the middle
+
+Go back to the simulation. Start online and save just the temple, the village and the green slopes. Switch offline. Now read the five labels aloud in order.
+
+The two gaps are doing different jobs. The meadow is missing between two available images. The lake is missing immediately before the last one. A gallery that silently closes gaps would make both the village and the slopes appear earlier than intended.
+
+For an extra check, remove every local copy. The empty state should still tell you which photographs exist and how to get them back. Switch online again. The original order should return without asking you to reset the page.
+
+For a real project, repeat that sequence after renaming a caption and replacing an image. Decide whether an old downloaded copy should remain visible with a date, or disappear until the latest version arrives. A travel diary might reasonably keep yesterday's version. A gallery under editorial review might need to flag it. Those choices belong in the product requirements before you choose a storage library.
+
+## Write a restart note
+
+Before closing the laptop, leave yourself a note that works without opening a ticket tracker. Here's the one I'd use for the gallery.
+
+```text
+Last good state: temple and lake saved.
+Failure: adding the village changes the lake caption.
+Next check: compare the ID before and after filtering.
+Needs a connection: replace the village preview.
+```
+
+Tomorrow, start with that note in a plain text editor. If you can reproduce the failure with a local folder and the five names, you've bought yourself a useful work session. If the next step says “open the message with the screenshot”, save the relevant test example locally before you leave, following your project's rules for handling data.
+
+A ten-minute task at a desk with Wi-Fi can take the entire next morning when the only copy of the input is sitting in a chat thread.
 
 ## A test before the next trip
 

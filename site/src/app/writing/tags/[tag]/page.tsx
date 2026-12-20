@@ -1,3 +1,4 @@
+import { WritingCards } from "@/components/writing/WritingCards";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -5,7 +6,6 @@ import { MetaLabel } from "@/components/ui/MetaLabel";
 import { getAllTags, getEntriesByTag } from "@/lib/content/loader";
 import { matchTagFromParam, tagToParam } from "@/lib/content/tags";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { EntryListSimple } from "@/components/content/EntryList";
 import { indexPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({
@@ -48,10 +48,7 @@ export default async function WritingTagPage({
       <MetaLabel>WRITING / TAG</MetaLabel>
       <h1 className="mt-4 font-display text-4xl text-paper">{tag}</h1>
       <div className="mt-12">
-        <EntryListSimple
-          entries={entries.map((e) => e.frontmatter)}
-          hrefPrefix="/writing"
-        />
+        <WritingCards entries={entries} />
       </div>
       <Link
         href="/writing"

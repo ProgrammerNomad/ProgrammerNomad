@@ -1,3 +1,4 @@
+import { totalPages, WRITING_PAGE_SIZE } from "@/lib/utils";
 import type { MetadataRoute } from "next";
 import { getAllEntries } from "@/lib/content/loader";
 import { tagToParam } from "@/lib/content/tags";
@@ -43,6 +44,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   const writing = await getAllEntries("writing");
+  for (
+    let page = 2;
+    page <= totalPages(writing.length, WRITING_PAGE_SIZE);
+    page++
+  ) {
+    entryRoutes.push({ url: siteUrl + "/writing/page/" + page });
+  }
   const tagRoutes: MetadataRoute.Sitemap = [
     ...new Set(writing.flatMap((w) => w.frontmatter.tags)),
   ].map((tag) => ({

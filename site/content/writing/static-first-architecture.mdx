@@ -1,26 +1,87 @@
 ---
-title: "Static-First Architecture"
+title: "How to build a travel blog that opens on slow Wi-Fi"
 slug: "static-first-architecture"
-summary: "Why build-time content and progressive enhancement beat premature complexity."
+summary: "A static-first Next.js and MDX walkthrough for publishing a photo journal, testing a weak connection and finding missing posts in the sitemap."
 date: "2026-08-15"
 published: true
 tags:
   - Architecture
   - Web
-cover: "/images/writing/static-first.svg"
-ogImage: "/og/home.png"
+cover: "/images/writing/laptop.webp"
+ogImage: "/images/writing/laptop.webp"
+updatedAt: "2026-12-20"
 ---
 
-Git-managed MDX, validated at build time, keeps the editorial loop simple.
+Imagine opening a trek report on a phone just as the guesthouse Wi-Fi starts dropping out. The title arrives. A dark rectangle reserves space for the mountains. The paragraph you came for is still missing.
 
-<Callout title="Principle">
-  Ship HTML first; enhance with WebGL and motion only when the baseline is fast.
-</Callout>
+If the connection disappears right now, what can you read?
 
-## Build-time validation
+That's the question behind the way this travel blog is built. The headline, story, captions and links can all be prepared before a visitor asks for them. The interactive parts have a separate job. They let the reader explore an idea once the basic page is there.
 
-Zod frontmatter and an MDX AST allowlist catch mistakes before deploy.
+## Decide what the first response must contain
 
-## Deployment
+Take the [Pangi motorcycle essay](/writing/pangi-motorcycle-photo-essay). The reader can reverse the order of four photographs. If that control is slow to start, the opening paragraph should still explain why a yellow bag matters. The later photographs still need descriptions. The link to the original journal still needs to open.
 
-Netlify’s Next adapter preserves dynamic routes, metadata, and feeds without forcing static export on day one.
+Write a similar list for one page of your own. If you're building a trip report, try the place name, the date of the trip, the most useful observation and a link back to the destination. If you're building a programming tutorial, try the symptom, the smallest example and the expected result.
+
+Put those things directly into the page. Save the interactive comparison, animated map or clipboard shortcut for the layer that runs in the browser.
+
+<Figure src="/images/travel/rishikesh-2026/03.jpg" alt="Blue rafts and groups of people at the edge of the river in Shivpuri" caption="Shivpuri, May 2026. Even if this photograph takes a few seconds to arrive, the caption can already tell you where you are." />
+
+## Give one story a permanent address
+
+On this site each Writing article lives in a Markdown file with an MDX extension. The first few lines describe the story. The rest is the article. Here's a deliberately unpublished example you can adapt.
+
+```yaml
+---
+title: "A morning at the river"
+slug: "morning-at-the-river"
+summary: "Three photographs from the riverbank before breakfast."
+date: "2026-05-16"
+published: false
+tags: ["Travel", "Photography"]
+cover: "/images/travel/rishikesh-2026/03.jpg"
+---
+```
+
+The cover path is relative to the site's public folder. The slug becomes the last part of the address. You can rewrite a title several times without breaking a link you sent to a friend, provided you leave that slug alone.
+
+In this project the article loader reads the files, checks their metadata and excludes drafts from public lists. The archive uses the title, photograph and summary. The article view uses the same record and adds the body. A flag called `featured` makes a published Writing post eligible for one of three places on the homepage.
+
+## Test the page before leaving a good connection
+
+From the site directory, these are the checks for this repository. Other projects may give the scripts different names.
+
+```sh
+npm run validate:content
+npm run build
+npm run start
+```
+
+Run the build while you still have a connection. This project fetches fonts during a fresh build, and a missing network resource can stop it before you get a local preview. If you already have a working build, keep it available while travelling.
+
+Open the article in a fresh tab. In the browser's network tools, disable the cache and choose a slow connection. Reload and look at what appears before the largest photograph.
+
+- Can you read the opening paragraph?
+- Can you tell where the first image will appear, or does the text jump when it loads?
+- Can you follow the link to another story before touching an interactive control?
+
+Now try with JavaScript disabled. Use the browser's page source to search for one distinctive sentence in the middle of the story. If the only copy is buried in a script, inspect the visible page again. A reader needs actual paragraphs.
+
+## Make the big picture earn its download
+
+The tall motorcycle portrait in the Pangi essay is 1,920 pixels wide and 3,413 pixels high. In a thumbnail strip it may occupy less space than your thumb. The full portrait and that thumbnail should have different delivery sizes even when they come from the same file.
+
+The figure component here supplies image dimensions and a description of how much space the picture occupies. In the browser, check which file was actually requested at phone width. Then open the same page at desktop width. The browser may choose a larger version on a high-density phone, so compare the requested pixels with the display size before drawing a conclusion.
+
+Keep one original in your archive. Export a web copy, check it at the width people will actually read and leave enough detail for the thing your caption asks them to notice.
+
+## Find a missing post
+
+If a new story opens directly but a friend can't find it, work backwards. Check the Writing archive and the topic page. Look at the next archive page if an older post has moved. Then open the [sitemap](/sitemap.xml) and search for the exact slug.
+
+Here the sitemap takes published records from the same loader as the archive. A fresh production build picks up a newly published article and recalculates how many archive pages exist. Preview environments can deliberately disable indexing. A listing in the sitemap is a way to advertise a URL, not proof that a search engine has indexed it.
+
+Finally, try the page in a new tab with the connection completely off. This is a different test. A prebuilt page still has to reach the phone once. For the difference between a working link and a saved file, try [the offline gallery experiment](/writing/offline-travel-gallery).
+
+Cover photograph by Negative Space via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Resized and converted to WebP.

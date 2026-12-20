@@ -6,6 +6,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
+    "sync:repos": "node scripts/sync-public-repos.mjs",
     "dev": "node scripts/next-cli.cjs dev",
     "build": "node scripts/next-cli.cjs build",
     "start": "node scripts/next-cli.cjs start",

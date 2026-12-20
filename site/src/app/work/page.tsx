@@ -1,4 +1,6 @@
 import { Container } from "@/components/ui/Container";
+import { RepositoryIndex } from "@/components/work/RepositoryIndex";
+import repos from "../../../content/github-repos.json";
 import { AtlasHeading } from "@/components/ui/AtlasHeading";
 import { WorkFilterGrid } from "@/components/work/WorkFilterGrid";
 import { getAllEntries } from "@/lib/content/loader";
@@ -35,12 +37,14 @@ export default async function WorkIndexPage() {
         description="Tools, libraries, and experiments. Explore what they do, how they fit together, and the source behind them."
       >
         <p className="atlas-meta mt-8">
-          {entries.length} projects / Web · Mobile · IoT
+          {entries.length} selected projects / Web · Mobile · IoT
         </p>
+        <a href="#repositories" className="atlas-button mt-5">Browse all {repos.length} GitHub repositories ↓</a>
       </AtlasHeading>
       <div className="mt-12">
         <WorkFilterGrid entries={ordered.map((e) => e.frontmatter)} />
       </div>
+      <RepositoryIndex />
     </Container>
   );
 }

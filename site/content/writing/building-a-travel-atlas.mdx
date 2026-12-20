@@ -6,8 +6,8 @@ date: "2026-12-20"
 published: true
 featured: true
 tags: ["Engineering", "Travel"]
-cover: "/images/travel/rishikesh-2026/03.jpg"
-ogImage: "/images/travel/rishikesh-2026/03.jpg"
+cover: "/images/writing/manali.webp"
+ogImage: "/images/writing/manali.webp"
 ---
 
 There's a surprisingly difficult question hiding under the spinning globe on my homepage. How many times have I been to Manali?
@@ -23,6 +23,39 @@ Start with Manali below. Then choose Nainital and finally Pangi Valley. The litt
 <AtlasExplorer />
 
 The interesting part of that control is the number in brackets. A designer could make the pin bigger for every visit, but that would hide neighbouring towns in the most crowded part of the map. Putting the number in a list also gives someone using a keyboard a way to reach a place smaller than their fingertip.
+
+## The view that a pin cannot give you
+
+<Figure src="/images/writing/manali.webp" width={1600} height={1039} alt="Bright rooftops in Manali beneath a wooded slope dusted with snow" caption="Manali in June 2017, photographed by Neerajsinghazm. This is a reference view from before the three visits in my journal." />
+
+[Manali City by Neerajsinghazm](https://commons.wikimedia.org/wiki/File:Manali_City.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · Resized and converted to WebP under the same license.
+
+Try to decide where to put a single marker on that photograph. Would you pick the busiest patch of roofs, the middle of the frame or the spot where the photographer stood?
+
+The answer depends on who will open the link. A friend trying to find your guesthouse needs the entrance. Somebody trying to repeat the photograph needs the viewpoint. A reader looking for everything you've written about Manali needs a way into the collection. The same latitude and longitude would be a poor answer to all three questions at once.
+
+This is where I would start if I were building a travel map from a phone full of photos. Before opening a map library, write the sentence a reader should be able to finish after selecting a pin. For this globe it's “Show me what Shiv has published about this place.”
+
+## Make a ten-minute travel log
+
+You can test that sentence on your next trip without writing any software. Give a place its own line in a plain text note. Add a second line each time you go back. Here's a small example using the published titles in this archive.
+
+```text
+Place     Manali
+2022      Manali
+2023      Manali, Keylong and Jispa
+2025      Manali and Jispa
+```
+
+Now imagine searching the note for Jispa. You get two entries. Search for Keylong and you get one. Select the Manali marker and you should get all three. The place that files a story and the places a story mentions are two different pieces of information.
+
+For a personal archive I'd add three fields while the trip is fresh.
+
+- **Where the story belongs.** Choose one base for the entry, even on a long journey. You can change it later.
+- **What the camera shows.** A view *of* a town from a ridge is different from a view taken *in* the town. A few words here can rescue an otherwise ambiguous photograph.
+- **What can be shared.** Keep a precise room address in the private itinerary. The public story may need only the town and a landmark.
+
+The most useful moment to do this is often the wait before leaving a place. Look through yesterday's photographs. If you already have to guess which side of a bridge you were on, write down the uncertainty. Six months from now a precise-looking pin will be more persuasive than your memory.
 
 ## The line that decides what counts
 
@@ -55,6 +88,16 @@ The first pair lands in the same bucket. The much closer second pair falls on op
 There is a related problem in [CountryKit](https://github.com/ProgrammerNomad/CountryKit), my open-source collection of country data. When a form needs to display a country and store its code, the reader and the program need different things from the same record. The reader wants a familiar name. The program wants an identifier that survives a change in wording.
 
 I'd use that distinction again if this atlas grew down to street level. Give each place a permanent ID, store the display label separately and make each visit point to the ID. Correcting a coordinate would then move a marker without changing its address. Today the rounded key still does both jobs, so editing coordinates deserves a link check.
+
+## Test it like a returning traveller
+
+The easiest map demo is a first visit. The harder test starts a year later, when you return with a new title and a slightly better idea of where the old photograph was taken.
+
+Here's a small regression test you can run on paper. Add the 2025 story to the two older entries. The number of Manali pins should stay at one while the story count goes from two to three. Import the same story again. Both numbers should stay put. Finally, mark one of the three entries private. Its link should disappear from the public list, even if the place itself still appears.
+
+The website checks a version of those rules in its destination tests. For a visual check, compare the list under the little globe with the [full travel atlas](/field-notes). Follow an older story and use the browser's Back button. Could you find the next year without remembering the exact title? If you can't, a persistent link to the selected place would help more than another animation.
+
+One last test is worth doing with the map covered. Read only the list of names and links. If the list works by itself, you have a travel index that still makes sense when the globe is slow to load on a hotel connection.
 
 ## What I leave off the map
 
