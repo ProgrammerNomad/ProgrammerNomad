@@ -30,6 +30,11 @@
   { "label": "Jispa", "lat": 32.64, "lng": 77.18 },
   { "label": "Madkote", "lat": 30, "lng": 80.25 },
   { "label": "Dehradun", "lat": 30.32, "lng": 78.03 },
+  { "label": "Sonamarg", "lat": 34.30, "lng": 75.29 },
+  { "label": "Kargil", "lat": 34.56, "lng": 76.13 },
+  { "label": "Patnitop", "lat": 33.09, "lng": 75.33 },
+  { "label": "Zoji La", "lat": 34.28, "lng": 75.47 },
+  { "label": "Sissu", "lat": 32.48, "lng": 77.12 },
   { "label": "Sankri", "lat": 31.08, "lng": 78.18, "slug": "kedarkantha-2024" },
   { "label": "Pushkar", "lat": 26.49, "lng": 74.55, "slug": "pushkar-2026" },
   { "label": "Ajmer", "lat": 26.45, "lng": 74.64, "slug": "pushkar-2026" }
