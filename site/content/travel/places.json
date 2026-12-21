@@ -67,5 +67,17 @@
   { "label": "Purwa Falls", "lat": 24.783, "lng": 81.265, "slug": "dharkundi-purwa-2026" },
   { "label": "Dharkundi", "lat": 24.932, "lng": 81.055, "slug": "dharkundi-purwa-2026" },
   { "label": "Kullu Valley", "lat": 32.05, "lng": 77.15, "slug": "himachal-manali-winter-2026" },
-  { "label": "Jawa Forest, Rewa", "lat": 24.976, "lng": 81.322, "slug": "rewa-jungle-route-2026" }
+  { "label": "Jawa Forest, Rewa", "lat": 24.976, "lng": 81.322, "slug": "rewa-jungle-route-2026" },
+  { "label": "Harsil", "lat": 31.036, "lng": 78.741, "slug": "gangotri-harsil-circuit" },
+  { "label": "Gangotri", "lat": 30.994, "lng": 78.940, "slug": "gangotri-harsil-circuit" },
+  { "label": "Chopta", "lat": 30.408, "lng": 79.217, "slug": "tungnath-chopta-trek" },
+  { "label": "Tungnath", "lat": 30.488, "lng": 79.216, "slug": "tungnath-chopta-trek" },
+  { "label": "Jageshwar", "lat": 29.638, "lng": 79.854, "slug": "kumaon-jageshwar-champawat" },
+  { "label": "Bageshwar", "lat": 29.838, "lng": 79.771, "slug": "kumaon-jageshwar-champawat" },
+  { "label": "Champawat", "lat": 29.335, "lng": 80.091, "slug": "kumaon-jageshwar-champawat" },
+  { "label": "Chitkul", "lat": 31.351, "lng": 78.436, "slug": "spiti-kinnaur-circuit" },
+  { "label": "Kaza", "lat": 32.227, "lng": 78.072, "slug": "spiti-kinnaur-circuit" },
+  { "label": "Langza", "lat": 32.273, "lng": 78.079, "slug": "spiti-kinnaur-circuit" },
+  { "label": "Dharamshala", "lat": 32.219, "lng": 76.323, "slug": "dharamshala-palampur" },
+  { "label": "Palampur", "lat": 32.111, "lng": 76.536, "slug": "dharamshala-palampur" }
 ]
