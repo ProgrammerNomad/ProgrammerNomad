@@ -79,5 +79,11 @@
   { "label": "Kaza", "lat": 32.227, "lng": 78.072, "slug": "spiti-kinnaur-circuit" },
   { "label": "Langza", "lat": 32.273, "lng": 78.079, "slug": "spiti-kinnaur-circuit" },
   { "label": "Dharamshala", "lat": 32.219, "lng": 76.323, "slug": "dharamshala-palampur" },
-  { "label": "Palampur", "lat": 32.111, "lng": 76.536, "slug": "dharamshala-palampur" }
+  { "label": "Palampur", "lat": 32.111, "lng": 76.536, "slug": "dharamshala-palampur" },
+  { "label": "Jaisalmer", "lat": 26.913, "lng": 70.916, "slug": "jaisalmer-thar" },
+  { "label": "Ranthambhore", "lat": 26.017, "lng": 76.455, "slug": "ranthambhore-sawaimadhopur" },
+  { "label": "Mathura", "lat": 27.492, "lng": 77.674, "slug": "mathura-vrindavan" },
+  { "label": "Vrindavan", "lat": 27.581, "lng": 77.696, "slug": "mathura-vrindavan" },
+  { "label": "Dhordo", "lat": 23.834, "lng": 69.518, "slug": "rann-of-kutch" },
+  { "label": "Dholavira", "lat": 23.889, "lng": 70.213, "slug": "rann-of-kutch" }
 ]
