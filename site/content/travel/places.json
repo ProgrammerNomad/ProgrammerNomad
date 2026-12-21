@@ -50,5 +50,15 @@
   { "label": "Sissu", "lat": 32.48, "lng": 77.12 },
   { "label": "Sankri", "lat": 31.08, "lng": 78.18, "slug": "kedarkantha-2024" },
   { "label": "Pushkar", "lat": 26.49, "lng": 74.55, "slug": "pushkar-2026" },
-  { "label": "Ajmer", "lat": 26.45, "lng": 74.64, "slug": "pushkar-2026" }
+  { "label": "Ajmer", "lat": 26.45, "lng": 74.64, "slug": "pushkar-2026" },
+  { "label": "Amber Fort", "lat": 26.99, "lng": 75.85, "slug": "jaipur-2026" },
+  { "label": "Nahargarh Fort", "lat": 26.94, "lng": 75.82, "slug": "jaipur-2026" },
+  { "label": "Lake Pichola", "lat": 24.57, "lng": 73.68, "slug": "udaipur" },
+  { "label": "Sajjangarh", "lat": 24.59, "lng": 73.64, "slug": "udaipur" },
+  { "label": "Taj Mahal", "lat": 27.17, "lng": 78.04, "slug": "agra-2026" },
+  { "label": "Mehtab Bagh", "lat": 27.18, "lng": 78.04, "slug": "agra-2026" },
+  { "label": "Buland Darwaza", "lat": 27.09, "lng": 77.66, "slug": "fatehpur-sikri" },
+  { "label": "Bara Imambara", "lat": 26.87, "lng": 80.91, "slug": "lucknow-2025" },
+  { "label": "Ram Ghat", "lat": 25.17, "lng": 80.87, "slug": "chitrakoot-2018" },
+  { "label": "Kamadgiri", "lat": 25.19, "lng": 80.83, "slug": "chitrakoot-2018" }
 ]

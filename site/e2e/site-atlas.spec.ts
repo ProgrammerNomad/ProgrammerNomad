@@ -174,7 +174,7 @@ test("atlas filters, list alternative and story return selection", async ({
 test("travel chapters and gallery are keyboard usable without showing TODOs", async ({
   page,
 }) => {
-  await page.goto("/field-notes/agra-2026");
+  await page.goto("/field-notes/rishikesh-2026");
   await expect(page.locator("main")).not.toContainText("TODO");
   await expect(page.getByText("Route notes not yet recorded.")).toBeVisible();
   await page.goto("/field-notes/madhmaheshwar");
