@@ -85,5 +85,18 @@
   { "label": "Mathura", "lat": 27.492, "lng": 77.674, "slug": "mathura-vrindavan" },
   { "label": "Vrindavan", "lat": 27.581, "lng": 77.696, "slug": "mathura-vrindavan" },
   { "label": "Dhordo", "lat": 23.834, "lng": 69.518, "slug": "rann-of-kutch" },
-  { "label": "Dholavira", "lat": 23.889, "lng": 70.213, "slug": "rann-of-kutch" }
+  { "label": "Dholavira", "lat": 23.889, "lng": 70.213, "slug": "rann-of-kutch" },
+  { "label": "Madurai", "lat": 9.919, "lng": 78.119, "slug": "tamil-nadu-madurai-rameswaram-kanniyakumari" },
+  { "label": "Rameswaram", "lat": 9.288, "lng": 79.313, "slug": "tamil-nadu-madurai-rameswaram-kanniyakumari" },
+  { "label": "Kanniyakumari", "lat": 8.088, "lng": 77.538, "slug": "tamil-nadu-madurai-rameswaram-kanniyakumari" },
+  { "label": "Varanasi", "lat": 25.310, "lng": 83.010, "slug": "varanasi-ghats" },
+  { "label": "Khajuraho", "lat": 24.852, "lng": 79.920, "slug": "khajuraho-temples" },
+  { "label": "Kolkata", "lat": 22.545, "lng": 88.343, "slug": "west-bengal-kolkata-digha-sundarbans" },
+  { "label": "Digha", "lat": 21.627, "lng": 87.508, "slug": "west-bengal-kolkata-digha-sundarbans" },
+  { "label": "Sundarbans", "lat": 21.949, "lng": 89.183, "slug": "west-bengal-kolkata-digha-sundarbans" },
+  { "label": "Bodh Gaya", "lat": 24.696, "lng": 84.991, "slug": "bihar-journey" },
+  { "label": "Nalanda", "lat": 25.136, "lng": 85.444, "slug": "bihar-journey" },
+  { "label": "Pattaya", "lat": 12.927, "lng": 100.877, "slug": "thailand-krabi-phuket-pattaya-2026" },
+  { "label": "Phuket", "lat": 7.880, "lng": 98.392, "slug": "thailand-krabi-phuket-pattaya-2026" },
+  { "label": "Krabi", "lat": 8.086, "lng": 98.906, "slug": "thailand-krabi-phuket-pattaya-2026" }
 ]
