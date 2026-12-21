@@ -62,5 +62,10 @@
   { "label": "Ram Ghat", "lat": 25.17, "lng": 80.87, "slug": "chitrakoot-2018" },
   { "label": "Kamadgiri", "lat": 25.19, "lng": 80.83, "slug": "chitrakoot-2018" },
   { "label": "Sanchi", "lat": 23.48, "lng": 77.74, "slug": "vidisha-2019" },
-  { "label": "Shivpuri", "lat": 25.43, "lng": 77.66, "slug": "kota-shivpuri-2022" }
+  { "label": "Shivpuri", "lat": 25.43, "lng": 77.66, "slug": "kota-shivpuri-2022" },
+  { "label": "Rewa", "lat": 24.538, "lng": 81.295, "slug": "rewa-jungle-route-2026" },
+  { "label": "Purwa Falls", "lat": 24.783, "lng": 81.265, "slug": "dharkundi-purwa-2026" },
+  { "label": "Dharkundi", "lat": 24.932, "lng": 81.055, "slug": "dharkundi-purwa-2026" },
+  { "label": "Kullu Valley", "lat": 32.05, "lng": 77.15, "slug": "himachal-manali-winter-2026" },
+  { "label": "Jawa Forest, Rewa", "lat": 24.976, "lng": 81.322, "slug": "rewa-jungle-route-2026" }
 ]
