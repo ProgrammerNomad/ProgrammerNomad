@@ -60,5 +60,7 @@
   { "label": "Buland Darwaza", "lat": 27.09, "lng": 77.66, "slug": "fatehpur-sikri" },
   { "label": "Bara Imambara", "lat": 26.87, "lng": 80.91, "slug": "lucknow-2025" },
   { "label": "Ram Ghat", "lat": 25.17, "lng": 80.87, "slug": "chitrakoot-2018" },
-  { "label": "Kamadgiri", "lat": 25.19, "lng": 80.83, "slug": "chitrakoot-2018" }
+  { "label": "Kamadgiri", "lat": 25.19, "lng": 80.83, "slug": "chitrakoot-2018" },
+  { "label": "Sanchi", "lat": 23.48, "lng": 77.74, "slug": "vidisha-2019" },
+  { "label": "Shivpuri", "lat": 25.43, "lng": 77.66, "slug": "kota-shivpuri-2022" }
 ]

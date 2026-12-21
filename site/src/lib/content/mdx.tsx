@@ -1,4 +1,5 @@
 import { compileMDX } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import { mdxComponents } from "./mdx-components";
 
 export async function renderMdx(source: string) {
@@ -7,6 +8,9 @@ export async function renderMdx(source: string) {
     components: mdxComponents,
     options: {
       parseFrontmatter: false,
+      mdxOptions: {
+        remarkPlugins: [remarkGfm],
+      },
     },
   });
   return content;
