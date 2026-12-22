@@ -8,7 +8,7 @@ Skipped photo groups: D:\Nomad\DJI Apr 13-19 2026 (Ghaziabad/Agra family event, 
 
 | slug | dates | place | photo source | published | TODO |
 |---|---|---|---|---|---|
-| madhmaheshwar (updated) | 2026-09-26 to 2026-09-28 (date fixed from 2026-06-01) | Madhmaheshwar | D:\madhmaheshwar\social_picks + drone\DJI_001 | true | costs, YouTube id |
+| madhmaheshwar (updated) | 2026-09-26 to 2026-09-28 (date fixed from 2026-06-01) | Madhmaheshwar | D:\madhmaheshwar\social_picks + drone\DJI_001; published gallery uses 05.jpg only | true | YouTube id |
 | udaipur (unchanged) | - | Udaipur | no matching photos | true | photos still placeholder |
 | fatehpur-sikri (unchanged) | - | Fatehpur Sikri | no matching photos (Apr 2026 Agra drone shots are a family event) | true | photos still placeholder |
 | chitrakoot-2018 | 2018-02-12 | Chitrakoot Dham | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
@@ -29,7 +29,8 @@ Skipped photo groups: D:\Nomad\DJI Apr 13-19 2026 (Ghaziabad/Agra family event, 
 | manali-lahaul-2023 | 2023-10-23 to 2023-10-24 | Manali | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
 | bangkok-2024 | 2024-03-15 to 2024-03-24 | Bangkok | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
 | mussoorie-2024 | 2024-04-20 to 2024-04-21 | Mussoorie | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
-| mangawan-2024 | 2024-06-22 to 2024-06-26 | Mangawan | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
+| mangawan-2024 | 2024-06-22 to 2024-06-26 | Mangawan | Wikimedia Commons Rewa/Vindhya plateau reference landscapes | true | route not recorded; costs omitted |
+| prayagraj-sangam-2026 | 2026-05 (exact day not recorded) | Triveni Sangam, Prayagraj | Wikimedia Commons landscape references | true | exact day, route transport, costs |
 | leh-srinagar-2024 | 2024-08-14 to 2024-08-23 | Srinagar | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
 | nainital-2025 | 2025-02-09 to 2025-02-15 | Nainital | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
 | haridwar-devprayag-2025 | 2025-04-13 to 2025-04-14 | Devprayag | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
@@ -39,24 +40,8 @@ Skipped photo groups: D:\Nomad\DJI Apr 13-19 2026 (Ghaziabad/Agra family event, 
 | jaipur-2026 | 2026-01-16 to 2026-01-27 | Jaipur | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
 | agra-2026 | 2026-04-18 to 2026-04-19 | Agra | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
 | pithoragarh-2026 | 2026-05-01 to 2026-05-05 | Pithoragarh | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
-| rishikesh-2026 | 2026-05-16 to 2026-05-17 | Shivpuri, Rishikesh | D:\Nomad\DJI | true | route, costs, YouTube id |
+| rishikesh-2026 | 2026-05-16 to 2026-05-17 | Shivpuri, Rishikesh | D:\Nomad\DJI | true | costs, YouTube id |
 | jammu-srinagar-manali-2026 | 2026-06-19 to 2026-06-28 | Jammu | none on laptop (Google Photos only) | false | photos, route, costs; review before publishing |
-| pangi-lahaul-2026 | 2026-06-22 to 2026-06-23 | Pangi Valley | D:\Nomad\DJI | true | route, costs, YouTube id |
-| trip-2018-04 | 2018-04-02 to 2018-04-06 | Unknown | none | false | place, photos, everything |
-| trip-2019-06 | 2019-06-07 to 2019-06-10 | Unknown | none | false | place, photos, everything |
-| trip-2020-06 | 2020-06-22 to 2020-06-24 | Unknown | none | false | place, photos, everything |
-| trip-2020-10 | 2020-10-25 to 2020-10-27 | Unknown | none | false | place, photos, everything |
-| trip-2021-10 | 2021-10-27 to 2021-10-28 | Unknown | none | false | place, photos, everything |
-| trip-2022-06 | 2022-06-16 to 2022-06-18 | Unknown | none | false | place, photos, everything |
-| trip-2022-12 | 2022-12-12 to 2022-12-21 | Unknown | none | false | place, photos, everything |
-| trip-2023-02 | 2023-02-18 to 2023-02-21 | Unknown | none | false | place, photos, everything |
-| trip-2024-05 | 2024-05-12 to 2024-05-15 | Unknown | none | false | place, photos, everything |
-| trip-2024-09 | 2024-09-12 to 2024-09-24 | Unknown | none | false | place, photos, everything |
-| trip-2025-09 | 2025-09-23 to 2025-09-25 | Unknown | none | false | place, photos, everything |
-| trip-2025-10 | 2025-10-17 to 2025-10-22 | Unknown | none | false | place, photos, everything |
-| trip-2025-11 | 2025-11-15 to 2025-11-19 | Unknown | none | false | place, photos, everything |
-| trip-2025-12 | 2025-12-26 to 2025-12-27 | Unknown | none | false | place, photos, everything |
-| trip-2026-02 | 2026-02-21 to 2026-02-27 | Unknown | none | false | place, photos, everything |
-| trip-2026-07 | 2026-07-07 to 2026-07-08 | Unknown | none | false | place, photos, everything |
+| pangi-lahaul-2026 | 2026-06-22 to 2026-06-23 | Pangi Valley | D:\Nomad\DJI | true | named pass, costs, YouTube id |
 
-Other: places.json now has 31 points (all named places, no duplicates). about/timeline.json is career, not travel, so it was not changed. Row 1 (Vidisha 2016, single day) and the Sep 26 2026 Devprayag day (part of the Madhmaheshwar trip) were not given posts. pangi-lahaul-2026 (Jun 22-23) probably belongs to the Jun 19-28 Jammu-Srinagar-Manali trip; merge if you prefer.
+Other: places.json now includes Triveni Sangam, Prayagraj and Mangawan, Rewa, plus the existing Madhmaheshwar, Rishikesh, and Pangi Valley pins. about/timeline.json is career, not travel, so it was not changed. The 16 unidentified trip-YYYY-MM drafts were removed. exploring-the-himalayas.mdx and the 7 non-travel Field Guide drafts stay unpublished. Row 1 (Vidisha 2016, single day) and the Sep 26 2026 Devprayag day (part of the Madhmaheshwar trip) were not given posts. pangi-lahaul-2026 (Jun 22-23) probably belongs to the Jun 19-28 Jammu-Srinagar-Manali trip; merge if you prefer.

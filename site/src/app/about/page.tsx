@@ -55,7 +55,7 @@ export default async function AboutPage() {
       alt: "Rishikesh Himalayan river expedition",
     },
     {
-      src: "/images/travel/madhmaheshwar/cover.jpg",
+      src: "/images/travel/madhmaheshwar/05.jpg",
       alt: "Madhmaheshwar high altitude trail",
     },
     {
