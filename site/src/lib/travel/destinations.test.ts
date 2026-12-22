@@ -75,7 +75,7 @@ describe("shared atlas destinations", () => {
     ).toBe(true);
     expect(count).toBe(atlas.length);
     const bangkok = atlas.find((d) => d.label === "Bangkok");
-    expect(bangkok?.visits.every((v) => v.photoCount === 0)).toBe(true);
+    expect(bangkok?.visits.every((v) => v.photoCount > 0)).toBe(true);
     expect(new Set(atlas.map((place) => place.id)).size).toBe(atlas.length);
     expect(atlas.length).toBeGreaterThan(0);
     expect(
