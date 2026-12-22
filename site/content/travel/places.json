@@ -94,6 +94,8 @@
   { "label": "Kolkata", "lat": 22.545, "lng": 88.343, "slug": "west-bengal-kolkata-digha-sundarbans" },
   { "label": "Digha", "lat": 21.627, "lng": 87.508, "slug": "west-bengal-kolkata-digha-sundarbans" },
   { "label": "Sundarbans", "lat": 21.949, "lng": 89.183, "slug": "west-bengal-kolkata-digha-sundarbans" },
+  { "label": "Triveni Sangam, Prayagraj", "lat": 25.424, "lng": 81.885, "slug": "prayagraj-sangam-2026" },
+  { "label": "Mangawan, Rewa", "lat": 24.667, "lng": 81.150, "slug": "mangawan-2024" },
   { "label": "Bodh Gaya", "lat": 24.696, "lng": 84.991, "slug": "bihar-journey" },
   { "label": "Nalanda", "lat": 25.136, "lng": 85.444, "slug": "bihar-journey" },
   { "label": "Pattaya", "lat": 12.927, "lng": 100.877, "slug": "thailand-krabi-phuket-pattaya-2026" },
