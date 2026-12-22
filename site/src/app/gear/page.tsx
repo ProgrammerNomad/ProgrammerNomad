@@ -9,7 +9,7 @@ import { AtlasHeading } from "@/components/ui/AtlasHeading";
 import { PackingChecklist } from "@/components/gear/PackingChecklist";
 
 export const metadata = indexPageMetadata(
-  "Gear & Tools – Nomad Programmer",
+  "Gear & Tools - Nomad Programmer",
   "Laptop, cameras, software, and editing tools for coding and travel filmmaking.",
   "/gear",
 );

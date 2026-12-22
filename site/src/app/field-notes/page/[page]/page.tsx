@@ -18,7 +18,7 @@ export async function generateMetadata({
 }) {
   const { page } = await params;
   return indexPageMetadata(
-    `Field Notes – Page ${page}`,
+    `Field Notes - Page ${page}`,
     "More journeys and practical notes from the field.",
     `/field-notes/page/${page}`,
   );

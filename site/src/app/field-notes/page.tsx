@@ -16,7 +16,7 @@ import { JourneyShelf } from "@/components/travel/JourneyShelf";
 import type { FieldNotesFrontmatter } from "@/lib/validation/schemas";
 
 export const metadata = indexPageMetadata(
-  "Travel Stories – Nomad Programmer",
+  "Travel Stories - Nomad Programmer",
   "Trip notes, maps, and remote-work tips from travels across India.",
   "/field-notes",
 );

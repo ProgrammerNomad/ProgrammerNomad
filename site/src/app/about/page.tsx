@@ -17,7 +17,7 @@ import { renderMdx } from "@/lib/content/mdx";
 import { indexPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = indexPageMetadata(
-  "About Shiv Singh – Nomad Programmer",
+  "About Shiv Singh - Nomad Programmer",
   "Story, timeline, skills, and press kit for Shiv Singh - Nomad Programmer.",
   "/about",
 );

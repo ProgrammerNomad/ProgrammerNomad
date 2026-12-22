@@ -22,7 +22,7 @@ const twitterDefaults = {
 export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Nomad Programmer – Shiv Singh | Tech by Profession, Traveler by Soul",
+    default: "Nomad Programmer - Shiv Singh | Tech by Profession, Traveler by Soul",
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -32,13 +32,13 @@ export const rootMetadata: Metadata = {
     type: "website",
     url: "/",
     siteName: SITE_NAME,
-    title: "Nomad Programmer – Shiv Singh | Tech by Profession, Traveler by Soul",
+    title: "Nomad Programmer - Shiv Singh | Tech by Profession, Traveler by Soul",
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     ...twitterDefaults,
-    title: "Nomad Programmer – Shiv Singh",
+    title: "Nomad Programmer - Shiv Singh",
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },

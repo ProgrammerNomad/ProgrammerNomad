@@ -48,7 +48,7 @@ Publication counts use `published: true`, matching the content model; file exist
 | --- | --- | --- |
 | Portrait | `public/images/shiv-singh.jpg` | 2316 × 3088, approximately 812 KB source. Preserve the original; use responsive delivery. |
 | Madhmaheshwar | `public/images/travel/madhmaheshwar/`: cover + 5 images | Mixed landscape, portrait and wide frames. Largest source is approximately 1.14 MB. |
-| Pangi–Lahaul | `public/images/travel/pangi-lahaul-2026/`: cover + 4 images | Includes a 1920 × 3413 portrait frame; do not force every frame into a landscape crop. |
+| Pangi-Lahaul | `public/images/travel/pangi-lahaul-2026/`: cover + 4 images | Includes a 1920 × 3413 portrait frame; do not force every frame into a landscape crop. |
 | Rishikesh | `public/images/travel/rishikesh-2026/`: cover + 3 images | Landscape images available for reuse in their correct trip context. |
 | Project graphics | `public/images/work/`: default and two project-specific SVG files | These are graphics, not evidence of real product interfaces. Check publication status before surfacing them. |
 | Writing / guide graphics | Existing SVG covers under `public/images/writing/` and `public/images/field-notes/` | Reuse where explanatory; do not require an illustration for every article. |
@@ -221,7 +221,7 @@ No auto-sending, invented response-time promise or claim of successful delivery 
 
 ### Global navigation, footer and secondary states
 
-Preserve the single-line desktop wordmark, two-line mobile treatment and completed sequence: wordmark settles by 1050ms, route draws at 1100–2100ms, terminal waypoint appears at 2100–2320ms. No new footer redesign is needed.
+Preserve the single-line desktop wordmark, two-line mobile treatment and completed sequence: wordmark settles by 1050ms, route draws at 1100-2100ms, terminal waypoint appears at 2100-2320ms. No new footer redesign is needed.
 
 Audit active navigation, skip link, search dialog focus, mobile menu escape/return behavior, breadcrumbs and back links. Review removal of ambient looping orbs/header ping separately; do not silently change them as part of project-preview work.
 
@@ -236,11 +236,11 @@ All durations below are proposed limits except the already implemented footer. P
 | Interaction | Purpose / trigger | Timing | Touch and keyboard | Reduced motion / visibility / cost |
 | --- | --- | --- | --- | --- |
 | Globe | Explore destinations; autoplay while visible | Preserve existing slow rotation and pause control | Native scrolling; accessible turn/pause/select controls; explicit story link | Static poster for reduced motion or failed WebGL; pause offscreen/hidden; lazy renderer and capped DPR retained |
-| Editorial reveal | Establish hierarchy on first viewport entry | 350–500ms ease-out, ≤12px movement; stagger ≤60ms | No hover requirement; never delays focus or reading | Immediate visible content for reduced motion/no JS; run once, no persistent loop; opacity/transform only |
-| Destination panel | Explain selection change | 160–220ms ease-out | Same controls for touch/keyboard; announce selected title without moving focus unexpectedly | Instant swap under reduced motion; no autoplay carousel; reserve image space and defer unselected large media |
-| Timeline disclosure | Reveal additional documented context | 180–240ms ease-out | Native details/button semantics; Enter/Space; retain chronological reading order | Instant open/close; only animate the interacted item; no scroll-linked scrub |
-| Project diagram | Clarify one selected component | 150–200ms ease-out highlight | Tap/click/keyboard; plain-text equivalent; no hover-only explanation | Instant highlight; static HTML/SVG, no continuously animated particles or connectors |
-| Gallery | Open and inspect a photograph | 150–200ms opacity | Buttons, Escape, arrows and focus restoration; swipe never the only control | Instant dialog under reduced motion; load full-size media on demand; no automatic slideshow |
+| Editorial reveal | Establish hierarchy on first viewport entry | 350-500ms ease-out, ≤12px movement; stagger ≤60ms | No hover requirement; never delays focus or reading | Immediate visible content for reduced motion/no JS; run once, no persistent loop; opacity/transform only |
+| Destination panel | Explain selection change | 160-220ms ease-out | Same controls for touch/keyboard; announce selected title without moving focus unexpectedly | Instant swap under reduced motion; no autoplay carousel; reserve image space and defer unselected large media |
+| Timeline disclosure | Reveal additional documented context | 180-240ms ease-out | Native details/button semantics; Enter/Space; retain chronological reading order | Instant open/close; only animate the interacted item; no scroll-linked scrub |
+| Project diagram | Clarify one selected component | 150-200ms ease-out highlight | Tap/click/keyboard; plain-text equivalent; no hover-only explanation | Instant highlight; static HTML/SVG, no continuously animated particles or connectors |
+| Gallery | Open and inspect a photograph | 150-200ms opacity | Buttons, Escape, arrows and focus restoration; swipe never the only control | Instant dialog under reduced motion; load full-size media on demand; no automatic slideshow |
 | Video | Start intentionally chosen film | No decorative player entrance needed | Explicit play button; keyboard-operable player | No autoplay; do not keep background/offscreen media playing where controllable; disclose external-player limitations |
 | Footer | Close the page with the established signature | Preserve current 2320ms total entrance | Real text; no interaction required | Static for reduced motion/no JS; once only; existing hover sweep remains single-pass |
 

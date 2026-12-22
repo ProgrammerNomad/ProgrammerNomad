@@ -11,7 +11,7 @@ import { VideoLibrary } from "@/components/video/VideoLibrary";
 import videoCatalog from "../../../content/youtube/catalog.json";
 
 export const metadata = indexPageMetadata(
-  "Nomad Programmer YouTube Videos – Tech & Travel",
+  "Nomad Programmer YouTube Videos - Tech & Travel",
   "Latest coding tutorials and travel films from the Nomad Programmer YouTube channel.",
   "/videos",
 );

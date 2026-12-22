@@ -60,9 +60,9 @@ Saved screenshots are in the task's visualization `site-review` folder: `footer-
 
 Starting from clean commit `9fb6679`, only the footer component, its stylesheet, its browser test and this note were changed. Typography, responsive layout, hover treatment, globe, project cards and all other page content were preserved.
 
-- 0–1050ms: the existing staggered clipping reveal completes.
-- 1100–2100ms: the route draws with a smooth acceleration/deceleration curve.
-- 2100–2320ms: one small lime waypoint appears exactly at the route endpoint.
+- 0-1050ms: the existing staggered clipping reveal completes.
+- 1100-2100ms: the route draws with a smooth acceleration/deceleration curve.
+- 2100-2320ms: one small lime waypoint appears exactly at the route endpoint.
 - The sequence runs once and settles completely. Reduced-motion and no-JavaScript rendering remain static and visible.
 - The browser test now asserts the ordering, single iteration and exact endpoint alignment, as well as the existing responsive and accessibility checks.
 

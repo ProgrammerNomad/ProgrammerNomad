@@ -13,7 +13,7 @@ import { isFieldGuide } from "@/lib/content/field-guides";
 import { indexPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = indexPageMetadata(
-  "Writing – Nomad Programmer",
+  "Writing - Nomad Programmer",
   "Interactive travel stories, open-source projects and engineering notes from Shiv Singh, with photographs from the Indian Himalayas.",
   "/writing",
 );

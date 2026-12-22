@@ -3,7 +3,7 @@ export const SITE_NAME = "Nomad Programmer";
 export const AUTHOR_NAME = "Shiv Singh";
 export const SITE_TAGLINE = "Tech by Profession, Traveler by Soul";
 export const SITE_DESCRIPTION =
-  "Nomad Programmer is Shiv Singh – developer, CTO at Mobrilz and YouTube creator sharing coding, open-source projects and travel across India.";
+  "Nomad Programmer is Shiv Singh - developer, CTO at Mobrilz and YouTube creator sharing coding, open-source projects and travel across India.";
 
 export const CONTACT_EMAIL = "shiv@srapsware.com";
 

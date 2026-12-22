@@ -17,7 +17,7 @@ export async function generateMetadata({
   const tag = matchTagFromParam(param, await getAllTags("writing"));
   if (!tag) return {};
   return indexPageMetadata(
-    `${tag} – Writing`,
+    `${tag} - Writing`,
     `Explore Nomad Programmer articles and practical guides tagged ${tag}.`,
     `/writing/tags/${tagToParam(tag)}`,
   );

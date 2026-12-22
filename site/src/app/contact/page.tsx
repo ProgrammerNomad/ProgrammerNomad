@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, PROFILE_SOCIAL_LINKS } from "@/lib/seo/site-config";
 import { indexPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = indexPageMetadata(
-  "Contact & Collaborations – Nomad Programmer",
+  "Contact & Collaborations - Nomad Programmer",
   "Brand collaborations, sponsorships, consulting, and newsletter signup.",
   "/contact",
 );
