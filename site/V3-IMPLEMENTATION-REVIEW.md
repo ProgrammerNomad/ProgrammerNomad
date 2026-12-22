@@ -55,8 +55,8 @@ This is Chromium/local lab evidence, not Safari/Firefox, physical-device testing
 - Genuine project screenshots and gear photographs/models: optional assets remain for the author, as agreed. Current graphics are visibly labelled concepts.
 - Verified film-to-specific-visit associations: no published field note currently supplies one, so none was invented. Video category metadata is not evidence of a dated trip relationship.
 - Unsupported distances, elevations, outcomes and private family details are omitted.
-- Globe data is simplified Natural Earth 110m, using its default de facto boundary policy. Small islands, inland holes and disputed boundary precision are not guaranteed; attribution/revision/license and regeneration are in `src/lib/travel/data/SOURCE.md`.
-- External YouTube availability/map tiles remain third-party dependent. No live contact message was sent and no hosting change was made.
+- Globe and atlas outlines follow Survey of India India boundary data, with Natural Earth India point-of-view polygons for other countries. Small islands, inland holes and fine border detail are simplified; attribution/revision and regeneration are in `src/lib/travel/data/SOURCE.md`.
+- External YouTube availability remains third-party dependent. The Journeys atlas uses self-hosted outlines. No live contact message was sent and no hosting change was made.
 
 See `V3-CONTENT-HANDOFF.md` for exact editing and regeneration instructions.
 

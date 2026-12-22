@@ -1,9 +1,12 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
+import { GeoJSON, MapContainer, Marker, Popup, useMap } from "react-leaflet";
 import { useEffect } from "react";
 import L from "leaflet";
+import type { GeoJsonObject } from "geojson";
+import indiaOutline from "@/lib/travel/data/india-outline.json";
+import atlasCountries from "@/lib/travel/data/atlas-countries.json";
 
 export type MapPlace = {
   lat: number;
@@ -12,6 +15,9 @@ export type MapPlace = {
   href?: string;
   id?: string;
 };
+
+const neighborData = atlasCountries as GeoJsonObject;
+const indiaData = indiaOutline as GeoJsonObject;
 
 const nomadIcon =
   typeof window !== "undefined"
@@ -74,9 +80,26 @@ export function TravelMap({
         className="h-full w-full"
       >
         <MapView places={places} selectedId={selectedId} />
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        <GeoJSON
+          data={neighborData}
+          interactive={false}
+          style={{
+            className: "atlas-neighbor",
+            weight: 1,
+            fillOpacity: 0.55,
+            opacity: 0.75,
+          }}
+        />
+        <GeoJSON
+          data={indiaData}
+          interactive={false}
+          style={{
+            className: "atlas-india",
+            weight: 1.6,
+            fillOpacity: 0.72,
+            opacity: 0.95,
+          }}
+          attribution='Source: <a href="https://surveyofindia.gov.in/">Survey of India, Government of India</a> · Neighbor outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>'
         />
         {places.map((p) => (
           <Marker

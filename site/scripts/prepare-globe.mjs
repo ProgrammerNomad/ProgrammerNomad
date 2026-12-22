@@ -1,10 +1,14 @@
-// Reproducible build-time conversion; no geographic service is needed at runtime.
+// Rebuild globe rings from the checked-in official India outline and
+// Natural Earth India point-of-view country polygons.
 import fs from "node:fs/promises";
-const revision = "f1890d9f152c896d250a77557a5751a93d494776";
-const url = `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${revision}/geojson/ne_110m_admin_0_countries.geojson`;
-const response = await fetch(url);
-if (!response.ok) throw new Error(`Geography download: ${response.status}`);
-const source = await response.json();
+
+const india = JSON.parse(
+  await fs.readFile("src/lib/travel/data/india-outline.json", "utf8"),
+);
+const world = JSON.parse(
+  await fs.readFile("src/lib/travel/data/world-india-pov.json", "utf8"),
+);
+
 function simplify(points, tolerance = 0.25) {
   if (points.length <= 3) return points;
   const start = points[0],
@@ -40,17 +44,33 @@ function simplify(points, tolerance = 0.25) {
       ]
     : [start, end];
 }
-const rings = source.features.flatMap((feature) => {
-  const polygons =
-    feature.geometry.type === "Polygon"
-      ? [feature.geometry.coordinates]
-      : feature.geometry.coordinates;
-  return polygons
-    .map((polygon) =>
-      simplify(polygon[0]).map((p) => p.map((n) => Math.round(n * 100) / 100)),
-    )
-    .filter((ring) => ring.length > 3);
-});
+
+function ringsFromGeometry(geometry) {
+  if (!geometry) return [];
+  if (geometry.type === "Polygon") return [geometry.coordinates[0]];
+  if (geometry.type === "MultiPolygon")
+    return geometry.coordinates.map((polygon) => polygon[0]);
+  return [];
+}
+
+function toGlobeRing(ring, tolerance) {
+  return simplify(ring, tolerance).map((p) =>
+    p.map((n) => Math.round(n * 100) / 100),
+  );
+}
+
+const indiaRings = india.features.flatMap((feature) =>
+  ringsFromGeometry(feature.geometry)
+    .map((ring) => toGlobeRing(ring, 0.18))
+    .filter((ring) => ring.length > 3),
+);
+const worldRings = world.countries.flatMap((country) =>
+  country.rings
+    .map((ring) => toGlobeRing(ring, 0.08))
+    .filter((ring) => ring.length > 3),
+);
+const rings = [...worldRings, ...indiaRings];
+
 await fs.mkdir("src/lib/travel/data", { recursive: true });
 await fs.writeFile(
   "src/lib/travel/data/world-rings.json",
@@ -58,7 +78,8 @@ await fs.writeFile(
 );
 console.log(
   JSON.stringify({
-    revision,
+    indiaRings: indiaRings.length,
+    worldRings: worldRings.length,
     rings: rings.length,
     points: rings.reduce((n, r) => n + r.length, 0),
     bytes: JSON.stringify(rings).length,

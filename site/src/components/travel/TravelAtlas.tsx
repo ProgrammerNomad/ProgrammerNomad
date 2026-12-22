@@ -340,8 +340,8 @@ export function TravelAtlas({
         )}
       </div>
       <p className="text-sm text-paper/55 mt-5">
-        Pins show recorded destinations, not a reconstructed route. Map tiles
-        need an internet connection; the destination list works independently.
+        Pins show recorded destinations, not a reconstructed route. The
+        destination list works independently if the map is unavailable.
       </p>
     </section>
   );

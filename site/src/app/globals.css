@@ -521,14 +521,25 @@ body::after {
 }
 
 /* ──────────────────────────────────────────────
-   Dark tactical map tiles (inverted OSM)
+   Self-hosted atlas outlines
    ────────────────────────────────────────────── */
-.dark-map-tiles .leaflet-tile {
-  filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%);
+.dark-map-tiles .leaflet-container {
+  background: color-mix(in srgb, var(--canvas) 82%, #123044);
 }
-
-[data-theme="light"] .dark-map-tiles .leaflet-tile {
-  filter: none;
+.dark-map-tiles path.atlas-neighbor {
+  stroke: color-mix(in srgb, var(--paper) 42%, transparent);
+  fill: color-mix(in srgb, var(--elevated) 78%, #1a3344);
+}
+.dark-map-tiles path.atlas-india {
+  stroke: var(--lime);
+  fill: color-mix(in srgb, var(--lime) 22%, var(--elevated));
+}
+.dark-map-tiles .leaflet-container .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--canvas) 92%, transparent);
+  color: var(--paper);
+}
+.dark-map-tiles .leaflet-container .leaflet-control-attribution a {
+  color: var(--lime);
 }
 
 .theme-toggle {

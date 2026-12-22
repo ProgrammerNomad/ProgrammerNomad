@@ -161,7 +161,10 @@ export function AtlasLens({
       </div>
       <small>
         Geography from{" "}
-        <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+        <a href="https://surveyofindia.gov.in/">
+          Survey of India, Government of India
+        </a>{" "}
+        · <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
         simplified boundaries
       </small>
     </section>

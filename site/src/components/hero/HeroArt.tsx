@@ -322,10 +322,11 @@ export function HeroArt({
         </div>
         <p className={styles.geoCredit}>
           Geography:{" "}
-          <a href="https://www.naturalearthdata.com/about/disputed-boundaries-policy/">
-            Natural Earth
+          <a href="https://surveyofindia.gov.in/">
+            Survey of India, Government of India
           </a>{" "}
-          · simplified boundaries
+          · <a href="https://www.naturalearthdata.com/">Natural Earth</a> ·
+          simplified boundaries
         </p>
         <noscript>
           <p className={styles.atlasStatus}>
