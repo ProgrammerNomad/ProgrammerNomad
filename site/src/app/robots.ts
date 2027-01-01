@@ -7,6 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: indexable
       ? { userAgent: "*", allow: "/" }
       : { userAgent: "*", disallow: "/" },
-    sitemap: indexable ? `${siteUrl}/sitemap.xml` : undefined,
+    sitemap: indexable
+      ? [`${siteUrl}/sitemap.xml`, `${siteUrl}/video-sitemap.xml`]
+      : undefined,
   };
 }

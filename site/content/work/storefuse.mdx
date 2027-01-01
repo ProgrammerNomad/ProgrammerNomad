@@ -12,10 +12,16 @@ tags: ["Open Source"]
 cover: "/images/work/storefuse-mark.svg"
 ---
 
-## What to explore
+## Check price refresh in development
+
+Connect the local storefront to a test store and run `npm run dev`. Change one test product from 500 to 550 in the same currency. Compare the catalog, detail page and cart after refresh. If only the list is stale, check the list cache before changing checkout logic.
+
+[Source revision dc354a24](https://github.com/ProgrammerNomad/storefuse/tree/dc354a24f1ab0c8656b5a8376ee317e30c580a91) · [Try the related exercise](/writing/nextjs-travel-dashboard)
+
+## How it works
 
 Follow a product from its listing to the cart. Identify which fields the storefront needs immediately and which values WooCommerce must confirm at checkout. The [bridge plugin](/work/storefuse-bridge) is the companion project on the store side.
 
-## Source guide
+## Inside the repository
 
 The [repository root](https://github.com/ProgrammerNomad/storefuse) includes `apps/storefront`, `docs`, `packages`, `TODO.md` and `package.json`. Read the [project README](https://github.com/ProgrammerNomad/storefuse#readme) for the author’s notes.

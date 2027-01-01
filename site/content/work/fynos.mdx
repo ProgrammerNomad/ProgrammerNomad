@@ -10,10 +10,16 @@ tech: ["C"]
 tags: ["Repository"]
 ---
 
-## What to explore
+## Separate the boot stages
+
+In a disposable development environment with the documented toolchain, run `make run`. Capture the first boot message separately from the shell prompt. If only the first appears, investigate kernel loading before testing keyboard input. A build failure before the emulator opens belongs to the host setup.
+
+[Source revision 54b3f479](https://github.com/ProgrammerNomad/FynOS/tree/54b3f4796fe5f59b90f293f3b3d59924e99449ae) · [Try the related exercise](/writing/offline-devops-ci)
+
+## How it works
 
 Follow the handoff between the boot code and the kernel. The useful milestone is the first visible character on screen. At that point, which parts of the machine has the boot stage already prepared and which are still the kernel’s responsibility?
 
-## Source guide
+## Inside the repository
 
 The [repository root](https://github.com/ProgrammerNomad/FynOS) includes `apps`, `boot`, `docs`, `kernel` and `libraries`. Read the [project README](https://github.com/ProgrammerNomad/FynOS#readme) for the author’s notes.

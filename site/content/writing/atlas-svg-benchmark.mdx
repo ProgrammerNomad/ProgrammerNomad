@@ -1,0 +1,48 @@
+---
+title: "How I cut 325,182 bytes from the travel atlas SVG"
+slug: "atlas-svg-benchmark"
+summary: "Measure the cost of map outlines, test a half-unit coordinate grid and keep an offline globe readable without changing the 3D renderer."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Engineering", "Travel"]
+cover: "/images/writing/manali.webp"
+ogImage: "/images/writing/manali.webp"
+---
+
+The [travel atlas](/writing/building-a-travel-atlas) can show a map before the interactive globe starts. Look closely at the coastline in the fallback. Each bend costs two coordinates, and the original poster paid twice for almost every meeting point.
+
+## What the first measurement captured
+
+I used the atlas center at 26 degrees north and 78 degrees east. The test runs in Node.js 24.22.1 on Windows, with the repository's world rings, the same projection and the same visibility test for both versions. It counts bytes, so processor speed and network conditions do not enter the comparison.
+
+The original paths used 519,672 bytes. The shorter version uses 194,490. Brotli at quality 5 compressed the same pair of strings to 109,020 and 48,064 bytes respectively. That saves about 56 percent after compression on this sample. A complete HTML response includes other markup and may use a different compressor.
+
+[Download the raw byte counts](/tools/atlas-sample.json) or paste the file into the [JSON formatter](/tools/json-formatter).
+
+## Follow one bend
+
+Take three points A, B and C. The old writer drew A to B, lifted the pen, moved to B again and drew B to C. SVG lets the second segment continue from B.
+
+```text
+M120.0,201.0L121.0,203.0M121.0,203.0L122.0,204.0
+M120,201L121,203 122,204
+```
+
+The shorter path works because the endpoint and the next start agree. When a point goes behind the globe, discard the previous position. Otherwise the next visible segment could draw a false line across open water. The same rule applies when the coast ends and an inland border begins.
+
+## Pick a precision budget
+
+The poster uses a 600 by 600 view box. Rounding to half a unit moves each coordinate at most a quarter unit from its projected value. Two very close points can collapse into one, so I skip those zero-length lines. This trades some tiny coastal details for a smaller fallback. The interactive globe still uses the original geographic segments.
+
+```js
+const snap = value => Math.round(value * 2) / 2;
+console.log([120.06, 120.23, 120.49].map(snap));
+// [120, 120, 120.5]
+```
+
+## Repeat the test
+
+From the site directory with dependencies installed, run `npx --no-install tsx scripts/atlas-benchmark.ts`. Each row reports the combined path bytes and then the Brotli bytes. Try a different center and keep both versions on the same coordinates. A view dominated by ocean can return a very different result.
+
+For a visual check, disable JavaScript, load the atlas at phone size and inspect coastlines near the edge. Re-enable JavaScript and check that the selected location stays put. Byte counts alone cannot establish loading speed or prove that visitors see a faster page.

@@ -13,6 +13,12 @@ tags: ["E-commerce", "Plugin"]
 cover: "/images/work/default.svg"
 ---
 
+## Isolate a stale courier quote
+
+Use a staging cart with one 500 g item and enter 110001. Change only the destination to 400001. Check that a fresh request carries the second PIN before comparing couriers. If the first quote remains after a failed response, inspect the checkout cache and hide stale rates until the new destination is confirmed.
+
+[Source revision 77a87172](https://github.com/ProgrammerNomad/shiprocket-woo-shipping/tree/77a8717288770bfe8b0d26308f99446539ae355c) · [Try the related exercise](/writing/shiprocket-woocommerce-rates)
+
 ## What it does
 
 Checks delivery availability and retrieves shipping rates at WooCommerce checkout. Try the [Shiprocket rate simulator and staging checklist](/writing/shiprocket-woocommerce-rates) to separate a quote from shipment booking.

@@ -12,10 +12,16 @@ tags: ["Open Source"]
 cover: "/images/work/quickmydump-mark.svg"
 ---
 
-## What to explore
+## Prove a restore with three rows
+
+Create a disposable database named mydb containing three sample rows. With local credentials configured, run `php QuickMyDump.php --db=mydb --outfile=backup.sql.gz --gzip`. Restore into a separate empty database. Compare the three primary keys as well as the count. If a key differs, retain the original database and inspect import errors.
+
+[Source revision 68ff066e](https://github.com/ProgrammerNomad/QuickMyDump/tree/68ff066eaff582b95315f1bf86ac3d57c7c64bd3) · [Try the related exercise](/writing/sqlite-backup-recovery)
+
+## How it works
 
 Split a sample database into a small settings table and a large table of posts. Interrupt a test transfer partway through the posts and compare row counts after resuming. Matching counts are a first check. Compare records around the interruption as well.
 
-## Source guide
+## Inside the repository
 
 The [repository root](https://github.com/ProgrammerNomad/QuickMyDump) includes `docs/screenshots`, `QuickMyDump.php`, `QuickMyImport.php`, `config.example.json` and `favicon.svg`. Read the [project README](https://github.com/ProgrammerNomad/QuickMyDump#readme) for the author’s notes.

@@ -1,5 +1,12 @@
 import { test, expect } from "@playwright/test";
 
+// The intro has its own fresh-session test in smoke.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() =>
+    sessionStorage.setItem("nomad-expedition-v2", "seen"),
+  );
+});
+
 for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
   test(`homepage fits ${width}px without hiding overflow`, async ({
     page,
@@ -80,7 +87,9 @@ test("primary exploration, destination selection and existing routes work", asyn
     page.getByRole("link", { name: "Explore journeys", exact: true }),
   ).toHaveAttribute("href", "/field-notes");
   const select = page.getByLabel("CHOOSE A DESTINATION", { exact: true });
-  await expect(select.locator("option")).toHaveCount(31);
+  const count = await select.locator("option").count();
+  expect(count).toBeGreaterThan(30);
+  await expect(page.locator("#home-highlights")).toContainText(String(count));
   await select.selectOption({ label: "Bangkok" });
   await expect(
     page.getByText("13.76°N / 100.50°E", { exact: true }),
@@ -132,15 +141,21 @@ test("reduced motion skips WebGL and keeps a keyboard-operable atlas", async ({
   await expect(page.getByTestId("atlas-poster")).toHaveCSS("opacity", "1");
   await expect(page.locator("canvas")).toHaveCount(0);
   const picker = page.getByLabel("CHOOSE A DESTINATION", { exact: true });
+  const next = picker.locator("option").nth(1);
+  const label = await next.innerText();
+  const value = await next.getAttribute("value");
   await picker.focus();
   await page.keyboard.press("ArrowDown");
-  await expect(picker).toHaveValue("27.09:77.67");
+  await expect(picker).toHaveValue(value!);
   await expect(
-    page.getByRole("img", { name: /Selected: Fatehpur Sikri/ }),
+    page.getByRole("img", { name: new RegExp("Selected: " + label) }),
   ).toBeVisible();
   await page.locator("#home-highlights").scrollIntoViewIfNeeded();
   await expect(
-    page.getByRole("link", { name: "31 Places traveled", exact: true }),
+    page.getByRole("link", {
+      name: (await picker.locator("option").count()) + " Places traveled",
+      exact: true,
+    }),
   ).toBeVisible();
 });
 

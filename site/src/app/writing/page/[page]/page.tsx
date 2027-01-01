@@ -1,6 +1,6 @@
 import { WritingCards } from "@/components/writing/WritingCards";
 import { WRITING_PAGE_SIZE } from "@/lib/utils";
-import { notFound } from "next/navigation";
+import { permanentRedirect, notFound } from "next/navigation";
 import {
   PaginationLinks,
   paginateEntries,
@@ -20,19 +20,12 @@ export async function generateMetadata({
   const { page } = await params;
   return indexPageMetadata(
     `Writing - Page ${page}`,
-    "Browse digital nomad guides, India travel ideas and engineering tutorials.",
+    `Browse page ${page} of the notebook for practical coding exercises, travel photography and remote work guides.`,
     `/writing/page/${page}`,
   );
 }
 
-export async function generateStaticParams() {
-  const entries = await getAllEntries("writing");
-  const pages = totalPages(entries.length, WRITING_PAGE_SIZE);
-  if (pages <= 1) return [];
-  return Array.from({ length: pages - 1 }, (_, i) => ({
-    page: String(i + 2),
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export default async function WritingPaginatedPage({
   params,
@@ -44,6 +37,10 @@ export default async function WritingPaginatedPage({
   const entries = await getAllEntries("writing");
   const pages = totalPages(entries.length, WRITING_PAGE_SIZE);
 
+  if (Number.isInteger(page) && page > pages && page <= 15) {
+    const target = Math.ceil(page / 3);
+    permanentRedirect(target <= 1 ? "/writing" : "/writing/page/" + target);
+  }
   if (!Number.isInteger(page) || page < 2 || page > pages) notFound();
 
   const pageEntries = paginateEntries(entries, page, WRITING_PAGE_SIZE);

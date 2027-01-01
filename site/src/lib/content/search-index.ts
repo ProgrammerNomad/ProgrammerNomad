@@ -1,6 +1,7 @@
 import { getAllEntries } from "./loader";
 import { isFieldGuide } from "./field-guides";
 import { getTravelDestinations } from "@/lib/travel/merge-places";
+import { tools } from "@/lib/tools";
 import { PRIMARY_NAV } from "@/lib/navigation";
 import type { WorkFrontmatter } from "@/lib/validation/schemas";
 import type { SearchRecord } from "@/lib/search";
@@ -12,6 +13,13 @@ export async function getSearchIndex(): Promise<SearchRecord[]> {
     getTravelDestinations(),
   ]);
   return [
+    ...tools.map((t) => ({
+      title: t.title,
+      href: "/tools/" + t.slug,
+      kind: "Pages",
+      summary: t.summary,
+      tags: ["Tools"],
+    })),
     ...PRIMARY_NAV.map((page) => ({
       title: page.label,
       href: page.href,

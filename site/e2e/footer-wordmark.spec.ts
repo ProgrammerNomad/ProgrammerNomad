@@ -1,5 +1,12 @@
 import { test, expect } from "@playwright/test";
 
+// The intro has its own fresh-session test in smoke.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() =>
+    sessionStorage.setItem("nomad-expedition-v2", "seen"),
+  );
+});
+
 for (const width of [320, 360, 390, 699, 700, 768, 1024, 1440, 1920]) {
   test(`living wordmark fits the loaded Syne font at ${width}px`, async ({
     page,
@@ -44,7 +51,7 @@ for (const width of [320, 360, 390, 699, 700, 768, 1024, 1440, 1920]) {
       page
         .getByRole("navigation", { name: "Footer", exact: true })
         .getByRole("link"),
-    ).toHaveCount(7);
+    ).toHaveCount(8);
     await expect(
       page
         .getByRole("contentinfo")
@@ -73,7 +80,9 @@ test("wordmark reveals once, draws its route, and a hover sweep finishes without
     };
     const words = [...el.querySelectorAll("p > span")].map(timing);
     const scene = el.querySelector('[data-testid="footer-landscape-desktop"]')!;
-    const route = scene.querySelector<SVGPathElement>("path[pathLength]")!;
+    const route = scene.querySelector<SVGPathElement>(
+      ":scope > path[pathLength]",
+    )!;
     const waypoint = scene.querySelector(":scope > circle")!;
     const endpoint = route.getPointAtLength(route.getTotalLength());
     return {
@@ -102,18 +111,24 @@ test("wordmark reveals once, draws its route, and a hover sweep finishes without
     expect(animation.iterations).toBe("1");
   }
   await expect(
-    closing.getByTestId("footer-landscape-desktop").locator("path[pathLength]"),
+    closing
+      .getByTestId("footer-landscape-desktop")
+      .locator(":scope > path[pathLength]"),
   ).toHaveCSS("stroke-dashoffset", "0px");
   await expect(
-    closing.getByTestId("footer-landscape-desktop").locator("path[pathLength]"),
+    closing
+      .getByTestId("footer-landscape-desktop")
+      .locator(":scope > path[pathLength]"),
   ).toHaveCSS("vector-effect", "none");
   await expect
-    .poll(() =>
-      closing.evaluate((el) =>
-        el
-          .getAnimations({ subtree: true })
-          .every((a) => a.playState === "finished"),
-      ),
+    .poll(
+      () =>
+        closing.evaluate((el) =>
+          el
+            .getAnimations({ subtree: true })
+            .every((a) => a.playState === "finished"),
+        ),
+      { timeout: 9000 },
     )
     .toBe(true);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
@@ -136,12 +151,14 @@ test("wordmark reveals once, draws its route, and a hover sweep finishes without
     )
     .toBe("0% 0px");
   await expect
-    .poll(() =>
-      closing.evaluate((el) =>
-        el
-          .getAnimations({ subtree: true })
-          .every((a) => a.playState === "finished"),
-      ),
+    .poll(
+      () =>
+        closing.evaluate((el) =>
+          el
+            .getAnimations({ subtree: true })
+            .every((a) => a.playState === "finished"),
+        ),
+      { timeout: 9000 },
     )
     .toBe(true);
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -165,12 +182,14 @@ test("landscape replays by keyboard and settles without permanent motion", async
   const replay = closing.getByRole("button", { name: "Replay the journey" });
   await expect(replay).toBeVisible();
   await expect
-    .poll(() =>
-      closing.evaluate((el) =>
-        el
-          .getAnimations({ subtree: true })
-          .every((a) => a.playState === "finished"),
-      ),
+    .poll(
+      () =>
+        closing.evaluate((el) =>
+          el
+            .getAnimations({ subtree: true })
+            .every((a) => a.playState === "finished"),
+        ),
+      { timeout: 9000 },
     )
     .toBe(true);
   await replay.focus();

@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { page } = await params;
   return indexPageMetadata(
     `Field Notes - Page ${page}`,
-    "More journeys and practical notes from the field.",
+    `Explore page ${page} of the field notes, with route records, photography and practical guides for travelers.`,
     `/field-notes/page/${page}`,
   );
 }

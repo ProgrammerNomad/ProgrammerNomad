@@ -18,7 +18,7 @@ test("About portrait plays one arrival sequence and respects reduced motion", as
   await expect(route).toBeVisible();
   await expect(page.getByText("FIELD / SHIV")).toHaveCount(0);
   const photoFrame = page.locator(".about-opening figure > div");
-  const caption = page.locator(".about-opening figure figcaption");
+  await expect(page.locator(".about-opening figure figcaption")).toBeVisible();
   const frameEndsBeforeCaption = await photoFrame.evaluate((frame) => {
     const caption = frame.parentElement?.querySelector("figcaption");
     return caption

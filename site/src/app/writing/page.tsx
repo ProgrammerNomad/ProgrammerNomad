@@ -48,6 +48,10 @@ export default async function WritingIndexPage() {
         title="Thinking out loud."
         description="Engineering notes, architecture decisions, and practical knowledge from life between the keyboard and the road."
       />
+      <p className="mt-6 text-lime">
+        <a href="/writing/feed.xml">RSS feed</a> ·{" "}
+        <Link href="/tools">Open the toolkit ↗</Link>
+      </p>
       <nav className={styles.paths} aria-label="Choose a reading path">
         <div className={styles.intro}>
           <span className="atlas-meta">03.1 / Code exercises</span>

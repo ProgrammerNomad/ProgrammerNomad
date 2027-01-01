@@ -65,6 +65,12 @@ export default async function GearPage() {
           <p>Turn raw material into a story.</p>
         </div>
       </section>
+      <p className="mt-6 text-lime">
+        <Link href="/tools/laptop-battery-calculator">
+          Estimate battery life ↗
+        </Link>{" "}
+        · <Link href="/tools/travel-backpack-calculator">Weigh your bag ↗</Link>
+      </p>
 
       <section
         className="editorial-section"

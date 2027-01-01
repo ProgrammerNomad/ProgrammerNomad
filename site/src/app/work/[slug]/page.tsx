@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/env";
 import repos from "../../../../content/github-repos.json";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,7 +7,7 @@ import { MetaLabel } from "@/components/ui/MetaLabel";
 import { cache } from "react";
 import { getAllEntries } from "@/lib/content/loader";
 import { renderMdx } from "@/lib/content/mdx";
-import { BreadcrumbJsonLd, BlogPostingJsonLd } from "@/lib/seo/json-ld";
+import { BreadcrumbJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
 import { entryMetadata } from "@/lib/seo/metadata";
 import type { WorkFrontmatter } from "@/lib/validation/schemas";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -68,7 +69,17 @@ export default async function WorkDetailPage({
       <Breadcrumbs
         items={[{ label: "Projects", href: "/work" }, { label: fm.title }]}
       />
-      <BlogPostingJsonLd entry={fm} pathPrefix="/work" />
+      <JsonLdScript
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SoftwareSourceCode",
+          name: fm.title,
+          description: fm.summary,
+          codeRepository: fm.repoUnavailable ? undefined : fm.repoUrl,
+          keywords: fm.tech.join(", "),
+          url: siteUrl + "/work/" + fm.slug,
+        }}
+      />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },

@@ -49,6 +49,7 @@ export function indexPageMetadata(
   description: string,
   path: string,
 ): Metadata {
+  const image = path.startsWith("/tools/") ? "/share" + path : DEFAULT_OG_IMAGE;
   const canonical = path.startsWith("/") ? path : `/${path}`;
   return {
     title,
@@ -59,13 +60,13 @@ export function indexPageMetadata(
       title,
       description,
       url: canonical,
-      images: [DEFAULT_OG_IMAGE],
+      images: [image],
     },
     twitter: {
       ...twitterDefaults,
       title,
       description,
-      images: [DEFAULT_OG_IMAGE],
+      images: [image],
     },
   };
 }
@@ -76,10 +77,12 @@ export function entryMetadata(
 ): Metadata {
   const canonical = `${pathPrefix}/${entry.slug}`;
   const og =
-    entry.ogImage ??
-    (entry.cover && !entry.cover.endsWith(".svg")
-      ? entry.cover
-      : DEFAULT_OG_IMAGE);
+    pathPrefix === "/work"
+      ? "/share" + canonical
+      : (entry.ogImage ??
+        (entry.cover && !entry.cover.endsWith(".svg")
+          ? entry.cover
+          : DEFAULT_OG_IMAGE));
   return {
     title: entry.title,
     description: entry.summary,

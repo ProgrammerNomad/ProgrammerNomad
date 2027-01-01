@@ -47,6 +47,11 @@ export default async function WritingTagPage({
       />
       <MetaLabel>WRITING / TAG</MetaLabel>
       <h1 className="mt-4 font-display text-4xl text-paper">{tag}</h1>
+      <p className="mt-5 max-w-prose">{entries[0]?.frontmatter.summary}</p>
+      <p className="mt-4 text-lime">
+        <Link href="/writing#developer-labs">Browse exercises</Link> ·{" "}
+        <Link href="/tools">Try a tool</Link>
+      </p>
       <div className="mt-12">
         <WritingCards entries={entries} />
       </div>

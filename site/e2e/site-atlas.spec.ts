@@ -1,8 +1,17 @@
 import { test, expect } from "@playwright/test";
 
+// The intro has its own fresh-session test in smoke.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() =>
+    sessionStorage.setItem("nomad-expedition-v2", "seen"),
+  );
+});
+
 const routes = [
   "/work",
   "/work/laracorekit",
+  "/tools",
+  "/tools/timezone-converter",
   "/work/indian-railway-station-search",
   "/field-notes",
   "/field-notes/madhmaheshwar",
@@ -66,7 +75,9 @@ for (const width of [320, 360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     const errors: string[] = [];
-    page.on("pageerror", (error) => errors.push(`${page.url()}: ${error.message}`));
+    page.on("pageerror", (error) =>
+      errors.push(`${page.url()}: ${error.message}`),
+    );
     page.on("console", (message) => {
       if (message.type() === "error" && /hydrat/i.test(message.text()))
         errors.push(`${page.url()}: ${message.text()}`);
@@ -110,13 +121,18 @@ test("global search keyboard, filters, no-results and focus restoration", async 
   page,
 }) => {
   await page.goto("/work");
+  // Wait for hydration before sending the shortcut to the document listener.
+  await expect(page.getByTestId("footer-wordmark")).not.toHaveAttribute(
+    "data-state",
+    "static",
+  );
   const trigger = page.getByRole("button", { name: "Search the site" });
   await trigger.focus();
   await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Find your next path." });
   await expect(dialog).toBeVisible();
   await dialog.getByRole("searchbox").fill("Laravel");
-  await expect(dialog.getByRole("link", { name: /^LaraCoreKit\b/i })).toBeVisible();
+  await expect(dialog.locator('a[href="/work/laracorekit"]')).toBeVisible();
   await dialog.getByRole("button", { name: "Journeys", exact: true }).click();
   await expect(dialog.getByText(/No paths found/)).toBeVisible();
   await dialog.getByRole("button", { name: "Clear search" }).click();
@@ -154,7 +170,7 @@ test("atlas filters, list alternative and story return selection", async ({
     .selectOption("Thailand");
   await expect(
     page.getByRole("complementary", { name: "Selected destination" }),
-  ).toContainText("Bangkok");
+  ).toContainText("Krabi");
   await page.getByRole("button", { name: "Use list only" }).click();
   await expect(page.locator("#travel-map")).toHaveCount(0);
   await page
@@ -176,13 +192,16 @@ test("travel chapters and gallery are keyboard usable without showing TODOs", as
 }) => {
   await page.goto("/field-notes/rishikesh-2026");
   await expect(page.locator("main")).not.toContainText("TODO");
-  await expect(page.getByText("Route notes not yet recorded.")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /Why Rishikesh/ }),
+  ).toBeVisible();
   await page.goto("/field-notes/madhmaheshwar");
   await expect(
-    page.getByRole("heading", { name: "Route", exact: true }),
+    page.getByRole("heading", { name: "Route logistics", exact: true }),
   ).toBeVisible();
+  await page.goto("/field-notes/pangi-lahaul-2026");
   const opener = page.getByRole("button", {
-    name: "Enlarge Madhmaheshwar temple",
+    name: /Enlarge Granite ridge/,
   });
   await opener.click();
   const viewer = page.getByRole("dialog", { name: "Photo viewer" });
@@ -190,7 +209,7 @@ test("travel chapters and gallery are keyboard usable without showing TODOs", as
   await page.keyboard.press("ArrowRight");
   await expect(viewer.getByRole("img")).toHaveAttribute(
     "alt",
-    "Meadow with the Garhwal range behind",
+    /Pine forest and ridges/,
   );
   await page.keyboard.press("Escape");
   await expect(opener).toBeFocused();
@@ -238,7 +257,7 @@ test("404, drafts, archives, canonical and static asset contracts", async ({
     "/unknown-atlas-page",
     "/field-notes/page/2.5",
     "/work/domain-data-platform",
-    "/work/breakguard",
+    "/work/jodkit",
   ])
     expect((await request.get(route)).status(), route).toBe(404);
   expect((await request.get("/images/shiv-singh.jpg")).status()).toBe(200);

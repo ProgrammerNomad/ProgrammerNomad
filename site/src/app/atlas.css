@@ -629,7 +629,7 @@ dialog::backdrop {
 }
 .destination-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 150px),1fr));
   max-height: 330px;
   overflow-y: auto;
   scrollbar-color: #738461 #151b12;
@@ -637,6 +637,8 @@ dialog::backdrop {
   margin-top: 1rem;
 }
 .destination-button {
+  min-width:0;
+  overflow-wrap:anywhere;
   text-align: left;
   display: flex;
   flex-direction: column;

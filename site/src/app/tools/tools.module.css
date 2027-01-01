@@ -1,0 +1,218 @@
+.shell {
+  padding-block: clamp(3rem, 8vw, 7rem);
+  overflow-wrap: anywhere;
+  color: var(--paper);
+}
+.shell h1,
+.shell h2 {
+  font-family: var(--font-display);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  margin-block: 1.25rem;
+}
+.shell h1 {
+  font-size: clamp(2.1rem, 6vw, 5.3rem);
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.shell h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.shell p {
+  max-width: 58ch;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-block: 0.8rem 1.6rem;
+}
+.shell a,
+.shell button,
+.shell strong,
+.shell span {
+  color: var(--lime);
+}
+.shell a:hover,
+.shell button:hover {
+  text-decoration: underline;
+}
+.shell span,
+.shell small,
+.controls,
+.screen {
+  font: 0.84rem/1.55 var(--font-mono);
+}
+.layout,
+.cards,
+.fields {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  margin-top: 2rem;
+  align-items: start;
+}
+.cards {
+  align-items: stretch;
+}
+.cards a,
+.panel {
+  border: 1px solid var(--atlas-line);
+  background: var(--surface);
+  padding: clamp(1rem, 3vw, 2rem);
+  min-width: 0;
+}
+.cards a {
+  color: var(--paper);
+  transition: border-color 0.2s;
+}
+.cards a:hover {
+  border-color: var(--lime);
+  text-decoration: none;
+}
+.layout aside {
+  padding-block: 1rem;
+  min-width: 0;
+}
+.fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin: 0;
+  gap: 0 1rem;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--atlas-line);
+}
+.panel label,
+.panel button {
+  display: block;
+  min-height: 44px;
+  min-width: 0;
+}
+.panel input:not([type="checkbox"]),
+.panel textarea,
+.panel select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: var(--canvas);
+  padding: 0.7rem;
+  margin: 0.4rem 0 1rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 1rem;
+}
+.panel input[type="checkbox"] {
+  accent-color: var(--lime);
+  width: 1rem;
+  height: 1rem;
+}
+.screen pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 24rem;
+  overflow: auto;
+  font-size: 1rem;
+  padding: 1rem 0;
+}
+.bar {
+  height: 5px;
+  background: var(--atlas-line);
+  margin-top: 1rem;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--lime));
+}
+@media (min-width: 850px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 5vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row {
+    animation: arrive 0.26s ease-out;
+  }
+  .bar i {
+    animation: fill 0.48s ease-out;
+  }
+  .cards a:hover span {
+    display: inline-block;
+    transform: translateX(0.4rem);
+  }
+  .cards span {
+    transition: transform 0.25s;
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(5px);
+    opacity: 0.5;
+  }
+}
+
+.chart {
+  margin-top: 1.4rem;
+  font-size: 0.86rem;
+}
+.chart > div,
+.clock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chart dd {
+  font-family: var(--font-mono);
+}
+.track {
+  flex-basis: 100%;
+  height: 8px;
+  background: var(--atlas-line);
+  margin-bottom: 0.9rem;
+}
+.track span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: var(--lime);
+}
+.chart > div:nth-child(even) span {
+  background: var(--accent-cyan);
+}
+.clock > div {
+  position: relative;
+  height: 18px;
+  flex: 1;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--text-muted) 0 1px,
+    transparent 1px calc(100% / 24)
+  );
+}
+.clock i {
+  position: absolute;
+  top: -3px;
+  height: 24px;
+  width: 5px;
+  background: var(--lime);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track span {
+    transition: transform 0.4s ease-out;
+  }
+  .clock i {
+    transition: left 0.45s ease-out;
+  }
+}

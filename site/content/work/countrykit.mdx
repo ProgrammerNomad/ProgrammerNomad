@@ -12,11 +12,17 @@ categories: ["PHP"]
 tags: ["Data"]
 ---
 
-## What to explore
+## Keep a shared prefix reversible
+
+Search for +1 and pick Canada. Save CA, reload the list and resolve the record by CA. The display should still read Canada. If it becomes United States, inspect whether your lookup kept only the prefix.
+
+[Source revision d2b40da2](https://github.com/ProgrammerNomad/CountryKit/tree/d2b40da29d2fcf95093c0da321a52b35b8774955) · [Try the related tool](/tools/country-code-finder)
+
+## How it works
 
 A country selector and a phone prefix selector look similar but need different keys. Canada and the United States both use +1. Keep the country code with the selected record so the form can distinguish them when it reopens.
 
-## Source guide
+## Inside the repository
 
 [Build an offline country picker with CountryKit and SQLite](/writing/countrykit-offline-sqlite) to test a shared calling prefix and reopen the selected country.
 

@@ -13,7 +13,7 @@ import {
 import type { BaseFrontmatter } from "@/lib/validation/schemas";
 import type { YouTubeVideo } from "@/lib/youtube/rss";
 
-function JsonLdScript({ data }: { data: Record<string, unknown> }) {
+export function JsonLdScript({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"

@@ -1,0 +1,16 @@
+{
+  "center": {
+    "lat": 26,
+    "lng": 78
+  },
+  "unit": "bytes",
+  "brotliQuality": 5,
+  "before": {
+    "raw": 519672,
+    "br": 109020
+  },
+  "after": {
+    "raw": 194490,
+    "br": 48064
+  }
+}

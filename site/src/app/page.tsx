@@ -33,6 +33,11 @@ export default async function HomePage() {
   );
   const dispatches = writing
     .filter((post) => post.frontmatter.featured)
+    .sort(
+      (a, b) =>
+        Number(b.frontmatter.slug === "commuter-coding-exercise") -
+        Number(a.frontmatter.slug === "commuter-coding-exercise"),
+    )
     .slice(0, 3);
 
   return (
@@ -132,6 +137,10 @@ export default async function HomePage() {
             <Link href="/writing" className="atlas-button mt-8">
               Read the notebook ↗
             </Link>
+            <p className="mt-5 text-lime">
+              <Link href="/writing#developer-labs">Developer labs ↗</Link> ·{" "}
+              <Link href="/tools">Travel tools ↗</Link>
+            </p>
           </div>
           <div>
             {dispatches.map(({ frontmatter: f }) => (

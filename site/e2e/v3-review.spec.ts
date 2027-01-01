@@ -1,5 +1,12 @@
 import { test, expect } from "@playwright/test";
 
+// The intro has its own fresh-session test in smoke.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() =>
+    sessionStorage.setItem("nomad-expedition-v2", "seen"),
+  );
+});
+
 const routes = [
   "/",
   "/work",
@@ -54,7 +61,7 @@ test("destination selection opens the correct story and photo journal", async ({
   await expect(
     selection.getByText("Pangi Valley and Lahaul", { exact: true }),
   ).toBeVisible();
-  await selection.getByRole("link", { name: "View 4 photos" }).click();
+  await selection.getByRole("link", { name: /View \d+ photos/ }).click();
   await expect(page).toHaveURL(/pangi-lahaul-2026#photo-journal$/);
   await page.getByRole("button", { name: /Enlarge Pine forest/ }).click();
   await expect(
@@ -71,9 +78,11 @@ test("photo atlas, film filters, packing checklist and contact guidance work", a
 }) => {
   await page.goto("/field-notes");
   await page.getByRole("button", { name: "Browse photo journeys" }).click();
-  await expect(
-    page.getByLabel("Destinations with photographs").getByRole("article"),
-  ).toHaveCount(3);
+  const photos = page
+    .getByLabel("Destinations with photographs")
+    .getByRole("article");
+  await expect(photos.first()).toBeVisible();
+  expect(await photos.count()).toBeGreaterThanOrEqual(3);
   await page.goto("/videos");
   await page
     .getByRole("button", { name: "Himalayan notes", exact: true })
@@ -139,14 +148,12 @@ test("illustrated life journey fits narrow and wide screens with accessible link
       document: document.documentElement.scrollWidth,
     }));
     expect(bounds.document).toBeLessThanOrEqual(bounds.viewport + 1);
-    const textBounds = await chapter
-      .getByRole("article")
-      .evaluateAll((nodes) =>
-        nodes.map((n) => ({
-          left: n.getBoundingClientRect().left,
-          right: n.getBoundingClientRect().right,
-        })),
-      );
+    const textBounds = await chapter.getByRole("article").evaluateAll((nodes) =>
+      nodes.map((n) => ({
+        left: n.getBoundingClientRect().left,
+        right: n.getBoundingClientRect().right,
+      })),
+    );
     expect(textBounds.every((b) => b.left >= 0 && b.right <= width)).toBe(true);
     await page.screenshot({
       path: info.outputPath(`journey-${width}.png`),

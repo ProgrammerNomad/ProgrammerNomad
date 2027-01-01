@@ -12,10 +12,16 @@ tags: ["Open Source"]
 cover: "/images/work/nomad-alarm-mark.svg"
 ---
 
-## What to explore
+## Simulate arrival without traveling
+
+Run `flutter pub get` and `flutter run` in the checkout. Set a destination in the emulator and move a mock GPS fix from outside the selected radius to inside it. Check for an arrival notification. If none appears, test location and notification permissions separately before trying background mode.
+
+[Source revision 343c79d5](https://github.com/ProgrammerNomad/Nomad-Alarm/tree/343c79d5f560ebb495ba9f5685b96263b3d33f1e) · [Try the related exercise](/writing/flutter-development-travel)
+
+## How it works
 
 Picture a train approaching a station on a curved track. A radius measures distance to the platform, even when the train still has a bend ahead. Compare two alert radii along the same recorded journey and mark where each would first be crossed.
 
-## Source guide
+## Inside the repository
 
 The [repository root](https://github.com/ProgrammerNomad/Nomad-Alarm) includes `android`, `assets`, `docs`, `integration_test` and `ios`. Read the [project README](https://github.com/ProgrammerNomad/Nomad-Alarm#readme) for the author’s notes.
