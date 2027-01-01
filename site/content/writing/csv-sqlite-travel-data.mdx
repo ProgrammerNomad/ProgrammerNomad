@@ -1,0 +1,83 @@
+---
+title: "Data Engineering on the Road: Import CSV Into SQLite"
+slug: "csv-sqlite-travel-data"
+summary: "Turn a messy trip log into a repeatable Python import with duplicate detection, rejected rows and a verified distance total."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Python","Databases","Data Engineering"]
+cover: "/images/writing/csv-sqlite-travel-data.jpg"
+ogImage: "/images/writing/csv-sqlite-travel-data.jpg"
+---
+
+A travel log arrives twice. One row contains a question mark where the distance should be. The spreadsheet total looks plausible, but you cannot tell whether a ride was counted twice. This is a useful first data engineering project because the correct answer is small enough to verify by hand.
+
+The source format here has two columns. The first is a stable leg ID. The second is a nonnegative distance in whole kilometres. Two different IDs may have the same distance. Keep the first valid occurrence of an ID and flag later repeats for review.
+
+## Clean four rows by hand
+
+Change the last question mark to 7. The accepted total should rise from 30 to 37. Change the second occurrence of a to d and watch another 18 appear. The preview handles simple comma-separated pairs with no quoting. Use the Python reader for real CSV quoting.
+
+<DeveloperLab kind="data" />
+
+## Give each source row a job
+
+Make an empty working folder and save this as legs.csv in UTF-8 without a header. The IDs and distances are illustrative.
+
+~~~text
+a,18
+b,12
+a,18
+c,?
+~~~
+
+Row three is syntactically valid but redundant. Row four has a new ID and an unusable distance. Keeping those two errors distinct gives the person correcting the original file a specific task.
+
+<Figure src="/images/travel/dharkundi-purwa-2026/01.jpg" alt="Layered sandstone ledges above the Purwa gorge" caption="Purwa gorge, 11 November 2026. Several frames of the same place should retain separate identifiers." width={1080} height={720} />
+
+## Import the batch in one transaction
+
+Save this as load.py beside the CSV. Use Python 3.11 or later. This lab writes a new table in a local exercise database. Use a dedicated folder. The primary key protects the table even if the same input file is processed again.
+
+~~~python
+import csv
+import re
+import sqlite3
+from contextlib import closing
+
+with closing(sqlite3.connect("legs.db")) as db:
+    db.execute("CREATE TABLE IF NOT EXISTS legs (id TEXT PRIMARY KEY, km INTEGER NOT NULL)")
+    with db, open("legs.csv", encoding="utf-8-sig", newline="") as source:
+        reader = csv.reader(source, strict=True)
+        for row in reader:
+            if not row or (len(row) == 1 and not row[0].strip()):
+                continue
+            if len(row) != 2 or not row[0] or not re.fullmatch("[0-9]{1,5}", row[1]):
+                print(reader.line_num, "Invalid")
+                continue
+            key, raw = row
+            result = db.execute(
+                "INSERT INTO legs VALUES (?, ?) ON CONFLICT(id) DO NOTHING",
+                (key, int(raw))
+            )
+            print(reader.line_num, "Accept" if result.rowcount else "Duplicate")
+    print(db.execute("SELECT count(*), coalesce(sum(km), 0) FROM legs").fetchone())
+~~~
+
+Run `python load.py` twice. The first run accepts rows one and two, reports a duplicate on three and rejects four. Both runs finish with (2, 30). On the second pass the first two IDs already exist in SQLite. The interactive preview starts from an empty table for every edit, which explains the difference in accepted counts.
+
+## Correct a row without erasing history
+
+Replace the final question mark with 7, save and rerun. The expected database result is (3, 37). Now change the first 18 to 19. The result stays at 37 because the first valid value for a is already stored. This behavior makes retries predictable but will surprise anyone expecting an update.
+
+A practical next step is to compare a duplicate's incoming distance with the stored one. Send differing values to a review file containing the source line, ID and both numbers. A reviewer can then distinguish a retransmission from a correction.
+
+## Decide what should stop the batch
+
+This importer skips invalid business values while accepting other rows. A malformed quoted record can raise a parser error and roll back the current transaction. The distinction matters when the next line may actually be part of a quoted field. The [Python CSV reference](https://docs.python.org/3/library/csv.html) describes the reader settings.
+
+Before importing a real journal, run the [SQLite recovery exercise](/writing/sqlite-backup-recovery). Save the original file with its import date and keep the rejection report beside it. A total is easier to trust when every row has a visible outcome.
+
+[Cover photograph](https://images.unsplash.com/photo-1551288049-bebda4e38f71) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

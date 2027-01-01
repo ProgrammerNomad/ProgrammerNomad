@@ -22,7 +22,7 @@ const twitterDefaults = {
 export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Nomad Programmer - Shiv Singh | Tech by Profession, Traveler by Soul",
+    default: "Nomad Programmer | Coding While Traveling with Shiv Singh",
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -32,7 +32,7 @@ export const rootMetadata: Metadata = {
     type: "website",
     url: "/",
     siteName: SITE_NAME,
-    title: "Nomad Programmer - Shiv Singh | Tech by Profession, Traveler by Soul",
+    title: "Nomad Programmer | Coding While Traveling with Shiv Singh",
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
@@ -75,13 +75,21 @@ export function entryMetadata(
   pathPrefix: string,
 ): Metadata {
   const canonical = `${pathPrefix}/${entry.slug}`;
-  const og = entry.ogImage ?? DEFAULT_OG_IMAGE;
+  const og =
+    entry.ogImage ??
+    (entry.cover && !entry.cover.endsWith(".svg")
+      ? entry.cover
+      : DEFAULT_OG_IMAGE);
   return {
     title: entry.title,
     description: entry.summary,
     alternates: { canonical },
     robots: defaultRobots(),
     openGraph: {
+      type: "article",
+      publishedTime: entry.date,
+      modifiedTime: entry.updatedAt ?? entry.date,
+      authors: [siteUrl + "/about"],
       title: entry.title,
       description: entry.summary,
       url: canonical,

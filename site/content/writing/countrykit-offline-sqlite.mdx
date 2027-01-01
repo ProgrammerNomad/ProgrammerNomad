@@ -1,0 +1,88 @@
+---
+title: "Build an Offline Country Picker With CountryKit and SQLite"
+slug: "countrykit-offline-sqlite"
+summary: "Import country data into a local SQLite file with Node.js and keep Canada and the US distinct when both show +1."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["JavaScript","Open Source","Developer Tools"]
+cover: "/images/travel/leh-diskit-2025/03.jpg"
+ogImage: "/images/travel/leh-diskit-2025/03.jpg"
+---
+
+An offline trip journal asks for the country you visited. You choose Canada, close the app and open it the following morning. The form now says United States. The developer stored the phone prefix as the identifier and picked the first match when reopening the form.
+
+You can reproduce the ambiguity with [CountryKit](https://github.com/ProgrammerNomad/CountryKit), my open-source country dataset. This exercise uses just three entries from the actual JSON so you can check every result by eye. The cover shows the descent into Nubra on the [Ladakh circuit](/field-notes/leh-diskit-2025). India is our third test case.
+
+## Download once and inspect the fields
+
+Use Node.js 24 and a new folder. Save the [versioned country list](https://raw.githubusercontent.com/ProgrammerNomad/CountryKit/d2b40da29d2fcf95093c0da321a52b35b8774955/data/countries.json) as countries.json. Check the extension if your browser appends .txt. From this point you can work locally. Node includes the SQLite module used below.
+
+Open the file and find Canada. The field cca2 holds CA. The calling_code value is a string that begins with a plus sign. Keep that string for display. A number field would discard the plus sign and encourage treating the value as arithmetic.
+
+## Build a small database you can reopen
+
+Create import.cjs beside the JSON. The following program creates a local file called picker.sqlite in the current directory. It replaces only the three sample rows on repeat runs in this exercise.
+
+~~~js
+const { DatabaseSync } = require("node:sqlite")
+const countries = require("./countries.json")
+const db = new DatabaseSync("picker.sqlite")
+db.exec(`CREATE TABLE IF NOT EXISTS place (
+  code TEXT PRIMARY KEY NOT NULL,
+  label TEXT NOT NULL,
+  prefix TEXT NOT NULL
+)`)
+
+const save = db.prepare(
+  "INSERT OR REPLACE INTO place VALUES (?, ?, ?)"
+)
+for (const row of countries) {
+  if (["CA", "US", "IN"].includes(row.cca2)) {
+    save.run(row.cca2, row.name, row.calling_code)
+  }
+}
+console.table(db.prepare(
+  "SELECT * FROM place ORDER BY code"
+).all())
+db.close()
+~~~
+
+Run `node import.cjs` twice. You should see three rows both times. Canada and United States share +1. India shows +91. If SQLite reports a missing column, check that you started in an empty directory. Creating a table only when absent leaves any existing schema unchanged.
+
+<Figure src="/images/travel/leh-diskit-2025/02.jpg" alt="Pale gravel shore and blue water of Pangong Tso below layered mountains" caption="Pangong Tso, 18 June 2025. A trip form should still remember a country when you reopen it away from a connection." width={1080} height={1920} />
+
+## Test the second launch separately
+
+Save this as reopen.cjs. It opens the existing database in read-only mode and never reads the JSON. The first query populates a list of possible matches. The second retrieves the choice saved by the traveler.
+
+~~~js
+const { DatabaseSync } = require("node:sqlite")
+const assert = require("node:assert/strict")
+const db = new DatabaseSync("picker.sqlite", { readOnly: true })
+const choices = db.prepare(
+  "SELECT code FROM place WHERE prefix = ? ORDER BY code"
+).all("+1").map(row => row.code)
+assert.deepEqual(choices, ["CA", "US"])
+
+const lookup = db.prepare(
+  "SELECT label FROM place WHERE code = ?"
+)
+assert.equal(lookup.get("CA").label, "Canada")
+assert.equal(lookup.get("IN").label, "India")
+assert.equal(lookup.get("ZZ"), undefined)
+console.log("Country selection survives reopening")
+db.close()
+~~~
+
+Run `node reopen.cjs`. If you accidentally run it from another folder, the read-only open should fail rather than create a new empty database. If the assertions pass, you have verified both the ambiguous prefix and an unknown code.
+
+## Connect the result to a real form
+
+Render each option with the country name and prefix. Set its value to the two-letter code. Save that value with the trip. On the next launch, look up the code directly. If the entry is missing after a data refresh, display the previous code and ask the traveler to choose again. Silently picking the first option changes the trip.
+
+For a larger import, validate the whole dataset before replacing a working database. Check missing values, duplicates and calling-code formats. A phone prefix by itself cannot validate a phone number. Keep that concern separate from the place picker.
+
+Try the [phone browser exercise](/writing/offline-mobile-trip-notes) next. Add a country code to a saved note, close the page and check whether the same value returns.
+
+<AuthorBio />

@@ -11,15 +11,28 @@ import { AtlasHeading } from "@/components/ui/AtlasHeading";
 import { isFieldGuide } from "@/lib/content/field-guides";
 
 import { indexPageMetadata } from "@/lib/seo/metadata";
+import styles from "./paths.module.css";
+
+const exercises = [
+  [
+    "JavaScript",
+    "Fix a midnight train bug",
+    "/writing/commuter-coding-exercise",
+  ],
+  ["C# / .NET", "Build a trip log", "/field-notes/offline-dotnet-travel-log"],
+  ["SQLite", "Save a country selection", "/writing/countrykit-offline-sqlite"],
+  ["Web APIs", "Keep a draft offline", "/writing/offline-mobile-trip-notes"],
+] as const;
 
 export const metadata = indexPageMetadata(
-  "Writing - Nomad Programmer",
+  "Developer Tutorials and Travel Stories",
   "Interactive travel stories, open-source projects and engineering notes from Shiv Singh, with photographs from the Indian Himalayas.",
   "/writing",
 );
 
 export default async function WritingIndexPage() {
   const entries = await getAllEntries("writing");
+  const labs = entries.filter(({ body }) => body.includes("<DeveloperLab "));
   const pageEntries = paginateEntries(entries, 1, WRITING_PAGE_SIZE);
   const guides = (await getAllEntries("field-notes")).filter((e) =>
     isFieldGuide(e.frontmatter),
@@ -33,19 +46,40 @@ export default async function WritingIndexPage() {
         title="Thinking out loud."
         description="Engineering notes, architecture decisions, and practical knowledge from life between the keyboard and the road."
       />
-      <nav className="reading-paths" aria-label="Choose a reading path">
-        <a href="#engineering-notes">
-          <span className="atlas-meta">01 / Writing</span>
-          <strong>Code and travel.</strong>
-          <span>
-            Developer tutorials, remote work and trips across India. ↘
-          </span>
-        </a>
-        <a href="#practical-guides">
-          <span className="atlas-meta">02 / Out in the field</span>
-          <strong>Keep working, wherever you are.</strong>
-          <span>Connectivity, preparation and life on the road. ↘</span>
-        </a>
+      <nav className={styles.paths} aria-label="Choose a reading path">
+        <div className={styles.intro}>
+          <span className="atlas-meta">03.1 / Code exercises</span>
+          <h2>Pick a branch.</h2>
+          <div>
+            <a href="#engineering-notes">All articles ↓</a>
+            <a href="#developer-labs">Interactive labs ↓</a>
+            <a href="#practical-guides">Field guides ↓</a>
+          </div>
+        </div>
+        <div className={styles.tree}>
+          <svg
+            viewBox="0 0 80 240"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path pathLength="1" d="M12 0V240" />
+            <path
+              pathLength="1"
+              d="M12 30C12 62 42 48 42 90V150C42 190 12 178 12 210"
+            />
+            <path
+              pathLength="1"
+              d="M42 90C42 118 68 108 68 150S42 182 42 216V240"
+            />
+          </svg>
+          {exercises.map(([language, title, href]) => (
+            <Link key={href} href={href}>
+              <span>{language}</span>
+              <strong>{title}</strong>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </div>
       </nav>
       <div id="engineering-notes" className="mt-12 scroll-mt-24">
         <p className="atlas-meta mb-6">{entries.length} articles</p>
@@ -69,6 +103,23 @@ export default async function WritingIndexPage() {
           )}
         </nav>
       </div>
+      <section id="developer-labs" className="mt-16 scroll-mt-24">
+        <h2 className="font-display text-3xl mb-6">Interactive labs</h2>
+        <div className="grid gap-x-10 md:grid-cols-2">
+          {labs.map(({ frontmatter: f }, i) => (
+            <Link
+              key={f.slug}
+              href={"/writing/" + f.slug}
+              className="flex items-baseline gap-4 border-t border-paper/20 py-5 hover:text-lime"
+            >
+              <span className="font-mono text-sm text-lime">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span>{f.title} ↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
       <section
         id="practical-guides"
         className="editorial-section mt-16 scroll-mt-24"

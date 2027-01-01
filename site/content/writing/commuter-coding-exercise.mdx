@@ -1,0 +1,86 @@
+---
+title: "Coding on a Commute: A 20-Minute JavaScript Exercise"
+slug: "commuter-coding-exercise"
+summary: "Fix a train journey that ends after midnight, test three edge cases and save a restart note before your stop."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["JavaScript","Developer Tools","Travel"]
+cover: "/images/travel/bangkok-2024/cover.jpg"
+ogImage: "/images/travel/bangkok-2024/cover.jpg"
+---
+
+A train leaves at 23:48 and reaches the next station at 00:12. Your trip planner says the journey took minus 1,416 minutes. You have twenty minutes in a passenger seat, no reliable connection and a bug small enough to finish before your stop.
+
+The example uses invented timetable entries. Both stations share a clock and the journey takes less than a day. Put Node.js on your laptop in advance. There are no packages to install.
+
+## Minutes 0 to 4 · Reproduce the wrong answer
+
+Save the following as ride.cjs. The first function turns a clock reading into minutes since midnight. Start with the simplest possible subtraction.
+
+~~~js
+const assert = require("node:assert/strict")
+
+function minutes(clock) {
+  const [hours, mins] = clock.split(":").map(Number)
+  return hours * 60 + mins
+}
+
+function duration(start, end) {
+  return minutes(end) - minutes(start)
+}
+
+assert.equal(duration("08:08", "08:32"), 24)
+assert.equal(duration("23:48", "00:12"), 24)
+~~~
+
+Run `node ride.cjs`. The first assertion passes quietly. The second prints an assertion error. Write the two numbers on paper. At 23:48 the clock reads 1,428 minutes. At 00:12 it reads 12. The subtraction is correct for two readings on the same date. Your model has lost a day.
+
+If your stop is already approaching, save this much. A reproducible failure is a useful result from a short ride.
+
+<Figure src="/images/travel/bangkok-2024/04.jpg" alt="Curved elevated rail line between Siam and Ratchadamri in Bangkok" caption="Bangkok BTS between Siam and Ratchadamri. The times in the exercise are fictional." width={1920} height={1440} />
+
+## Minutes 4 to 12 · Decide what equal times mean
+
+If the arrival is earlier on the clock, add a day. What if both readings say 09:00? A service lasting 24 hours is outside this exercise, so choose zero. This decision determines whether you use a strict comparison.
+
+Replace only the duration function. Keep both original assertions.
+
+~~~js
+function duration(start, end) {
+  const delta = minutes(end) - minutes(start)
+  return delta < 0 ? delta + 1440 : delta
+}
+~~~
+
+Run the file again. A successful run now prints nothing. Add the next three checks at the bottom so you can tell a passing run from a terminal that never started.
+
+~~~js
+assert.equal(duration("23:59", "00:00"), 1)
+assert.equal(duration("09:00", "09:00"), 0)
+assert.equal(duration("00:01", "00:00"), 1439)
+console.log("Five timetable checks passed")
+~~~
+
+## Minutes 12 to 17 · Try to break the rule
+
+Reverse a daytime trip by accident. Enter 08:32 as the departure and 08:08 as the arrival. The function gives 1,416 minutes. That is a possible overnight ride and a suspiciously long metro trip. The clock alone cannot distinguish a typo from a train that crosses midnight.
+
+For a city-only planner, flag long results for review. For a long-distance booking app, store actual departure and arrival dates with their time zones. Do not silently shorten every ride to less than a day. Another useful exercise is to reject 25:70 and blank strings before converting them to numbers.
+
+## Minutes 17 to 20 · Leave yourself one decision
+
+Save a note beside the file before closing the laptop.
+
+~~~text
+Run node ride.cjs
+Five checks pass for valid same-zone times under 24 hours.
+Next failing case: minutes("25:70") should throw.
+Decide whether the input accepts 9:00 as well as 09:00.
+~~~
+
+On a crowded return ride, write the invalid inputs on your phone and leave the laptop packed. On a longer trip, try the [offline C# trip log](/field-notes/offline-dotnet-travel-log) with the same habit of leaving one specific next test.
+
+Both photographs are by Vyacheslav Argenberg, [Bangkok skyline at sunset](https://commons.wikimedia.org/wiki/File:Bangkok_skyline_at_sunset,_BTS_Skytrain,_Bangkok,_Thailand.jpg) and [the curved viaduct](https://commons.wikimedia.org/wiki/File:Curved_BTS_Skytrain_viaduct_between_Siam_and_Ratchadamri_stations,_Bangkok,_Thailand.jpg), via Wikimedia Commons under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+<AuthorBio />

@@ -188,30 +188,6 @@
 .rail-recent p {
   font: 12px/1.8 var(--font-mono);
 }
-.reading-paths {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 32px;
-}
-.reading-paths a {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--atlas-line);
-  display: grid;
-  gap: 14px;
-}
-.reading-paths strong {
-  font: 500 clamp(23px, 3vw, 32px)/1.2 var(--font-display);
-  letter-spacing: -0.03em;
-}
-.reading-paths a > span:last-child {
-  color: #b5bfac;
-  font-size: 13px;
-  line-height: 1.7;
-}
-.reading-paths a:hover strong {
-  color: var(--lime);
-}
 .topic-links {
   display: flex;
   flex-wrap: wrap;
@@ -403,7 +379,6 @@
   background: rgba(32, 36, 31, 0.82);
 }
 [data-theme="light"] .rail-architecture li p,
-[data-theme="light"] .reading-paths a > span:last-child,
 [data-theme="light"] .article-flow li span,
 [data-theme="light"] .kit-workflow p,
 [data-theme="light"] .packing-section,
@@ -431,7 +406,6 @@
 @media (max-width: 700px) {
   .journey-shelf-grid,
   .atlas-photo-view,
-  .reading-paths,
   .packing-section {
     grid-template-columns: minmax(0, 1fr);
   }

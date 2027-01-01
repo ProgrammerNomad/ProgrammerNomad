@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { DeveloperLab } from "@/components/content/DeveloperLab";
 import { getPublishedSlugs } from "./loader";
 import Image from "next/image";
 import {
@@ -190,7 +191,7 @@ export function YouTubeEmbed({ videoId }: { videoId: string }) {
   );
 }
 
-export function LinkCard({
+export async function LinkCard({
   href,
   title,
   description,
@@ -199,6 +200,11 @@ export function LinkCard({
   title: string;
   description?: string;
 }) {
+  if (
+    href.startsWith("/work/") &&
+    !(await publicSlugs()).has(href.split("/")[2])
+  )
+    return null;
   return (
     <Link
       href={href}
@@ -285,6 +291,7 @@ function MdxH3({
 }
 
 export const mdxComponents = {
+  DeveloperLab,
   PangiEdit,
   OfflineLab,
   async AtlasExplorer() {

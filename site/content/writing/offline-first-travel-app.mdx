@@ -1,0 +1,100 @@
+---
+title: "Build an Offline-First Travel App: Save, Retry and Sync Once"
+slug: "offline-first-travel-app"
+summary: "Use IndexedDB to save a trip note and an outbox item together, then simulate a lost receipt without duplicating the server record."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["JavaScript","Mobile","Databases"]
+cover: "/images/writing/offline-first-travel-app.jpg"
+ogImage: "/images/writing/offline-first-travel-app.jpg"
+---
+
+You tap Save at a viewpoint. Later, the phone connects long enough to send the note but loses the connection before the confirmation arrives. Your app now has two plausible stories. The server might have saved the caption, or it might never have received it.
+
+A reliable retry needs a stable identifier. Create that identifier on the device, save the note and a pending operation together, then retry the same operation until the server acknowledges it.
+
+## Lose a receipt deliberately
+
+Press Save offline, reconnect and retry the same ID. Watch the difference between the number of queued writes and the number of server rows. This diagram is a simulation. The browser exercise below uses real IndexedDB storage and a mock server.
+
+<DeveloperLab kind="sync" />
+
+## Choose the boundary of the exercise
+
+The [mobile notebook](/writing/offline-mobile-trip-notes) keeps the page itself available through a service worker. Here we focus on storing data after the page has opened. Use a new local folder and a dedicated test origin. Start a server with `python -m http.server 8766 --bind 127.0.0.1`, open http://127.0.0.1:8766/ and run the following snippets in order in its browser console. Use a fresh test profile. No personal notes are required.
+
+The first snippet creates two object stores. The transaction resolves only after both writes commit.
+
+~~~js
+const db = await new Promise((resolve, reject) => {
+  const request = indexedDB.open("trail-lab", 1)
+  request.onupgradeneeded = () => {
+    for (const name of ["notes", "outbox"]) {
+      request.result.createObjectStore(name, { keyPath: "id" })
+    }
+  }
+  request.onsuccess = () => resolve(request.result)
+  request.onerror = () => reject(request.error)
+})
+function write(names, work) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(names, "readwrite")
+    tx.oncomplete = () => resolve()
+    tx.onabort = () => reject(tx.error || new Error("Aborted"))
+    try { work(tx) } catch (error) {
+      tx.abort()
+      reject(error)
+    }
+  })
+}
+const note = { id: "n7", text: "Terraces above the river" }
+await write(["notes", "outbox"], tx => {
+  tx.objectStore("notes").put(note)
+  tx.objectStore("outbox").put(note)
+})
+~~~
+
+Open the browser's storage inspector. Both stores should contain n7. In a real app create a unique operation ID for each new edit. This lab has exactly one immutable note, so a fixed ID makes the retry easy to inspect.
+
+<Figure src="/images/travel/rishikesh-2026/02.jpg" alt="Terraced fields and hill villages in mist above the Ganga" caption="Above Shivpuri. A short caption is enough to test a complete save and retry cycle." width={1920} height={1080} />
+
+## Give the server a memory
+
+A Map stands in for a server table with a unique key. The first delivery stores the row and deliberately loses the response. The second sees the same ID. Keep the tab open because this mock server exists only in memory.
+
+~~~js
+const server = new Map()
+function pending() {
+  return new Promise((resolve, reject) => {
+    const req = db.transaction("outbox").objectStore("outbox").get("n7")
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
+  })
+}
+async function send(loseReceipt) {
+  const item = await pending()
+  if (!item) return "Nothing pending"
+  if (!server.has(item.id)) server.set(item.id, item.text)
+  if (loseReceipt) return "Receipt lost"
+  await write(["outbox"], tx => tx.objectStore("outbox").delete(item.id))
+  return "Acknowledged"
+}
+console.log(await send(true), server.size)
+console.log(await send(false), server.size)
+console.log(await send(false), server.size)
+~~~
+
+Expect Receipt lost 1, Acknowledged 1 and Nothing pending 1. Inspect IndexedDB again. The notes store retains its row. The outbox is empty. The user can still read the note after the network work is finished.
+
+## Take the model beyond one note
+
+The example handles retries of an identical creation. Editing the caption while an earlier request is in flight is a different problem. Give the edit its own operation ID and keep a separate note ID. Delete only the acknowledged operation. Otherwise a late response can erase a newer pending edit.
+
+On a real service, enforce uniqueness and persist the result in the same server transaction as the write. Repeating an operation with changed content needs an explicit conflict response. Apply a bounded retry delay for transient failures and surface permanent failures to the user.
+
+Browser storage can be cleared. Add export and recovery before relying on it for irreplaceable trip records. The [IndexedDB guide](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB) describes transaction lifetime and version upgrades. A useful next test is to abort the first transaction and verify that neither store has a partial new record.
+
+[Cover photograph](https://images.unsplash.com/photo-1516321318423-f06f85e504b3) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

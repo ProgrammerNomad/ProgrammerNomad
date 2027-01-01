@@ -1,8 +1,9 @@
 ---
-title: "How to Code Without Internet While Traveling"
+title: "How to Code Offline on a Train or Flight"
 slug: "offline-coding-travel"
-summary: "Prepare repositories, dependencies, and task lists so you can keep shipping when connectivity disappears on trains, mountains, or power cuts."
+summary: "Prepare Git, npm dependencies and test data before a trip. Run a 25-minute offline coding session, save a local commit and sync when you reconnect."
 date: "2026-10-15"
+updatedAt: "2027-01-01"
 published: true
 featured: true
 tags:
@@ -14,7 +15,18 @@ cover: "/images/field-notes/offline-coding-travel.svg"
 ogImage: "/og/offline-coding-travel.png"
 ---
 
-Offline coding is not nostalgia-it is insurance. Trains, mountain homestays, and airport lounges regularly offer time without reliable uplink. The question is whether that time is wasted or used deliberately.
+**You can write code, run local tests and commit changes without internet.** First install the tools and packages you need, save sample data and try restarting the project with Wi-Fi off. The restart is the important part. A browser tab left open from yesterday can hide a missing dependency.
+
+## A 25-minute coding session for commuters
+
+Use a small task with a result you can check before your stop. For example, a trip log should count two legs of 18 km and 27 km on the same date as 45 km.
+
+1. **Minutes 0–5.** Open the issue and run one example with the network disconnected. If it fails during startup, switch to a task that only needs local files.
+2. **Minutes 5–15.** Change the calculation. Add a second date to catch a total that accidentally includes every day.
+3. **Minutes 15–20.** Run the test again and inspect the diff. Check that your sample data is separate from any real trip records.
+4. **Minutes 20–25.** Commit the change locally or leave a restart note with the filename, the last command and the next expected result.
+
+If you want a complete example, follow the [offline .NET tutorial](/field-notes/offline-dotnet-travel-log). You can also use the same time budget for a documentation change.
 
 ## What offline work actually includes
 
@@ -33,18 +45,18 @@ You usually **cannot** without planning:
 - Hit production APIs or remote databases.
 - Join live pair sessions or deploy pipelines.
 
-Sort your backlog into **offline**, **low bandwidth**, and **online only** before you travel-see section 4 of the [complete developer field guide](/field-notes/nomad-remote-work).
+Sort your backlog into **offline**, **low bandwidth**, and **online only** before you travel. See the [complete developer field guide](/field-notes/nomad-remote-work).
 
 ## Prepare your machine
 
 ### Repositories
 
 ```bash
+git status --short --branch
 git fetch --all
-git pull
 ```
 
-For multiple repos, script pulls or use a meta-repo list. Confirm you are on the branch you intend to work on.
+Check for unfinished changes and confirm the current branch. Fetching updates your view of the remote branches. Integrate any changes you need using your team’s usual workflow while you are connected.
 
 ### Dependencies
 
@@ -52,6 +64,19 @@ For multiple repos, script pulls or use a meta-repo list. Confirm you are on the
 - For Node, consider `npm ci` with a full lockfile committed.
 - For Docker, `docker pull` images you need and tag them clearly.
 - Cache language-specific docs (Dash, Zeal, or exported HTML) if you rely on them.
+
+### Can an npm project run offline?
+
+For a project with a package-lock.json and a test script, use a clean working copy while connected. Run these commands from the project root.
+
+~~~bash
+npm ci
+npm test
+~~~
+
+Once that succeeds, disconnect, close the development server and run **npm test** again. Keep the installed dependencies in place. Repeating a clean install on the train can leave you without a working dependency folder if a package is missing from the cache.
+
+If the test waits for an API, replace that request in your local test with a small fixed response. If the build downloads a font or starts a cloud login, choose a narrower test that avoids that step. Record the full online check you still owe.
 
 ### Secrets and config
 
@@ -67,8 +92,8 @@ A simple pattern for multi-day offline stretches:
 
 1. Create a topic branch before connectivity drops.
 2. Commit in small, logical chunks with clear messages.
-3. Avoid rebase across days if you are unsure when you will push-merge or rebase once online.
-4. On reconnect, `git fetch` first, then push; resolve conflicts before deadlines.
+3. Avoid rebase across days if you are unsure when you will push. Reconcile changes once online.
+4. On reconnect, `git fetch` first, review changes and resolve conflicts before pushing.
 
 <Callout title="General recommendation">
 If you share a branch with others, tell them you may push in batches when back online to avoid surprise overwrites.
@@ -97,7 +122,7 @@ When you have occasional signal:
 1. Push branches and open or update PRs.
 2. Run full CI you skipped offline.
 3. Install any packages you deferred.
-4. Note what failed offline-update your pre-trip checklist for next time.
+4. Note what failed offline and update your pre-trip checklist for next time.
 
 Pair this guide with [Internet backup plans for traveling programmers](/field-notes/developer-internet-backup) so you know when offline mode ends.
 
@@ -106,5 +131,11 @@ Pair this guide with [Internet backup plans for traveling programmers](/field-no
   title="Review your travel kit"
   description="Match hardware and cables to the offline workflow you actually use."
 />
+
+## Try one offline exercise
+
+- [Rehearse an npm install with an empty cache](/writing/npm-ci-before-travel)
+- [Build a country picker with SQLite](/writing/countrykit-offline-sqlite)
+- [Save and reopen a mobile trip draft offline](/writing/offline-mobile-trip-notes)
 
 <AuthorBio />

@@ -120,8 +120,14 @@ export default async function HomePage() {
               From the trail.
             </h2>
             <p className="atlas-description mt-6">
-              Architecture notes and practical field guides for a life between
-              building software and exploring.
+              Start with the{" "}
+              <Link
+                className="text-lime hover:underline"
+                href="/field-notes/nomad-remote-work"
+              >
+                guide to coding while traveling
+              </Link>
+              , then explore the software and travel stories behind it.
             </p>
             <Link href="/writing" className="atlas-button mt-8">
               Read the notebook ↗

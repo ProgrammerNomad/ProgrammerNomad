@@ -247,16 +247,34 @@ export async function fetchChannelVideos(limit = 15): Promise<YouTubeVideo[]> {
     : [];
 }
 
+// The RSS feed is a sliding window. Keep verified older films reachable.
+export async function getVideoLibrary(): Promise<YouTubeVideo[]> {
+  const recent = await fetchChannelVideos(30);
+  const archive =
+    getChannelId() === DEFAULT_YOUTUBE_CHANNEL_ID ? videoCatalog.videos : [];
+  return [
+    ...new Map(
+      [...archive, ...recent].map((video) => [video.id, video]),
+    ).values(),
+  ].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+}
+
 export async function fetchVideoById(
   videoId: string,
 ): Promise<YouTubeVideo | null> {
   const videos = await fetchChannelVideos(50);
   const fromFeed = videos.find((v) => v.id === videoId);
-  if (fromFeed) return fromFeed;
+
   const archived =
     getChannelId() === DEFAULT_YOUTUBE_CHANNEL_ID
       ? videoCatalog.videos.find((video) => video.id === videoId)
       : undefined;
+  if (fromFeed)
+    return {
+      ...fromFeed,
+      description:
+        fromFeed.description.trim() || archived?.description || fromFeed.title,
+    };
   if (archived) return archived;
   return fetchVideoByIdFromApi(videoId);
 }

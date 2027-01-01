@@ -1,0 +1,119 @@
+---
+title: "Build a Mobile Trip Notebook That Reopens Offline"
+slug: "offline-mobile-trip-notes"
+summary: "Cache a tiny web app with a service worker, save a local draft and test a cold reload with the network disabled."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["JavaScript","Mobile","Travel"]
+cover: "/images/travel/rewa-jungle-route-2026/03.jpg"
+ogImage: "/images/travel/rewa-jungle-route-2026/03.jpg"
+---
+
+A stream crossing and a sandy forest track appear in the same minute of my [Rewa journal](/field-notes/rewa-jungle-route-2026). If you were sorting those clips at night, what would you wish you had written down? Try “12:48 — pool on the right, then sand” as a sample caption.
+
+Build a tiny mobile web page that keeps one such draft. It needs to survive two different failures. First, the connection disappears and the browser can no longer download the page. Second, the browser closes and loses whatever was in the text box. A service worker handles the page. Local storage handles the draft.
+
+## Create the smallest useful screen
+
+Download the <a href="/examples/trip-notebook.zip" download>two-file notebook example</a> and extract it into a new directory. Open index.html in your editor. Here is the form followed by the JavaScript inside its script element. The explicit Save button gives you a clear way to test what happens to edits you never saved.
+
+~~~html
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trip draft</title>
+<style>
+body { max-width: 32rem; margin: 2rem auto; padding: 1rem; font: 18px system-ui }
+textarea, button { font: inherit; padding: .7rem }
+textarea { display: block; width: 100%; box-sizing: border-box; margin: 1rem 0 }
+</style>
+<h1>Trip draft</h1>
+<label for="note">What happened here?</label>
+<textarea id="note" rows="6"></textarea>
+<button id="save">Save on this device</button>
+<p role="status" id="message"></p>
+<p id="ready">Getting ready for offline use…</p>
+~~~
+
+The draft logic runs after the form exists. Try changing the storage key in just the save handler and see why the reader needs the same key.
+
+~~~js
+const note = document.querySelector("#note")
+const message = document.querySelector("#message")
+const ready = document.querySelector("#ready")
+try {
+  note.value = localStorage.getItem("trip-draft") ?? ""
+} catch {
+  message.textContent = "Storage unavailable"
+}
+note.oninput = () => message.textContent = "Unsaved changes"
+document.querySelector("#save").onclick = () => {
+  try {
+    localStorage.setItem("trip-draft", note.value)
+    message.textContent = "Saved locally"
+  } catch {
+    message.textContent = "Save failed. Copy the text elsewhere."
+  }
+}
+async function prepare() {
+  try {
+    await navigator.serviceWorker.register("./sw.js")
+    await navigator.serviceWorker.ready
+    ready.textContent = "Offline page ready"
+  } catch {
+    ready.textContent = "Offline setup failed"
+  }
+}
+prepare()
+
+~~~
+
+## Save a copy of the screen
+
+Open the second file, sw.js. This demo serves the cached copy only for the two page addresses in its own folder. Keep this exercise on a dedicated local origin.
+
+~~~js
+const folder = self.registration.scope
+const pages = [folder, new URL("index.html", folder).href]
+const version = "trip-notes-v1"
+
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(version).then(cache => cache.addAll(pages)))
+})
+
+self.addEventListener("fetch", event => {
+  if (event.request.method !== "GET" || !pages.includes(event.request.url)) return
+  event.respondWith(caches.open(version).then(async cache =>
+    (await cache.match(event.request)) || fetch(event.request)
+  ))
+})
+~~~
+
+From that folder, start a local server with Python 3.
+
+~~~sh
+python -m http.server 8765 --bind 127.0.0.1
+~~~
+
+Open http://127.0.0.1:8765/ on the same computer in a normal browser window. Use a narrow mobile viewport. Opening the file directly skips the web server the worker needs. On a physical phone, the loopback address points to the phone itself. Use a dedicated HTTPS test site for that stage.
+
+<Figure src="/images/travel/rewa-jungle-route-2026/02.jpg" alt="Light sand covering a narrow forest track with grass along its edges" caption="Jawa forest, 29 November 2026. This is the second scene in the sample note." width={1920} height={1280} />
+
+## Run the test that an open tab hides
+
+1. Wait for “Offline page ready”. Reload once online so the page is under the worker's control.
+2. Enter the sample caption. Tap Save and check for “Saved locally”.
+3. Stop the Python server. Close the tab, keep the browser profile open and open the same address in a new tab. The page and caption should both return.
+4. Change the caption without saving. Reload normally. The previous saved version should return. Now edit again, save offline and reopen to confirm the change.
+
+A blank error page points to the worker, page address or cache. An intact page with an empty box points to storage or a changed origin. Switching between localhost and 127.0.0.1 changes the origin even on the same laptop.
+
+## Know when to move beyond one draft
+
+The next save overwrites the previous entry. Clearing site data can remove both the page and your note. Copy anything important elsewhere before you reset this lab. For a journal with many entries, give each one an ID and add export before adding a photo picker.
+
+When editing this demo, restart the server, change the cache version in sw.js and close old tabs after the updated worker installs. A cache-first page can otherwise keep showing yesterday's HTML. For a related exercise, try the [local country picker](/writing/countrykit-offline-sqlite) and work out which field you would export with each entry.
+
+<AuthorBio />

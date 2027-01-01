@@ -1,0 +1,61 @@
+---
+title: "Shiprocket for WooCommerce: Test Shipping Rates at Checkout"
+slug: "shiprocket-woocommerce-rates"
+summary: "Follow a photo-print order through WooCommerce, check pickup and delivery pincodes and diagnose why no courier rate appears."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["WordPress","Open Source"]
+cover: "/images/writing/shiprocket-woocommerce-rates.jpg"
+ogImage: "/images/writing/shiprocket-woocommerce-rates.jpg"
+---
+
+A customer checks delivery on a photograph, sees an estimate and puts two framed prints into the cart. At checkout there is no shipping option. Which part of the integration would you investigate first?
+
+Start by separating the product-page enquiry from the cart quote. A pincode check answers a question about a destination. The checkout also has a basket, a pickup location and a WooCommerce shipping configuration. Changing one of those can change the result.
+
+## Try a fictional checkout
+
+Use the simulator to compare a zone problem, an unavailable service and a returned rate. The amounts are invented for arithmetic practice. Nothing here creates an order, calls Shiprocket or books a courier.
+
+<DeveloperLab kind="shipping" />
+
+## Prepare a staging store
+
+This walkthrough follows the [plugin source and setup notes](https://github.com/ProgrammerNomad/shiprocket-woo-shipping/tree/77a8717288770bfe8b0d26308f99446539ae355c). Record the version you actually install along with WordPress, WooCommerce and PHP versions. Keep automatic fulfillment and customer email disconnected from a staging checkout. If you only want to learn the flow, stay with the simulator.
+
+1. Use a test store with a physical product. Check that the product requires shipping. Write down the weight and dimension units selected in WooCommerce.
+2. Install the reviewed plugin package through the plugin upload screen and activate it. Look under WooCommerce settings, Shipping, then Shiprocket. Check the version-specific instructions if the screen differs.
+3. Configure a dedicated API user through your authorized account. Keep credentials inside the settings screen. Verify that the pickup postcode corresponds to the intended dispatch address before testing anything else.
+4. Review [WooCommerce shipping zones](https://woocommerce.com/document/setting-up-shipping-zones/). Check which zone matches the test address and which methods apply. A narrower zone can take precedence over the broad region you expected.
+
+<Figure src="/images/travel/pushkar-2026/03.jpg" alt="Sunset through a lakeside railing at Ana Sagar Lake" caption="Ana Sagar Lake in Ajmer. Imagine sending a print of this photograph to a customer. All checkout figures below are examples." width={1920} height={2560} />
+
+## Build a repeatable cart
+
+Imagine a shop selling an unframed print of the lake. Create a test SKU called LAKE-A4. For this exercise the packed item is 32 by 24 by 2 centimetres, weighs 0.4 kg and costs ₹900. Replace these figures with measured values for a real shipment. Use a delivery pincode you are authorized to test.
+
+| Run | Change only this | Record |
+| --- | --- | --- |
+| A | One physical print | Pickup, destination and displayed options |
+| B | Quantity from one to two | Cart weight and available courier names |
+| C | Return to one and change destination | Matching zone and services |
+| D | Repeat A with the same inputs | Whether the original quote returns |
+
+If run A offers ₹85 shipping, the illustrative subtotal before tax is ₹985. Selecting a different courier should update the checkout total. Avoid assuming a second print doubles the rate. Packaging, courier rules and the package supplied to the integration all matter.
+
+## Diagnose the empty result
+
+If no method appears at all, check the product type and matched zone. If the integration is available but returns no options, inspect the pickup address, shipping units and serviceability response. The plugin documents filtering to top couriers and caching. Record those settings before comparing two runs. A cached response can obscure a recent change.
+
+If a rate appears only on the product page, compare the postcode stored by the browser with the delivery address entered at checkout. Repeat in a fresh test session. Share only a redacted reproduction with maintainers. An order number, customer address or authorization header does not belong in a public issue.
+
+## Know where the test ends
+
+A displayed rate is evidence of a quote. A test order can show the selected shipping method and amount. Separate fulfillment evidence is needed for booking, label creation, pickup and eventual delivery. Check the systems responsible for those steps before promising them to a customer.
+
+Keep the four-run table with your release notes. After an upgrade, rerun the same inputs. That makes a change in checkout behavior much easier to isolate than a report that shipping stopped working.
+
+[Cover photograph](https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

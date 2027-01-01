@@ -70,6 +70,30 @@
 .technical {
   stroke: var(--accent-cyan);
 }
+.signal {
+  opacity: 0;
+  stroke: var(--lime);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .closing[data-state="entered"] .signal {
+    stroke-dasharray: 0.14 1;
+    animation: transmit 950ms 1450ms ease-in-out both;
+  }
+}
+@keyframes transmit {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0.14;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
 .technical text {
   stroke: none;
   fill: var(--text-muted);

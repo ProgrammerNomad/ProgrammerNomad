@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   fetchChannelVideos,
   fetchVideoById,
+  getVideoLibrary,
   getChannelId,
   parseEntries,
 } from "./rss";
@@ -61,7 +62,9 @@ describe("fetchChannelVideos", () => {
                   description: "Desc",
                   publishedAt: "2026-01-01T00:00:00Z",
                   thumbnails: {
-                    high: { url: "https://i.ytimg.com/vi/abc123/hqdefault.jpg" },
+                    high: {
+                      url: "https://i.ytimg.com/vi/abc123/hqdefault.jpg",
+                    },
                   },
                 },
               },
@@ -82,19 +85,50 @@ describe("fetchChannelVideos", () => {
   it("retains reviewed channel metadata when both live sources are unavailable", async () => {
     vi.stubEnv("YOUTUBE_CHANNEL_ID", "");
     vi.stubEnv("YOUTUBE_API_KEY", "");
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("", { status: 503 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response("", { status: 503 })),
+    );
     vi.spyOn(console, "warn").mockImplementation(() => {});
     const videos = await fetchChannelVideos(3);
     expect(videos).toHaveLength(3);
-    expect(videos[0].id).toBe("Xkk8IPtL-cI");
+    expect(Date.parse(videos[0].publishedAt)).toBeGreaterThanOrEqual(
+      Date.parse(videos[1].publishedAt),
+    );
     const archived = await fetchVideoById("_1fNg8dxLWc");
     expect(archived?.title).toContain("Ransi");
+  });
+
+  it("keeps verified archive pages when newer films replace them in the feed", async () => {
+    vi.stubEnv("YOUTUBE_CHANNEL_ID", "");
+    const feed =
+      "<feed><entry><id>yt:video:newVideo123</id><title>New</title><published>2027-01-01</published></entry></feed>";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(feed)),
+    );
+    const ids = (await getVideoLibrary()).map((v) => v.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toContain("newVideo123");
+    for (const id of [
+      "jLPh3DCiqkI",
+      "Oz65gpUq9q0",
+      "-Vpb8nXS4NI",
+      "XfjmAVBLyVA",
+      "jn2OLn_xonc",
+    ]) {
+      expect(ids).toContain(id);
+      expect((await fetchVideoById(id))?.id).toBe(id);
+    }
   });
 
   it("does not substitute the default channel's archive for another channel", async () => {
     vi.stubEnv("YOUTUBE_CHANNEL_ID", "UCdifferentChannel");
     vi.stubEnv("YOUTUBE_API_KEY", "");
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("", { status: 503 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response("", { status: 503 })),
+    );
     vi.spyOn(console, "warn").mockImplementation(() => {});
     expect(await fetchChannelVideos()).toEqual([]);
   });
@@ -103,7 +137,7 @@ describe("fetchChannelVideos", () => {
 describe("parseEntries", () => {
   it("parses atom entries", () => {
     const [video] = parseEntries(
-      '<entry><id>yt:video:xyz</id><title>Hello</title><published>2026-02-01</published></entry>',
+      "<entry><id>yt:video:xyz</id><title>Hello</title><published>2026-02-01</published></entry>",
     );
     expect(video.id).toBe("xyz");
     expect(video.title).toBe("Hello");

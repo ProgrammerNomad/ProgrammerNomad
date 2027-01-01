@@ -1,0 +1,83 @@
+---
+title: "VS Code vs IntelliJ IDEA Offline: Run the Same Java Project"
+slug: "vscode-intellij-offline"
+summary: "Compare a tiny Java exercise in both editors using a terminal baseline, a cold restart and a repeatable offline scorecard."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Java","Developer Tools"]
+cover: "/images/writing/vscode-intellij-offline.jpg"
+ogImage: "/images/writing/vscode-intellij-offline.jpg"
+---
+
+Which editor should you take on a slow connection? Try opening the same project after restarting your machine offline. The editor that can navigate to a definition, run a test and stop at a breakpoint on your actual project has made the best case for the trip.
+
+Use a small Java program first. A plain source file helps distinguish a missing JDK from missing project dependencies. Then repeat with the application you actually maintain.
+
+## Choose the starting point
+
+Switch between the editors and the terminal baseline. This comparison is a setup guide. It does not benchmark software installed on your device.
+
+<DeveloperLab kind="editor" />
+
+## Establish one answer outside either editor
+
+Use a JDK with both java and javac available. Save the following as Leg.java in a new folder. The example follows a journey with two legs and a repeat entry. It should keep the two distinct legs.
+
+~~~java
+import java.util.LinkedHashMap;
+
+public class Leg {
+    public static void main(String[] args) {
+        var legs = new LinkedHashMap<String, Integer>();
+        legs.putIfAbsent("out", 18);
+        legs.putIfAbsent("back", 12);
+        legs.putIfAbsent("out", 18);
+        int km = legs.values().stream().mapToInt(Integer::intValue).sum();
+        if (km != 30) throw new AssertionError(km);
+        System.out.println(km + " km");
+    }
+}
+~~~
+
+Run these commands in that folder. The example was checked with JDK 17.
+
+~~~sh
+java -version
+javac -version
+javac Leg.java
+java Leg
+~~~
+
+The expected line is **30 km**. If javac cannot be found, fix the compiler installation or terminal configuration first. If the compiler works and the runtime complains about a class version, compare their version numbers. Record both before changing the editor.
+
+<Figure src="/images/travel/pangi-lahaul-2026/02.jpg" alt="Pines beneath granite peaks and a snow-covered skyline" caption="Pangi Valley, June 2026. Prepare the editor while downloads are still easy to finish." width={1920} height={1080} />
+
+## Try the same edit in VS Code
+
+While online, install the Java tooling you intend to use and open the containing folder. Wait for the language service to finish preparing the workspace. Confirm the editor can find the JDK. Run main and set a breakpoint on the sum. Inspect the two keys in the map.
+
+Close the window. Disconnect, reopen the folder and change the second distance to 13. Keep the assertion at 30. You should see an assertion failure with 31. If the editor prints 30 again, check whether you ran a stale class file or a different launch configuration. Restore 12 before moving on.
+
+For a predictable fallback, save the compile and run commands in your project notes. The [VS Code tasks guide](https://code.visualstudio.com/docs/editor/tasks) explains how to make repeatable commands available inside the editor.
+
+## Repeat in IntelliJ IDEA
+
+Open the same folder as a Java project. Select the project JDK and confirm the source file belongs to a source root. Use the gutter action beside main, inspect the sum at a breakpoint and repeat the 13 km edit offline. Check the run configuration's working directory if the results differ.
+
+For a Gradle application, check the Gradle JVM and run the actual task while connected before trying [Gradle offline mode in IntelliJ IDEA](https://www.jetbrains.com/help/idea/work-with-gradle-projects.html). The plain Java exercise cannot tell you whether third-party dependencies are available.
+
+## Score the things that interrupt a journey
+
+| Test | VS Code | IntelliJ IDEA |
+| --- | --- | --- |
+| Reopen offline and find the definition | Record seconds | Record seconds |
+| Catch the changed distance | Pass or fail | Pass or fail |
+| Inspect both keys at a breakpoint | Pass or fail | Pass or fail |
+| Run the real project test | First missing input | First missing input |
+
+Use the same laptop, power mode and revision for both runs. Repeat once after the first indexing pass. A slow initial import and a slow everyday restart are different problems. Leave with one verified setup and a working command-line fallback. The [two-day coding plan](/writing/two-day-offline-coding-plan) gives you a way to use that setup in short sessions.
+
+[Cover photograph](https://images.unsplash.com/photo-1498050108023-c5249f4df085) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

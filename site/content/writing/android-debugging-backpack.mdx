@@ -1,0 +1,73 @@
+---
+title: "Android Development From a Backpack: USB Debugging and Offline Builds"
+slug: "android-debugging-backpack"
+summary: "Find out why a phone charges but never appears in Android Studio, then separate a USB problem from a Gradle cache miss."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Mobile","Developer Tools"]
+cover: "/images/writing/android-debugging-backpack.jpg"
+ogImage: "/images/writing/android-debugging-backpack.jpg"
+---
+
+A charging icon proves the phone receives power. It tells you very little about whether your laptop can install a debug build. When you have one cable and an unreliable connection, the fastest diagnosis starts outside the editor.
+
+This walkthrough assumes a development computer you control, an Android test phone you own and a trusted project with an application module called app. The USB examples use simulated output. No device needs to be connected to try the diagnostic panel.
+
+## Identify the first missing step
+
+Choose the symptom closest to your setup. A green device check followed by a missing dependency means buying another cable is unlikely to help.
+
+<DeveloperLab kind="phone" />
+
+## Pack by proving a connection
+
+Install Android SDK Platform Tools while online. Set up the SDK version the project requires and complete a normal debug build. Use the same laptop port, adapter and cable you intend to carry. A desktop dock can hide a dependency you discover only after packing.
+
+On your own device enable developer options and USB debugging using the [Android device instructions](https://developer.android.com/tools/adb). Unlock the phone, connect it and run these commands from a terminal that can find adb.
+
+~~~sh
+adb version
+adb devices -l
+~~~
+
+Read the list below the header. If it is empty, try a known data cable directly in the laptop and check the operating system's device list. On Windows, check whether the device needs its manufacturer's USB driver. If the state is unauthorized, inspect the authorization prompt on your own device. Only approve the computer you recognize.
+
+If both an emulator and a handset appear, use the serial shown in your own output. Replace PHONE_SERIAL in this read-only check.
+
+~~~sh
+adb -s PHONE_SERIAL shell getprop ro.build.version.release
+~~~
+
+An Android version in response confirms a working shell connection to that target. It still says nothing about whether your build dependencies are present.
+
+<Figure src="/images/travel/rishikesh-2026/01.jpg" alt="Gravel bars, bridge and tunnel near Shivpuri" caption="Shivpuri from above. Use a saved frame like this one to test whether a photo preview survives a cold start." width={1920} height={1080} />
+
+## Build with the network question isolated
+
+From the trusted project root, run the normal wrapper task while online. Repeat with Gradle's offline option. These are Windows PowerShell commands. On macOS or Linux use ./gradlew in place of the batch wrapper.
+
+~~~powershell
+.\gradlew.bat :app:assembleDebug
+.\gradlew.bat --offline :app:assembleDebug
+~~~
+
+A failure naming a missing artifact points to dependency preparation. Check the exact build variant, repositories and SDK components. Warming a release flavor does not guarantee the debug variant is ready. The Gradle flag concerns dependency resolution. A custom task can still request a remote file, so repeat the test disconnected.
+
+For the standard simple project, find the debug APK under app/build/outputs/apk/debug. Check the actual file name before installing. Use a dedicated test phone or emulator with disposable data.
+
+~~~sh
+adb -s PHONE_SERIAL install -r app/build/outputs/apk/debug/app-debug.apk
+~~~
+
+This replaces an existing compatible installation. If signatures differ, stop and check the target and build variant. Uninstalling can remove local app data. The [Android command-line build guide](https://developer.android.com/build/building-cmdline) covers variant-specific tasks.
+
+## Test what the passenger sees
+
+Turn off the test phone's connection, close the app and relaunch it. Open a saved photograph, edit a caption and reopen the screen. Record separately whether the image loads, whether the edit survives and whether the app explains pending uploads. A launch screen alone is a weak acceptance test.
+
+When finished, disconnect the device and turn off USB debugging if you no longer need it. Pack the exact cable that passed. For a browser-based companion exercise, [save a mobile note offline](/writing/offline-mobile-trip-notes) and compare what survives a cold start.
+
+[Cover photograph](https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

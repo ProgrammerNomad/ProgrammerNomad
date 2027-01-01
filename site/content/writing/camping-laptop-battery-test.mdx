@@ -1,0 +1,63 @@
+---
+title: "Camping With a Laptop: How Much Coding Fits on One Charge?"
+slug: "camping-laptop-battery-test"
+summary: "Run a 30-minute battery test before camp, budget for two evenings and decide which build to leave for the next socket."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Travel","Developer Tools"]
+cover: "/images/travel/kedarkantha-2024/cover.jpg"
+ogImage: "/images/travel/kedarkantha-2024/cover.jpg"
+---
+
+The awkward question at camp is rarely “How long does my battery last?” It is “Can I run the build again and still open my notes tomorrow morning?” You can get a useful answer at home with a clock, a battery indicator and the project you intend to take.
+
+The photographs here are from [Kedarkantha](/field-notes/kedarkantha-2024). The numbers below are a worked example. I have no battery readings from that trek.
+
+## Make the rehearsal look like the evening
+
+Pick a task with a visible finish line. For this example, open a project, edit a parser, run its tests and read the output. Prepare the dependencies first. If the editor spends the first ten minutes downloading extensions, you have found something worth fixing before departure.
+
+Unplug the laptop. Set the screen to a brightness you can read comfortably, choose the power mode you plan to use and decide whether the phone will be tethered. Keep those settings the same across trials. Start below full charge so you can see the indicator move.
+
+1. Record the clock time and displayed percentage. Write down which applications are open.
+2. Work for 30 minutes. Count the test runs. Include the time you actually spend thinking.
+3. Record the ending percentage. Repeat in a second session and keep the faster drain for planning.
+4. Repeat with a full build if that is part of your evening. A single combined average hides what that build costs.
+
+<Figure src="/images/travel/kedarkantha-2024/03.jpg" alt="Snow-covered pines above the partly frozen lake near Juda Ka Talab" caption="Juda Ka Talab, 30 December 2024. A desk rehearsal leaves plenty of uncertainty about conditions at camp." width={1920} height={3413} />
+
+## Turn percentage points into a decision
+
+Suppose you arrive with 76% charge. You choose to leave 28% untouched for tomorrow. That gives you 48 percentage points to spend. This reserve is a personal planning choice.
+
+| Sample task | Start | End | Minutes | Points per hour |
+| --- | --- | --- | --- | --- |
+| Edit and test | 83% | 74% | 30 | 18 |
+| Repeat the edit | 74% | 64% | 30 | 20 |
+| Build repeatedly | 64% | 48% | 30 | 32 |
+
+Divide the drop by the minutes and multiply by 60. At the higher editing rate, 48 divided by 20 gives 2.4 hours, or 144 minutes. Building throughout would use the same allowance in 90 minutes. Treat both as estimates. Displayed percentages round and workloads vary.
+
+Now budget two evenings of 45 minutes of editing each. Together they cost about 30 points. One half-hour build session adds 16. That leaves only two points of margin above your reserve. A shorter test run or postponing the build buys more flexibility than closing a couple of text files.
+
+## Keep a log you can actually reuse
+
+Copy this into a note. Fill one row per task and record a reading before sleep and after waking. Overnight drain can explain why a good evening plan fails at breakfast.
+
+~~~text
+Device and power mode:
+Brightness and network:
+Task | start time | start % | end time | end % | test runs
+Evening stop %:
+Morning start %:
+Next known charging opportunity:
+~~~
+
+If the machine wakes with 8 points gone, deduct those from the next evening's allowance. If your first two trials differ widely, extend each to an hour and check for indexing, syncing or updates. Keep a local copy of the notes so the last few minutes never depend on a login.
+
+## Decide what earns a place in the bag
+
+Try one evening without the laptop. Write the failing input, expected output and one question on paper. If that is all you needed, leave the computer behind for this particular walk. If you need a working compiler, do the [offline install rehearsal](/writing/npm-ci-before-travel) and carry the measured workload with you. For a short riding trip, [weigh the complete laptop kit](/writing/motorcycle-laptop-packing) before adding a spare charger.
+
+<AuthorBio />

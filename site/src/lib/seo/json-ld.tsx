@@ -17,7 +17,9 @@ function JsonLdScript({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }
@@ -27,8 +29,9 @@ export function PersonJsonLd() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: AUTHOR_NAME,
+    "@id": siteUrl + "/about#shiv-singh",
     alternateName: SITE_NAME,
-    url: `${siteUrl}/`,
+    url: siteUrl + "/about",
     image: `${siteUrl}${AUTHOR_PORTRAIT_IMAGE}`,
     description: SITE_TAGLINE,
     jobTitle: ORGANIZATION.jobTitle,
@@ -94,6 +97,8 @@ export function BlogPostingJsonLd({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: entry.title,
+    inLanguage: "en",
+    keywords: entry.tags,
     description: entry.summary,
     datePublished: entry.date,
     dateModified: entry.updatedAt ?? entry.date,
@@ -101,7 +106,8 @@ export function BlogPostingJsonLd({
     author: {
       "@type": "Person",
       name: AUTHOR_NAME,
-      url: `${siteUrl}/`,
+      "@id": siteUrl + "/about#shiv-singh",
+      url: siteUrl + "/about",
     },
     publisher: {
       "@type": "Person",
@@ -110,8 +116,9 @@ export function BlogPostingJsonLd({
     mainEntityOfPage: url,
   };
   if (imagePath) {
-    data.image =
-      imagePath.startsWith("http") ? imagePath : `${siteUrl}${imagePath}`;
+    data.image = imagePath.startsWith("http")
+      ? imagePath
+      : `${siteUrl}${imagePath}`;
   }
   return <JsonLdScript data={data} />;
 }
@@ -132,7 +139,8 @@ export function VideoObjectJsonLd({ video }: { video: YouTubeVideo }) {
     thumbnailUrl: video.thumbnailUrl,
     uploadDate: video.publishedAt,
     embedUrl: `https://www.youtube.com/embed/${video.id}`,
-    contentUrl: video.watchUrl,
+    url: siteUrl + "/videos/" + video.id,
+    sameAs: video.watchUrl,
   };
   return <JsonLdScript data={data} />;
 }

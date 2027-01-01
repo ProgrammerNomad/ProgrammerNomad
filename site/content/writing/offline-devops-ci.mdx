@@ -1,0 +1,82 @@
+---
+title: "DevOps Without Wi-Fi: Rehearse a CI Pipeline Locally"
+slug: "offline-devops-ci"
+summary: "Reproduce a failing Node test, stop a bad build and compare your local result with a remote runner after reconnecting."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["DevOps","JavaScript","Developer Tools"]
+cover: "/images/writing/offline-devops-ci.jpg"
+ogImage: "/images/writing/offline-devops-ci.jpg"
+---
+
+You have a two-hour train ride and a pull request with a red check. The last remote log says the overnight journey took minus 1,416 minutes. You can fix that bug without reaching the CI service if you can reproduce the exact test on your laptop.
+
+The trick is to separate the parts of the pipeline you control from the ones that need the remote environment. In this exercise the laptop tests the arithmetic and builds a small report. Only the remote runner can confirm what happened on the submitted revision.
+
+## Walk the failure through the pipeline
+
+Choose **Fail test**, then **Fix locally**. Watch where the checks stop. Reconnect shows a simulated successful runner. The diagram never contacts your repository.
+
+<DeveloperLab kind="ci" />
+
+## Capture the starting point
+
+Before leaving, save the failed step name, the input that triggered it and the runner's Node version. In a real checkout record the revision with `git rev-parse HEAD` and check for local edits with `git status --short`. A clean test against different code answers the wrong question.
+
+For this independent lab use Node 24 and an empty directory. Save the following as pipeline.cjs. It uses only built-in modules. The file called duration.json is disposable output owned by this example.
+
+~~~js
+const fs = require("node:fs")
+const assert = require("node:assert/strict")
+const output = "duration.json"
+fs.rmSync(output, { force: true })
+
+function duration(start, end) {
+  return end - start
+}
+
+assert.equal(duration(60, 90), 30)
+assert.equal(duration(1428, 12), 24)
+assert.equal(duration(90, 90), 0)
+
+const report = { minutes: duration(1428, 12) }
+fs.writeFileSync(output, JSON.stringify(report))
+console.log("Build ready", report)
+~~~
+
+Run `node pipeline.cjs`. The assertion fails before the write. Check the folder. There should be no report. Removing an earlier output at the start matters here. Otherwise an old green build can leave a convincing file beside a fresh failure.
+
+<Figure src="/images/travel/leh-keylong-2021/01.jpg" alt="Empty mountain road under heavy cloud beside a yellow milestone" caption="On the Manali–Leh road in 2021. The next connection is a poor place to discover an untested build step." width={1920} height={2560} />
+
+## Change one rule and rerun
+
+The input is minutes after midnight. For trips under 24 hours on the same local clock, a negative difference means arrival was the following day. Replace the return line inside duration with these two lines.
+
+~~~js
+const delta = end - start
+return delta < 0 ? delta + 1440 : delta
+~~~
+
+Rerun the command. Open duration.json and check that minutes is 24. Now deliberately change the expected value from 24 to 25 and run it again. The report should disappear. Put the assertion back and rerun once more. You have tested the failure path as well as the correction.
+
+## Move the check into a real pipeline
+
+For a project that uses npm, complete the [cache rehearsal](/writing/npm-ci-before-travel) first. Identify the command that invokes the same test file in CI. Run it under the matching runtime, followed by the build only if it passes. Separate checks involving live services from local fixtures. Label any skipped integration test clearly in your handoff.
+
+Write a short record like this before closing your laptop.
+
+~~~text
+Input: departure 1428, arrival 12
+Before: -1416, assertion failed, no artifact
+After: 24, three assertions passed, report created
+Still pending: remote runner and integration suite
+~~~
+
+When the connection returns, compare the revision in the remote job with the one you submitted. If local passes and remote fails, start with runtime versions, filename case and missing environment configuration. Keep credentials out of diagnostic logs. A successful arithmetic test cannot establish that a production release is ready.
+
+For a second exercise, add a trip lasting two calendar days. The one-day rollover rule no longer works. Save that new failing input for the [next offline session](/writing/two-day-offline-coding-plan).
+
+[Cover photograph](https://images.unsplash.com/photo-1461749280684-dccba630e2f6) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

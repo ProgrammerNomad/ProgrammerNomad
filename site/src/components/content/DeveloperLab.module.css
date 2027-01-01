@@ -1,0 +1,167 @@
+.lab {
+  margin: 2rem 0;
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 28px);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  background:
+    radial-gradient(ellipse at top left, var(--glow-cyan), transparent 62%),
+    var(--surface);
+  color: var(--paper);
+  font: 15px/1.55 var(--font-mono);
+}
+.lab header,
+.lab button,
+.lab label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.lab header {
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--lime);
+  text-transform: uppercase;
+}
+.lab svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.lab button,
+.lab textarea,
+.lab input[type="number"] {
+  border: 1px solid var(--text-muted);
+  background: var(--canvas);
+  color: var(--paper);
+  border-radius: 6px;
+  font: inherit;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  min-width: 0;
+}
+.lab button {
+  cursor: pointer;
+  width: fit-content;
+  font-size: 14px;
+}
+.lab button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.lab button[aria-pressed="true"],
+.lab button:hover:enabled {
+  color: var(--lime);
+  border-color: currentColor;
+}
+.lab :focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+.lab input[type="checkbox"] {
+  accent-color: var(--lime);
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.lab input[type="number"] {
+  margin-left: auto;
+  width: 7rem;
+}
+.lab label:has(textarea) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lab textarea {
+  resize: vertical;
+}
+.lab output {
+  color: var(--text-soft);
+  border-left: 2px solid var(--accent-cyan);
+  padding-left: 0.8rem;
+}
+.buttons,
+.rows,
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.flow > div,
+.rows span {
+  flex: 1 1 108px;
+  border-top: 2px solid currentColor;
+  background: var(--canvas);
+  padding: 0.75rem;
+  color: var(--lime);
+  font-size: 13px;
+}
+.flow svg {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.flow [data-state="failed"],
+.rows [data-good="false"] {
+  color: var(--accent-rose);
+}
+.flow [data-state="waiting"] {
+  color: var(--text-muted);
+}
+.meter {
+  height: 8px;
+  background: var(--border-subtle);
+  overflow: hidden;
+  border-radius: 4px;
+}
+.meter div {
+  height: 100%;
+  background: var(--lime);
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 290px);
+  margin: auto;
+  background: var(--canvas);
+}
+.board span {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--atlas-line);
+  color: var(--accent-travel);
+  font-size: 26px;
+}
+.board i {
+  position: absolute;
+  width: 25%;
+  height: 25%;
+  background: var(--lime);
+  clip-path: polygon(50% 15%, 85% 75%, 50% 62%, 15% 75%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow > div,
+  .rows span {
+    animation: stepIn 0.32s ease-out backwards;
+  }
+  .meter div {
+    transition: width 0.32s;
+  }
+  .board i {
+    transition: transform 0.2s;
+  }
+}
+@keyframes stepIn {
+  from {
+    opacity: 0.1;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

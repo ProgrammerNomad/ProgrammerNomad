@@ -1,44 +1,76 @@
 ---
-title: "npm ci Before a Trip: Test a Fresh Project Setup"
+title: "Can npm ci Work Offline? Test It Before You Travel"
 slug: "npm-ci-before-travel"
-summary: "Check a Node project in a disposable checkout, spot lockfile problems and find which steps still depend on the network."
-date: "2026-12-20"
-published: false
-tags: ["Developer Tools","Engineering"]
-cover: "/images/writing/npm-ci-before-travel.png"
-ogImage: "/images/writing/npm-ci-before-travel.png"
+summary: "Reproduce ENOTCACHED in a disposable project, recover with a warm cache and check whether your real app can build away from Wi-Fi."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Developer Tools","JavaScript"]
+cover: "/images/travel/himachal-manali-winter-2026/cover.jpg"
+ogImage: "/images/travel/himachal-manali-winter-2026/cover.jpg"
 ---
 
-The project runs beautifully from the folder you've used for six months. Then you open a second checkout on a trip and discover a missing dependency. A rehearsal in a fresh directory can expose that difference while you still have a reliable connection.
+Yes, npm ci can install offline when the required packages are already available locally and the installation steps can finish without a connection. A lockfile tells npm which versions to install. It does not contain the packages themselves.
 
-## Prepare a disposable checkout
+Here is a way to see the difference without touching the cache you use for work. You will build a tiny date calculator, deliberately break its installation and get it back while keeping npm in offline mode.
 
-Choose a trusted project you maintain that uses npm and commits a package-lock.json. Read the project's setup notes and match the Node and npm versions used by the team. Work in a separate clone because npm ci removes the existing node_modules directory before installing.
+## Start with a disposable folder
 
-```sh
-node --version
-npm --version
-npm ci
-npm run
-```
+Use a new directory. The [npm ci command](https://docs.npmjs.com/cli/commands/npm-ci/) removes an existing node_modules tree before installing. Keep your travel checkout intact and do this exercise elsewhere. The commands below were tested with Node 24 and npm 11.
 
-The last command lists available scripts. Choose the test and build scripts the project actually defines. For a project with standard names, try the following.
+While online, run these commands one at a time. If a directory with that name exists, choose another name before continuing.
 
-```sh
-npm test
-npm run build
-```
+~~~sh
+mkdir trip-cache-lab
+cd trip-cache-lab
+npm init -y
+npm install --save-exact dayjs@1.11.13 --ignore-scripts --no-audit --cache ./warm
+~~~
 
-## Read a failed install carefully
+Look inside the folder. You now have a project manifest, a lockfile, an installed dependency and a separate cache named warm. The package version is pinned so you can repeat this exercise with the same input.
 
-If the lockfile and package manifest disagree, npm ci exits instead of rewriting the lockfile. Check whether you opened the right directory and whether the repository expects specific install options. Follow the project's dependency update process while online. The [npm ci reference](https://docs.npmjs.com/cli/npm-ci/) explains the lockfile requirements and configuration.
+Imagine the travel app has a check-in on New Year's Eve. Confirm the next morning lands in the following year.
 
-<Figure src="/images/writing/npm-ci-before-travel-guide.svg" alt="A clean install test. Online - Install from lockfile. Baseline - Run normal tests. Offline - Repeat a local test. Build - Note remote inputs." caption="Separate an installation problem from a network dependency." width={840} height={560} />
+~~~sh
+node -e "console.log(require('dayjs')('2026-12-31').add(1,'day').format('YYYY-MM-DD'))"
+~~~
 
-## Run a second rehearsal
+The answer should be 2027-01-01. Keep that command in your terminal history. It checks that the installed library actually runs.
 
-With the dependencies installed, disconnect from the network and rerun a small local test. Then try the build. Record the first task that needs a remote resource. A font download, live content feed or integration test can make a perfectly installed application depend on connectivity.
+<Figure src="/images/travel/himachal-manali-winter-2026/03.jpg" alt="Road curving around a wooded hillside in Kullu Valley" caption="Kullu Valley, December 2026. An offline run is easier to debug before departure." width={1080} height={720} />
 
-Keep the working checkout intact. A successful online install doesn't promise that you can reinstall everything from an empty directory later.
+## Make the first reinstall fail
 
-For the trip, write two short lists. Put local tests and editing tasks on one, remote checks and publication on the other. The [offline development field guide](/field-notes/offline-coding-travel) covers how to choose work from those lists when connectivity changes.
+Point npm at a different, unused directory. This is why you made a disposable project.
+
+~~~sh
+npm ci --offline --cache ./empty --ignore-scripts --no-audit
+~~~
+
+In the test run, npm returned **ENOTCACHED** for the Day.js archive. The lockfile was still present and unchanged. The empty cache lacked the file npm needed to unpack. If this succeeds unexpectedly, check whether you reused the empty directory from another run.
+
+Now switch back to the first cache. Leave offline mode on.
+
+~~~sh
+npm ci --offline --cache ./warm --ignore-scripts --no-audit
+node -e "console.log(require('dayjs')('2026-12-31').add(1,'day').format('YYYY-MM-DD'))"
+~~~
+
+The test run installed one package and printed 2027-01-01 again. Only the cache path changed between installs. This isolates one failure that otherwise looks like a mysterious difference between your old laptop and your new one.
+
+## Repeat with a real application
+
+Use a separate checkout on the machine you will carry. Match the team's Node version, lockfile and installation settings. Read the scripts first. The lab suppressed lifecycle scripts to isolate the package fetch. Your project might need them to compile a native dependency or generate a client.
+
+1. While connected, run the normal approved install, local test and production build. Save the commands and results.
+2. Disconnect the machine and run the local test again with the installed packages still present. If it fails here, look for a remote fixture, database or login.
+3. Try a build with the network still disconnected. Find the first failed request. A font download during a build needs a different fix from a missing package.
+4. Only in the spare checkout, try the offline reinstall with the same cache used online. Repeat the test and build. Reconnect and restore the working state before you leave.
+
+The npm offline flag applies to npm. Other programs launched by your scripts can still try to reach the network. A physical disconnect is a separate test. Treat the [npm cache](https://docs.npmjs.com/cli/commands/npm-cache/) as disposable and keep a working installation for the trip.
+
+## Write a two-line fallback
+
+If the test works but the build fails, leave a concrete note such as “Run the parser tests locally. Verify the font bundle and preview deployment at the hotel.” That is enough to choose a task when the signal drops. The [offline coding checklist](/field-notes/offline-coding-travel) includes a short session you can use on the road.
+
+<AuthorBio />

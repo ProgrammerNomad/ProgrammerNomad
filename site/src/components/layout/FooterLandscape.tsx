@@ -67,6 +67,11 @@ export function FooterLandscape() {
         <g className={`${styles.scenery} ${styles.technical}`}>
           <path d="M38 136L17 154L38 172 M79 136L100 154L79 172 M65 126L51 181 M114 178H146" />
           <path d="M165 153H209L239 117H292L319 155H353 M239 117L258 159L292 117 M209 153L258 159L319 155 M239 117L261 89L292 117" />
+          <path
+            className={styles.signal}
+            pathLength="1"
+            d="M165 153H209L239 117L261 89L292 117L319 155H353"
+          />
           {[
             [209, 153],
             [239, 117],
@@ -123,6 +128,14 @@ export function FooterLandscape() {
         viewBox="0 0 360 190"
         fill="none"
       >
+        <g className={`${styles.scenery} ${styles.technical}`}>
+          <path d="M16 150L7 158L16 166 M35 150L44 158L35 166 M29 147L22 169 M50 166H62L74 154V135" />
+          <path
+            className={styles.signal}
+            pathLength="1"
+            d="M50 166H62L74 154V135H94"
+          />
+        </g>
         <g className={`${styles.scenery} ${styles.mountains}`}>
           <path d="M3 135L57 65L81 87L121 26L199 135 M57 65L67 91L81 87 M121 26L110 62L125 54L138 72" />
           <circle cx="179" cy="35" r="10" />

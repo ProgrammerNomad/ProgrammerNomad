@@ -3,7 +3,11 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { MetaLabel } from "@/components/ui/MetaLabel";
 import { BreadcrumbJsonLd, VideoObjectJsonLd } from "@/lib/seo/json-ld";
-import { fetchChannelVideos, fetchVideoById } from "@/lib/youtube/rss";
+import {
+  getVideoLibrary,
+  fetchChannelVideos,
+  fetchVideoById,
+} from "@/lib/youtube/rss";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { VideoPlayer } from "@/components/video/VideoPlayer";
 import { VideoCard } from "@/components/video/VideoCard";
@@ -11,7 +15,7 @@ import { getAllEntries } from "@/lib/content/loader";
 import type { FieldNotesFrontmatter } from "@/lib/validation/schemas";
 
 export async function generateStaticParams() {
-  const videos = await fetchChannelVideos(30);
+  const videos = await getVideoLibrary();
   return videos.map((v) => ({ videoId: v.id }));
 }
 

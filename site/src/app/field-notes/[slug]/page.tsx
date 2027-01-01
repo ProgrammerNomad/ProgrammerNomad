@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { GuideArticleLayout } from "@/components/content/GuideArticleLayout";
-import { getEntryBySlug, getPublishedSlugs } from "@/lib/content/loader";
+import { getEntryBySlug } from "@/lib/content/loader";
 import { renderMdx } from "@/lib/content/mdx";
 import { getRelatedArticles } from "@/lib/content/related";
 import { readingTimeMinutes } from "@/lib/content/reading-time";
@@ -12,10 +12,8 @@ import { isFieldGuide } from "@/lib/content/field-guides";
 import { prepareTravelStory } from "@/lib/travel/story-presentation";
 import type { FieldNotesFrontmatter } from "@/lib/validation/schemas";
 
-export async function generateStaticParams() {
-  const slugs = await getPublishedSlugs("field-notes");
-  return slugs.map((slug) => ({ slug }));
-}
+// Travel articles contain links whose visibility depends on the current public project list.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

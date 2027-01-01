@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { getAllEntries } from "@/lib/content/loader";
 import { tagToParam } from "@/lib/content/tags";
 import { shouldAllowIndexing, siteUrl } from "@/lib/env";
-import { fetchChannelVideos } from "@/lib/youtube/rss";
+import { getVideoLibrary } from "@/lib/youtube/rss";
 import type { WorkFrontmatter } from "@/lib/validation/schemas";
 
 export const dynamic = "force-dynamic";
@@ -27,10 +27,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const collections = ["work", "writing", "field-notes"] as const;
+  let noteCount = 0;
   const entryRoutes: MetadataRoute.Sitemap = [];
 
   for (const collection of collections) {
     const entries = await getAllEntries(collection);
+    if (collection === "field-notes") noteCount = entries.length;
     for (const entry of entries) {
       if (collection === "work") {
         const fm = entry.frontmatter as WorkFrontmatter;
@@ -46,6 +48,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   const writing = await getAllEntries("writing");
+
+  for (let page = 2; page <= totalPages(noteCount); page++) {
+    entryRoutes.push({ url: siteUrl + "/field-notes/page/" + page });
+  }
   for (
     let page = 2;
     page <= totalPages(writing.length, WRITING_PAGE_SIZE);
@@ -59,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${siteUrl}/writing/tags/${tagToParam(tag)}`,
   }));
 
-  const videos = await fetchChannelVideos(30);
+  const videos = await getVideoLibrary();
   const videoRoutes: MetadataRoute.Sitemap = videos.map((v) => ({
     url: `${siteUrl}/videos/${v.id}`,
     lastModified: v.publishedAt ? new Date(v.publishedAt) : undefined,

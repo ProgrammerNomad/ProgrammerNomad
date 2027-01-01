@@ -1,0 +1,63 @@
+---
+title: "Lightweight Programming Gear: Weigh Your Laptop Backpack"
+slug: "lightweight-programming-kit"
+summary: "Use an adjustable gear calculator, test a one-charger setup and compare three packing decisions against a 3 kg work-kit target."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Gear","Travel","Developer Tools"]
+cover: "/images/writing/lightweight-programming-kit.jpg"
+ogImage: "/images/writing/lightweight-programming-kit.jpg"
+---
+
+A 1.36 kg laptop can become nearly three kilograms of luggage before you add a shirt. The bag, charger, cable and padded sleeve count every time you lift the pack onto a train rack. The useful number is the one you measure at the door.
+
+This guide uses a 3 kg target for the work kit alone. It is a sample packing goal. Your own comfort, route, carrier rules and other equipment determine the limit you choose.
+
+## Replace the example weights
+
+Weigh each group in grams and enter your readings below. Include the actual cable in the charger row. Put the mouse, adapters and any second device under Extras. Set an unused group to zero. The calculator runs locally and resets when you leave the page.
+
+<DeveloperLab kind="pack" />
+
+The starting values total 2,830 g. That leaves 170 g against the example target. A second 290 g charger changes the answer to 3,120 g. Try setting the charger field to 580 and watch the remaining margin disappear. Reset before comparing a different plan.
+
+## Make the scale catch omissions
+
+First weigh the empty pack. Next weigh it fully packed. Subtract the empty reading to find the contents. Compare that difference with your item list excluding the bag itself. A surprising gap often means you forgot a cable pouch, laptop stand or permanently attached cover.
+
+Here is a reproducible example using the initial values. Save it as weigh.cjs and run `node weigh.cjs` if you prefer to keep a packing list in a repository.
+
+~~~js
+const kit = { laptop: 1360, power: 290, sleeve: 310, bag: 740, extras: 130 }
+const grams = items => Object.values(items).reduce((a, b) => a + b, 0)
+for (const [name, items] of Object.entries({
+  baseline: kit,
+  spare: { ...kit, power: 580 },
+  lighterBag: { ...kit, bag: 500 }
+})) {
+  console.log(name, grams(items), "margin", 3000 - grams(items))
+}
+~~~
+
+The three totals are 2,830, 3,120 and 2,590 g. A negative margin means the example target has been exceeded. Check the last case in the calculator by setting Bag to 500. A lighter bag is worthwhile only if it still fits the sleeve and protects the device.
+
+<Figure src="/images/travel/kedarkantha-2024/cover.jpg" alt="Morning light over the snow-covered Himalayan peaks at Kedarkantha" caption="Kedarkantha, January 2025. A walking day can change which electronics earn a place in the bag." width={1920} height={1080} />
+
+## Test the job before removing the tool
+
+**One charger.** Start with the laptop below its usual working charge. Plug in the intended charger, connect the phone as you would at a hotel and run a representative build. Record whether the laptop gains or loses charge over the session. If you alternate charging rather than using two ports, include that time in the evening plan.
+
+**No mouse.** Review a code diff, open a terminal and navigate a stack trace with the trackpad. Try the same task on a small surface. If removing the mouse makes an accessibility setup uncomfortable, choose another item to reduce.
+
+**One cable.** Verify a real file transfer or a development connection. A battery icon alone will not tell you whether USB debugging works. The [Android diagnostic lab](/writing/android-debugging-backpack) walks through the likely states.
+
+## Choose a kit for the actual journey
+
+For a train day, keep the small items together and try opening just the laptop without moving the rest of the bag. For a week at one desk, the extra stand might earn its weight every day. For a ride, practise taking the entire work kit into the room in one movement using the [motorcycle packing exercise](/writing/motorcycle-laptop-packing).
+
+Write down which items stayed unused after the trip. Some deserve to remain as backups. For the rest, make one change at a time and repeat the test. A lighter bag that prevents a required build is an expensive way to save 130 grams.
+
+[Cover photograph](https://images.unsplash.com/photo-1553062407-98eeb64c6a62) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

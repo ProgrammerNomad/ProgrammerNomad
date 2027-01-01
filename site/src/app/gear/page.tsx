@@ -9,8 +9,8 @@ import { AtlasHeading } from "@/components/ui/AtlasHeading";
 import { PackingChecklist } from "@/components/gear/PackingChecklist";
 
 export const metadata = indexPageMetadata(
-  "Gear & Tools - Nomad Programmer",
-  "Laptop, cameras, software, and editing tools for coding and travel filmmaking.",
+  "Programming Gear for Travel and Backpacking",
+  "Pack a lightweight coding kit for train journeys and backpacking. Compare the essentials for laptop work, phone testing and travel filming with a packing checklist.",
   "/gear",
 );
 
@@ -40,7 +40,7 @@ export default async function GearPage() {
       <AtlasHeading
         index="05"
         eyebrow="The field kit / Gear & tools"
-        title="Build. Capture. Carry on."
+        title="Programming gear for travel."
         description="The tools behind coding days and travel films. Organized around what each one helps me do."
       />
       <section
@@ -64,6 +64,47 @@ export default async function GearPage() {
           <h2>Edit &amp; share</h2>
           <p>Turn raw material into a story.</p>
         </div>
+      </section>
+
+      <section
+        className="editorial-section"
+        aria-labelledby="packing-scenarios"
+      >
+        <h2 id="packing-scenarios" className="font-display text-3xl">
+          What earns a place in the bag?
+        </h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          <div>
+            <h3 className="font-display text-xl">A train commute</h3>
+            <p className="mt-3 leading-relaxed text-paper/80">
+              Pack the laptop, charger and headphones. Try one test run on
+              battery before you leave. A mouse and a stand need more space than
+              a small tray usually offers.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-display text-xl">A week in a backpack</h3>
+            <p className="mt-3 leading-relaxed text-paper/80">
+              Lay out every cable beside the device it serves. Test the smallest
+              charger with the laptop under load, then check whether you can
+              charge the phone at the same time.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-display text-xl">Mobile development</h3>
+            <p className="mt-3 leading-relaxed text-paper/80">
+              Bring a test phone and a data cable. Before packing, confirm the
+              editor can see the device and install a local build. A cable that
+              charges the phone may still leave you unable to debug it.
+            </p>
+          </div>
+        </div>
+        <Link
+          href="/field-notes/offline-coding-travel"
+          className="atlas-button mt-6"
+        >
+          Test your offline setup ↗
+        </Link>
       </section>
 
       {Object.entries(byCategory).map(([category, list], index) => (
@@ -138,7 +179,7 @@ export default async function GearPage() {
               href="/field-notes/nomad-remote-work"
               className="hover:text-lime"
             >
-              Working remotely while traveling - complete field guide
+              How to code while traveling with a backpack
             </Link>
           </li>
           <li>

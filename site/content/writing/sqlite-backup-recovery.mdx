@@ -1,0 +1,90 @@
+---
+title: "SQLite Backup and Recovery: Restore a Travel Journal Safely"
+slug: "sqlite-backup-recovery"
+summary: "Make a consistent SQLite snapshot, simulate a deleted caption in a disposable database and verify the restored file before switching."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Databases","Python"]
+cover: "/images/writing/sqlite-backup-recovery.jpg"
+ogImage: "/images/writing/sqlite-backup-recovery.jpg"
+---
+
+A photo journal opens normally after an import. The thumbnails are still there. One caption has vanished. The database may be structurally healthy even though the last edit was wrong.
+
+Use two caption records to practise a recovery from start to finish. You will create a snapshot, remove one row from a disposable live file and restore into a third file. Keep the original database untouched when adapting the process to real data.
+
+## Follow the three files
+
+Choose a stage to see why a readable backup is only part of a successful restore. The diagram is a simulation. The Python exercise below actually creates the files on your computer.
+
+<DeveloperLab kind="restore" />
+
+## Start in a new folder
+
+Create an empty directory. Save this as recover.py and use Python 3.11 or newer. The guard refuses to reuse an existing example database. If you need another attempt, make another directory. No additional Python packages are required.
+
+~~~python
+import sqlite3
+from pathlib import Path
+from contextlib import closing
+
+files = ["journal.db", "snapshot.db", "restored.db"]
+if any(Path(name).exists() for name in files):
+    raise SystemExit("Use a fresh lab directory")
+
+rows = [(1, "Stream crossing"), (2, "Sandy forest track")]
+with closing(sqlite3.connect(files[0])) as live:
+    live.execute("CREATE TABLE notes(id INTEGER PRIMARY KEY, caption TEXT)")
+    live.executemany("INSERT INTO notes VALUES (?, ?)", rows)
+    live.commit()
+    with closing(sqlite3.connect(files[1])) as snapshot:
+        live.backup(snapshot)
+
+    live.execute("DELETE FROM notes WHERE id = 2")
+    live.commit()
+    print("Live", live.execute("SELECT * FROM notes").fetchall())
+~~~
+
+Run `python recover.py`. You should see just the stream crossing. The commit before the snapshot gives the exercise a known boundary. The later deletion is intentional and applies only to the file created in this run.
+
+For an active project use the database's supported backup mechanism. Copying an open database file alone can omit committed changes held in a write-ahead log. Python exposes the [SQLite backup API](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup) directly.
+
+<Figure src="/images/travel/rewa-jungle-route-2026/01.jpg" alt="Green stream between rocky banks in the Jawa forest" caption="Jawa forest, 29 November 2026. The exercise uses two captions from this outing as sample records." width={1920} height={1280} />
+
+## Restore beside the original
+
+Save the second program as verify.py in the same directory. It opens the snapshot read-only. A misspelled source should fail instead of quietly creating an empty file.
+
+~~~python
+import sqlite3
+from pathlib import Path
+from contextlib import closing
+
+if Path("restored.db").exists():
+    raise SystemExit("Choose a new restore target")
+with closing(sqlite3.connect("file:snapshot.db?mode=ro", uri=True)) as src:
+    with closing(sqlite3.connect("restored.db")) as dst:
+        src.backup(dst)
+        print(dst.execute("PRAGMA integrity_check").fetchall())
+        print(dst.execute("PRAGMA foreign_key_check").fetchall())
+        actual = dst.execute("SELECT * FROM notes ORDER BY id").fetchall()
+        expected = [(1, "Stream crossing"), (2, "Sandy forest track")]
+        if actual != expected:
+            raise SystemExit("Caption check failed")
+        print("Recovered", actual)
+~~~
+
+Run `python verify.py`. Expect one integrity result containing ok, an empty list of foreign-key violations and two captions. This table has no foreign keys. In a journal with a separate photo table, the relationship check becomes more informative.
+
+## Decide whether to switch
+
+Open the restored copy in a separate test instance. Confirm that each caption belongs to the correct picture. A database backup may contain file paths without containing the image files. Try opening a full-size original as well as a thumbnail.
+
+If someone added more captions after the snapshot, switching wholesale would lose those edits. Compare IDs and timestamps, retain both copies and plan how to reconcile the newer records. Before replacing anything, pause writes and make a fresh backup of the current state.
+
+The [CSV import exercise](/writing/csv-sqlite-travel-data) adds another defense. It reports rejected rows while you still have the source file and can explain why a record went missing.
+
+[Cover photograph](https://images.unsplash.com/photo-1558494949-ef010cbdcc31) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

@@ -1,0 +1,107 @@
+---
+title: "Offline .NET Tutorial for Travelers: Build a C# Trip Log"
+slug: "offline-dotnet-travel-log"
+summary: "Build a C# console app that reads a local trip log, totals kilometers by day and flags bad rows. Prepare it online, then run it on a train without Wi-Fi."
+date: "2027-01-01"
+published: true
+tags: ["Field Guide", ".NET", "C#", "Offline", "Developer Workflow"]
+cover: "/images/writing/laptop.webp"
+---
+
+Can you learn .NET without internet? **Yes, once the SDK, project files and dependencies are on your machine.** This exercise uses a text file and the .NET standard library. You can finish it in short sessions without a database, a map service or an account.
+
+Imagine recording the distance traveled on each leg of a trip. At the end of the day you want one line with the total. If you accidentally type a place name in the distance column, you want to know which row needs fixing.
+
+## Before departure
+
+Install the [.NET SDK](https://dotnet.microsoft.com/download) for your computer. Open a terminal in a folder where you keep practice projects. Use a new folder name if you already have a project called TripLog.
+
+~~~bash
+dotnet --list-sdks
+dotnet new console -n TripLog
+cd TripLog
+dotnet restore
+dotnet run --no-restore
+~~~
+
+The first command should list an SDK. The last command should print the starter greeting. Keep the project folder, including its generated obj directory, on your laptop. Save this article locally while you have a connection.
+
+## First leg of the journey
+
+Create a file named legs.txt next to TripLog.csproj. These are invented practice distances. Each line holds a date, a vertical bar and the distance of one leg in whole kilometers.
+
+~~~text
+2027-01-01|18
+2027-01-01|27
+2027-01-02|12
+2027-01-02|camp
+~~~
+
+You can predict the result on paper. The first two lines belong to the same day and add up to 45. Day two has one usable distance. The last line should produce a warning. Writing that prediction first gives you a way to check the program from a train seat without looking anything up.
+
+## Write the program
+
+Replace the contents of Program.cs with the following code. Run it from the same folder as legs.txt.
+
+~~~csharp
+using System.Globalization;
+
+var totals = new SortedDictionary<DateOnly, long>();
+int row = 0;
+
+foreach (var line in File.ReadLines("legs.txt"))
+{
+    row++;
+    var parts = line.Split('|', StringSplitOptions.TrimEntries);
+    if (parts.Length != 2 ||
+        !DateOnly.TryParseExact(parts[0], "yyyy-MM-dd",
+            CultureInfo.InvariantCulture, DateTimeStyles.None, out var day) ||
+        !int.TryParse(parts[1], out var km) || km < 0)
+    {
+        Console.WriteLine($"Check row {row}");
+        continue;
+    }
+
+    totals.TryGetValue(day, out var previous);
+    totals[day] = previous + km;
+}
+
+foreach (var (day, km) in totals)
+    Console.WriteLine($"{day:yyyy-MM-dd}  {km} km");
+~~~
+
+The dictionary holds one total per day. On the first visit to a date, the previous distance defaults to zero. On the second, the program finds the earlier total and adds the next leg. Sorting the keys keeps the output chronological even if you enter yesterday’s distance today.
+
+A bad line never reaches the addition. The program reports the row number and moves on, so a typo at the end of a week does not hide six days of useful entries.
+
+## Run it without a connection
+
+Disconnect from Wi-Fi and your hotspot. Leave the terminal in the TripLog directory and run this command again.
+
+~~~bash
+dotnet run --no-restore
+~~~
+
+You should see the warning first because the program checks the input before printing the totals.
+
+~~~text
+Check row 4
+2027-01-01  45 km
+2027-01-02  12 km
+~~~
+
+The [Microsoft command reference](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-run) explains how the flag skips automatic restore. The program still builds your latest edits. That distinction matters when you change a line of code halfway through the journey.
+
+## Three checks for the return trip
+
+1. Replace camp with 8. The warning should disappear and the second day should total 20 km.
+2. Move the second day above the first. The output dates should stay in order.
+3. Enter a negative distance and an impossible date on separate lines. Both should be reported. Compare the totals with the last good run.
+
+If the program cannot find legs.txt, check your working directory and the filename extension. If the SDK reports a missing assets file, restore in the same project folder when you have a connection. Avoid deleting the generated files during the offline session.
+
+One limitation is worth keeping. Two identical legs might be a repeated entry or two real rides of the same length. The app counts both. For a second exercise, add a trip-leg identifier and decide what to do when you see it twice.
+
+[Prepare your own repository for offline work](/field-notes/offline-coding-travel) or [plan a travel day around a coding session](/field-notes/nomad-remote-work).
+
+<AuthorBio />

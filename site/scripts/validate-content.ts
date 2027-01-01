@@ -12,6 +12,7 @@ import {
 } from "../src/lib/validation/schemas";
 
 const ALLOWED_COMPONENTS = new Set([
+  "DeveloperLab",
   "AtlasExplorer",
   "PangiEdit",
   "OfflineLab",
@@ -60,7 +61,7 @@ function collectFigureSrc(body: string): string[] {
   return srcs;
 }
 
-async function validateFieldNoteAssets(filePath: string, data: unknown, body: string) {
+async function validateArticleAssets(filePath: string, data: unknown, body: string) {
   const cover = (data as { cover?: string }).cover;
   if (cover) await assertPublicAsset(filePath, cover);
   for (const src of collectFigureSrc(body)) {
@@ -119,8 +120,8 @@ async function validateCollection(collection: CollectionId) {
 
     await validateMdxBody(filePath, content);
 
-    if (collection === "field-notes" && published) {
-      await validateFieldNoteAssets(filePath, data, content);
+    if ((collection === "field-notes" || collection === "writing") && published) {
+      await validateArticleAssets(filePath, data, content);
     }
   }
 }

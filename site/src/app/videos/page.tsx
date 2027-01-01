@@ -3,15 +3,13 @@ import path from "path";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { indexPageMetadata } from "@/lib/seo/metadata";
-import { fetchChannelVideos, getChannelId } from "@/lib/youtube/rss";
-import { DEFAULT_YOUTUBE_CHANNEL_ID } from "@/lib/seo/site-config";
+import { getVideoLibrary } from "@/lib/youtube/rss";
 import { AtlasHeading } from "@/components/ui/AtlasHeading";
 import { VideoPoster } from "@/components/video/VideoPoster";
 import { VideoLibrary } from "@/components/video/VideoLibrary";
-import videoCatalog from "../../../content/youtube/catalog.json";
 
 export const metadata = indexPageMetadata(
-  "Nomad Programmer YouTube Videos - Tech & Travel",
+  "Travel Films and Coding Tutorials",
   "Latest coding tutorials and travel films from the Nomad Programmer YouTube channel.",
   "/videos",
 );
@@ -33,21 +31,10 @@ async function loadPlaylists(): Promise<PlaylistConfig> {
 }
 
 export default async function VideosPage() {
-  const [latest, playlists] = await Promise.all([
-    fetchChannelVideos(24),
+  const [videos, playlists] = await Promise.all([
+    getVideoLibrary(),
     loadPlaylists(),
   ]);
-  const videos = [
-    ...new Map(
-      [
-        ...latest,
-        ...(getChannelId() === DEFAULT_YOUTUBE_CHANNEL_ID
-          ? videoCatalog.videos
-          : []),
-      ].map((video) => [video.id, video]),
-    ).values(),
-  ].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-
   const sectionsWithVideos = playlists.sections.filter(
     (s) => s.videoIds.length > 0,
   );

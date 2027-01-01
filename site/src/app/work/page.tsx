@@ -8,7 +8,7 @@ import { indexPageMetadata } from "@/lib/seo/metadata";
 import type { WorkFrontmatter } from "@/lib/validation/schemas";
 
 export const metadata = indexPageMetadata(
-  "Open-Source Projects by Nomad Programmer (Shiv Singh)",
+  "Open-Source Projects by Shiv Singh",
   "Open-source projects by Shiv Singh - Laravel, Python, TypeScript, IoT, and more.",
   "/work",
 );
