@@ -1,0 +1,69 @@
+---
+title: "Docker Without Internet: Save, Load and Test a Local Image"
+slug: "docker-offline-development"
+summary: "Pack a Linux container image, restore it from a tar file and run a calculation with both registry pulls and container networking disabled."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Docker","DevOps"]
+cover: "/images/writing/docker-offline-development.jpg"
+ogImage: "/images/writing/docker-offline-development.jpg"
+---
+
+There are two network connections to think about before a Docker trip. The engine may contact a registry to get an image. A running process may then contact an API. Turning off only one can leave you with a demonstration that works at home and fails on the train.
+
+We will carry a small Alpine Linux image and use its shell to add two journey distances. There is no package installation inside the container. You need a running Docker engine configured for Linux containers and an empty working directory with space for an image archive.
+
+## Find the missing layer
+
+Switch between an archive, a loaded image and a completed run. The diagram simulates the engine. Run the commands below to check the real machine.
+
+<Workshop kind="docker" />
+
+## Before departure, choose the destination architecture
+
+~~~sh
+docker info --format '{{.ServerVersion}}'
+docker pull alpine:3.22
+docker image inspect alpine:3.22 --format '{{.Os}}/{{.Architecture}}'
+docker image save -o alpine-trip.tar alpine:3.22
+~~~
+
+The first command should return a server version. If it cannot reach the daemon, start the engine before troubleshooting the network. A working command-line client alone cannot run containers.
+
+Record the operating system and architecture from the third command. This example assumes you restore onto a compatible machine. A Linux image for one architecture may require emulation on another. Test the actual travel laptop rather than relying on a successful export from the desk.
+
+The [Docker save command](https://docs.docker.com/reference/cli/docker/image/save/) writes an image archive including the selected tag. It does not take a snapshot of a database stored in a separate volume. Give irreplaceable data its own backup procedure.
+
+<Figure src="/images/travel/dharkundi-purwa-2026/03.jpg" alt="Forested valley from a rocky overlook near Dharkundi" caption="Dharkundi, November 2026. Pack the runtime before leaving the last reliable connection." width={1200} height={800} />
+
+## Restore and run without a registry
+
+Transfer your own trusted archive to the destination. Open a terminal in the directory containing the file. Use PowerShell or a POSIX shell for the quoting below.
+
+~~~sh
+docker image load -i alpine-trip.tar
+docker run --rm --pull=never --network none alpine:3.22 sh -c 'echo $((18+12))'
+~~~
+
+Expect the tag in the [load output](https://docs.docker.com/reference/cli/docker/image/load/) and **30** from the calculation. The pull policy prevents a missing local tag from silently becoming a registry download. The [none network driver](https://docs.docker.com/engine/network/drivers/none/) leaves the process isolated from external networking. The temporary container exits after printing the result.
+
+## Make a failure you can recognize
+
+Try the same command with alpine:trip-missing as the image name, provided that tag is absent locally. Keep the pull policy. An image lookup error happens before the shell starts. Compare it with the following deliberate command failure in the known image.
+
+~~~sh
+docker run --rm --pull=never --network none alpine:3.22 sh -c 'exit 7'
+~~~
+
+Inspect the previous exit code immediately. In PowerShell use `$LASTEXITCODE`. In a POSIX shell use `echo $?`. Seven means this process ran and returned its chosen error. It is a different failure from the missing image.
+
+## Adapt the rehearsal to an application
+
+List every required service, including a development database and any asset builder. Verify each image exists locally. Test whether the application needs a remote initialization step. A multi-container application that must communicate internally needs an appropriate internal network instead of giving each service no networking at all.
+
+Keep a record of the tested image identifiers and the command that proved each service usable. For a web frontend, pair this exercise with the [local fixture API](/writing/offline-web-app). For a database, test a [separate restore](/writing/sqlite-backup-recovery) before you leave.
+
+[Cover photograph](https://images.unsplash.com/photo-1605745341112-85968b19335b) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

@@ -1,0 +1,71 @@
+---
+title: "Build a Travel Expense Tracker With JavaScript"
+slug: "travel-expense-tracker"
+summary: "Calculate a day budget in rupees, avoid floating-point rounding errors and test what happens when a receipt arrives twice."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["JavaScript","Travel"]
+cover: "/images/writing/travel-expense-tracker.jpg"
+ogImage: "/images/writing/travel-expense-tracker.jpg"
+---
+
+A ₹900 room, ₹360 of meals and ₹140 in bus fares leave ₹200 from a ₹1,600 daily budget. Now a late receipt turns up. Is it an extra charge or the same ticket you entered on the bus?
+
+A useful expense tracker separates the amount from the identity of the transaction. Start with a calculator you can check mentally. Then add receipt IDs and test a duplicate. These are fictional expenses for a programming exercise.
+
+## Edit the daily budget
+
+The interactive version uses whole rupees. Change the room to 1,200. The total should become ₹1,700 and the remaining balance should change to ₹100 over budget. Set the bus entry to zero and look for ₹40 left.
+
+<Workshop kind="expense" />
+
+The bar represents spending as a fraction of the limit. It stops at the edge even when the amount exceeds the limit. The text gives the exact overage so the reader does not have to estimate a value from colour or bar length. Reloading resets this example.
+
+## Store the smallest unit
+
+For receipts with decimals, store an integer number of paise. One rupee contains 100 paise. Split the entered text into a whole and fractional part and reject more than two decimal places. The example accepts plain positive amounts and zero. Commas, currency symbols and refunds require a separate input rule.
+
+~~~js
+function paise(text) {
+  if (!/^[0-9]{1,7}([.][0-9]{1,2})?$/.test(text))
+    throw new Error("Check amount")
+  const [whole, fraction = ""] = text.split(".")
+  return Number(whole) * 100 + Number(fraction.padEnd(2, "0"))
+}
+const rows = [
+  ["room-1", "900"],
+  ["meals-1", "360.00"],
+  ["bus-1", "140"],
+  ["bus-1", "140.00"]
+]
+const saved = new Map()
+for (const [id, amount] of rows) {
+  const value = paise(amount)
+  if (saved.has(id) && saved.get(id) !== value)
+    throw new Error("Conflicting receipt " + id)
+  saved.set(id, value)
+}
+const spent = [...saved.values()].reduce((a, b) => a + b, 0)
+console.log(saved.size, spent, paise("1600") - spent)
+~~~
+
+Save this as budget.cjs and run `node budget.cjs`. The output should be 3, 140000 and 20000 separated by spaces. Three distinct receipts cost ₹1,400. The repeated bus line has the same ID and amount even though one entry uses decimal places.
+
+<Figure src="/images/travel/pushkar-2026/01.jpg" alt="Birds on Ana Sagar Lake in the evening" caption="Ajmer, November 2026. The spending example is fictional and separate from the travel record." width={1920} height={2560} />
+
+## Test the uncomfortable cases
+
+Change the final ID to bus-2 and leave the amount alone. Now two different tickets cost the same amount. Both count and the balance falls to ₹60. Next change the ID back to bus-1 but enter 145.00. This time the program should stop and ask you to resolve a conflicting receipt.
+
+Try entering 0.5. The parser pads the fractional part to 50 paise. The string 0.05 becomes five paise. A third decimal place is rejected. These tiny examples do more to establish the input contract than a screenshot of a chart.
+
+## Move from a calculator to a journal
+
+Give each saved row a trip ID, purchase date, category and currency. If a purchase occurs near midnight, preserve the local date on the receipt. Two travelers can split a bill by storing each person's share separately while retaining the original receipt total for reconciliation.
+
+For a multi-currency trip, keep separate totals until you have an explicit conversion policy. For a single currency, a CSV export and an independent sum provide a simple cross-check. Practise the [CSV import exercise](/writing/csv-sqlite-travel-data) and the [retry demonstration](/writing/offline-first-travel-app) before adding automatic sync.
+
+[Cover photograph](https://images.unsplash.com/photo-1554224155-6726b3ff858f) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

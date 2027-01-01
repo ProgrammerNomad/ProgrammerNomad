@@ -47,7 +47,7 @@ console.log("Build ready", report)
 
 Run `node pipeline.cjs`. The assertion fails before the write. Check the folder. There should be no report. Removing an earlier output at the start matters here. Otherwise an old green build can leave a convincing file beside a fresh failure.
 
-<Figure src="/images/travel/leh-keylong-2021/01.jpg" alt="Empty mountain road under heavy cloud beside a yellow milestone" caption="On the Manali–Leh road in 2021. The next connection is a poor place to discover an untested build step." width={1920} height={2560} />
+<Figure src="/images/travel/leh-keylong-2021/01.jpg" alt="Empty mountain road under heavy cloud beside a yellow milestone" caption="On the Manali-Leh road in 2021. The next connection is a poor place to discover an untested build step." width={1920} height={2560} />
 
 ## Change one rule and rerun
 
@@ -76,6 +76,8 @@ Still pending: remote runner and integration suite
 When the connection returns, compare the revision in the remote job with the one you submitted. If local passes and remote fails, start with runtime versions, filename case and missing environment configuration. Keep credentials out of diagnostic logs. A successful arithmetic test cannot establish that a production release is ready.
 
 For a second exercise, add a trip lasting two calendar days. The one-day rollover rule no longer works. Save that new failing input for the [next offline session](/writing/two-day-offline-coding-plan).
+
+For a second environment, [rehearse a Docker container without registry access](/writing/docker-offline-development). For a review handoff, [prepare a small open-source patch](/writing/open-source-travel).
 
 [Cover photograph](https://images.unsplash.com/photo-1461749280684-dccba630e2f6) via [Unsplash](https://unsplash.com/license).
 

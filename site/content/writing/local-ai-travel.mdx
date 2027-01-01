@@ -1,0 +1,64 @@
+---
+title: "Local AI on a Travel Laptop: Estimate Memory and Test Offline"
+slug: "local-ai-travel"
+summary: "Estimate model weight storage, compare two quantization choices and run a short offline caption check with an installed local model."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["AI","Developer Tools"]
+cover: "/images/writing/local-ai-travel.jpg"
+ogImage: "/images/writing/local-ai-travel.jpg"
+---
+
+A local model that opens on an empty desktop can become unpleasant to use once the editor, browser and development server are running. Before carrying several model files on a trip, choose a task small enough to test with your normal tools open.
+
+Try turning a short field note into a caption. The source contains three visible details and no place name. A useful result should preserve those details and resist inventing a location.
+
+## Estimate the size of the weights
+
+Enter the parameter count in billions, the average bits per weight and the memory you have available for this experiment. For three billion parameters at four bits the raw estimate is about **1.40 GiB**. Eight bits roughly doubles it. The result is a lower-level arithmetic estimate. Runtime allocation, context, metadata and quantization details can raise actual use.
+
+<Workshop kind="ai" />
+
+The calculator multiplies the number of parameters by bits, divides by eight for bytes and divides again by 1,073,741,824 for GiB. Use the actual model file and runtime measurements for decisions. GPU memory and ordinary system memory may be separate or shared. Adding the two numbers from a specification sheet can double-count memory.
+
+## Reproduce the estimate with JavaScript
+
+Save the following as memory.cjs and run `node memory.cjs`. Try a larger model next, keeping the bit width unchanged. This comparison needs no model download.
+
+~~~js
+function weightGiB(billions, bits) {
+  return billions * 1e9 * bits / 8 / (2 ** 30)
+}
+for (const bits of [4, 8, 16]) {
+  console.log(bits, weightGiB(3, bits).toFixed(2))
+}
+~~~
+
+Expect 1.40, 2.79 and 5.59 GiB. A model advertised as four-bit can use different precision for different tensors. A context window also requires memory while the model runs. Check the runtime's [context length documentation](https://docs.ollama.com/context-length) before making long prompts part of your offline workflow.
+
+<Figure src="/images/travel/himachal-manali-winter-2026/01.jpg" alt="Houses and bare trees below a snowy ridge in Manali" caption="Manali, December 2026. Use visible details like these to check a generated caption." width={1920} height={1280} />
+
+## Test a local model while still near a connection
+
+If you already use Ollama, check the [model card](https://ollama.com/library/qwen2.5:0.5b) and available storage first. The small example below uses a different parameter count from the calculator's initial three-billion example. Obtain the model while online and run the same explicit local tag on both attempts.
+
+~~~sh
+ollama pull qwen2.5:0.5b
+ollama list
+ollama run qwen2.5:0.5b "One caption under 14 words. Use only these facts: houses, bare trees, snowy ridge."
+~~~
+
+In another terminal, run `ollama ps` while the model is loaded. Note the processor split and memory reported by the runtime. Disconnect internet access, keep the local service running and repeat the final command. Use the [Ollama CLI reference](https://docs.ollama.com/cli) if you need to inspect the local installation.
+
+## Score the output against the original
+
+A suitable human reference is “Bare trees and houses beneath a snowy ridge.” A response naming a town, a date or a particular mountain adds information the prompt did not supply. Mark those additions even when a guess happens to be correct.
+
+Record the time to the first visible word, elapsed time for the full answer and whether your editor remained responsive. Run once immediately after loading and again with the model already available. Repeat with a longer input. Do not treat a fast second run as a cold start measurement.
+
+Finally compare the result with writing the caption yourself. For a single sentence a human pass may be faster. A useful second test is sorting a batch of already reviewed captions into categories. Keep the original text and review any generated labels before publishing. The [portable environment checklist](/writing/portable-development-environment) helps record the exact local setup.
+
+[Cover photograph](https://images.unsplash.com/photo-1518770660439-4636190af475) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

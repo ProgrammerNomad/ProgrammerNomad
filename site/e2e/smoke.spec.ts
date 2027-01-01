@@ -22,6 +22,10 @@ test("published work slug returns 200", async ({ request }) => {
 
 test("keyboard focus visible on skip link target", async ({ page }) => {
   await page.goto("/");
+  const intro = page.getByRole("button", { name: /Skip intro/ });
+  await expect(intro).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(intro).toBeHidden();
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("link", { name: "Skip to content" }),

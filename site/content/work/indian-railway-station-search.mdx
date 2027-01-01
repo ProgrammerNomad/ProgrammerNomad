@@ -16,7 +16,13 @@ cover: "/images/work/default.svg"
 
 ## What it does
 
-Search stations by name or code-built for travelers and developers integrating rail data.
+Search stations by name or code. Here is a practical test for travelers and developers integrating rail data.
+
+## What is the Srinagar railway station code?
+
+The code for **Srinagar, Jammu and Kashmir, is SINA** in the [Indian Railways station directory, entry 4148](https://indianrailways.gov.in/station_name.pdf#page=139). Try searching for Srinagar first, check the state, then search again using SINA. Selecting the same station twice should leave just one card in recent choices.
+
+For integrations, use the station code as the lookup key and show the name and state together. Keep service and timetable checks separate from this directory lookup. The [offline country picker](/writing/countrykit-offline-sqlite) uses the same idea for place identifiers.
 
 ## The problem
 

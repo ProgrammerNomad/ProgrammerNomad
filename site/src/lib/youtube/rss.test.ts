@@ -135,6 +135,13 @@ describe("fetchChannelVideos", () => {
 });
 
 describe("parseEntries", () => {
+  it("uses plain hyphens in incoming video text", () => {
+    const [video] = parseEntries(
+      `<entry><id>yt:video:xyz</id><title>A ${String.fromCodePoint(8212)} B</title><summary>1${String.fromCodePoint(8211)}2</summary></entry>`,
+    );
+    expect(video.title).toBe("A - B");
+    expect(video.description).toBe("1-2");
+  });
   it("parses atom entries", () => {
     const [video] = parseEntries(
       "<entry><id>yt:video:xyz</id><title>Hello</title><published>2026-02-01</published></entry>",

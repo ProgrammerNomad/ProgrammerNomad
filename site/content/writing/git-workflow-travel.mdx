@@ -1,0 +1,82 @@
+---
+title: "Git While Traveling: Branch, Merge and Carry a Repository Offline"
+slug: "git-workflow-travel"
+summary: "Practise two independent changes, inspect the merge history and clone a Git bundle into a second folder without contacting a remote."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Git","Developer Tools"]
+cover: "/images/writing/git-workflow-travel.jpg"
+ogImage: "/images/writing/git-workflow-travel.jpg"
+---
+
+On the train you add a distance column to a travel log. Meanwhile a teammate corrects the title. When you reconnect, those two changes have different histories. You can practise the merge on a single computer without setting up an account or touching a shared branch.
+
+This exercise uses Git in a new folder and two small text files. Run the commands in Git Bash on Windows, or a compatible shell on Linux or macOS. Stop if the first directory already exists. Keep the exercise separate from your actual checkout.
+
+## Read the graph first
+
+The upper line is main. The lower line is a feature branch. Advance the diagram from the fork to the merge. The upper line includes an independent change so the final commit has two parents.
+
+<Workshop kind="git" />
+
+## Create a controlled divergence
+
+Use the following identity only in the exercise repository. There is no global configuration change. The first commit represents the last common state both people saw.
+
+~~~sh
+git init -b main trip-history
+cd trip-history
+git config user.name "Trip Lab"
+git config user.email "trip@example.invalid"
+echo "Day one" > title.txt
+git add title.txt
+git commit -m "Start the trip log"
+git switch -c trip/log
+echo "18 km" > distance.txt
+git add distance.txt
+git commit -m "Record the first leg"
+git switch main
+echo "First day in the valley" > title.txt
+git add title.txt
+git commit -m "Clarify the heading"
+~~~
+
+Run `git log --graph --all --oneline`. The branch names should lead to different commits. The distance file disappears on main because only the feature branch has it. That disappearance often surprises someone working in a single folder for the first time.
+
+<Figure src="/images/travel/leh-keylong-2021/04.jpg" alt="Highway curving along a dry hillside above distant ridges" caption="Ladakh, July 2021. Two independent edits to one trip log make a good branching exercise." width={1920} height={1080} />
+
+## Merge while the repository is still local
+
+~~~sh
+git status --short
+git merge --no-ff trip/log -m "Combine title and distance"
+git log --graph --oneline --all
+cat title.txt distance.txt
+~~~
+
+The status should be clean before merging. Expect the corrected heading and 18 km after the merge. The two branches changed different files. If your own project has competing edits to the same line, inspect each side before choosing the final text. Run the tests against the combined result. A conflict-free merge tells you little about whether the combined code works.
+
+## Put a committed copy in your bag
+
+The next commands use a new output filename in the parent folder. The bundle contains the history reachable from main, including the merged change. It excludes uncommitted edits, ignored files and unrelated branches.
+
+~~~sh
+git bundle create ../day-one.bundle main
+git bundle verify ../day-one.bundle
+git clone -b main ../day-one.bundle ../trip-copy
+git rev-parse HEAD
+git -C ../trip-copy rev-parse HEAD
+~~~
+
+Compare the last two lines. Matching commit IDs tell you that the copy points to the same revision. Open the copied files too. Projects using submodules or external large-file storage need a separate plan for those objects. See the [Git bundle reference](https://git-scm.com/docs/git-bundle) for the difference between a full and an incremental bundle.
+
+## Reconnect without losing the story
+
+The practice clone points to a bundle file. In an actual team repository check `git remote -v` before deciding where changes belong. Fetch the current upstream state, read the graph and follow the project's review process. Never assume the branch you left days ago is still the latest one.
+
+The [open-source contribution exercise](/writing/open-source-travel) takes a small fix through review. For a local build before handing it off, use the [CI rehearsal](/writing/offline-devops-ci).
+
+[Cover photograph](https://images.unsplash.com/photo-1556075798-4825dfaaf498) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

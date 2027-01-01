@@ -1,0 +1,79 @@
+---
+title: "Web Development Without Wi-Fi: Run a Local App and API"
+slug: "offline-web-app"
+summary: "Build a small Node app with a local API, test a cold browser reload and find the external requests that can stop a backpacking work session."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["JavaScript","Developer Tools","Travel"]
+cover: "/images/writing/offline-web-app.jpg"
+ogImage: "/images/writing/offline-web-app.jpg"
+---
+
+You saved the repository before leaving. The home page opens in the train, but the trip list is blank. The last browser tab still has yesterday's CSS and the editor has all the source files. What is missing is the response from the staging API.
+
+For a traveling web developer, the most revealing test is a fresh browser window with the internet disconnected and the local server running. Start with a known response so you can tell a blank page from a genuinely empty trip.
+
+## Try the three failure states
+
+Select the remote API, then switch to a local fixture. Finally stop the server in the simulation. These cases look similar from a passenger seat but require different fixes.
+
+<Workshop kind="web" />
+
+## Run one file without an install
+
+Save this as web.cjs in an empty folder. It uses Node's built-in HTTP server, a system font and two invented journey legs. Both the page and the API live on the same loopback origin. There is no key or register step.
+
+~~~js
+const http = require("node:http")
+const legs = [{ km: 18 }, { km: 12 }]
+const html = `<!doctype html>
+<meta name="viewport" content="width=device-width">
+<title>Local trip</title>
+<style>body{font:20px system-ui;margin:2rem}</style>
+<h1>Day one</h1>
+<p id="answer">Loading travel log</p>
+`
+const client = `
+fetch("/api/legs").then(response => {
+  if (!response.ok) throw Error("Request failed")
+  return response.json()
+}).then(rows => {
+  const total = rows.reduce((sum, row) => sum + row.km, 0)
+  document.querySelector("#answer").textContent = total + " km"
+}).catch(() => {
+  document.querySelector("#answer").textContent = "Trip unavailable"
+})`
+http.createServer((req, res) => {
+  if (req.url === "/api/legs") {
+    res.setHeader("Content-Type", "application/json")
+    return res.end(JSON.stringify(legs))
+  }
+  if (req.url === "/app.js") {
+    res.setHeader("Content-Type", "text/javascript")
+    return res.end(client)
+  }
+  res.setHeader("Content-Type", "text/html")
+  res.end(html + "<scr" + "ipt src='/app.js'></scr" + "ipt>")
+}).listen(8787, "127.0.0.1")
+~~~
+
+Run `node web.cjs`. Visit http://127.0.0.1:8787/ on that computer. The answer should change from the loading message to **30 km**. Open /api/legs directly and check that the two distances match. If the port is occupied, choose a free one in the last line and use it in the browser as well.
+
+<Figure src="/images/travel/pangi-lahaul-2026/03.jpg" alt="Snowfields, a stream and a small blue shelter on the high road" caption="Pangi and Lahaul, June 2026. Use a local image like this for the last cold reload." width={1920} height={1080} />
+
+## Inspect the network with fresh eyes
+
+Open a private window, turn off Wi-Fi and unplug any other internet connection. Keep the server running. Reload with the browser cache disabled in developer tools. Check the host column. The document, client script and data should all come from 127.0.0.1. A browser's simulated offline switch can also block loopback requests, so check the actual URL before diagnosing an application failure.
+
+For a real project look for a remote font stylesheet, an analytics dependency that blocks startup, an image CDN and a login redirect. Use an installed system font in the local theme or package a font you have permission to distribute. Copy a test photograph into the project's static directory and update its source. Never commit a real customer export as a fixture.
+
+## Prove the difference between empty and unavailable
+
+Change the legs array to an empty array. Restart the server and reload. Zero kilometres is a legitimate result. Next change only the server condition to match /api/missing. The original endpoint now returns HTML, JSON parsing fails and the page should show Trip unavailable. Restore the original path and stop Node. A new navigation should fail before the page can render.
+
+Those three results make a useful pre-trip checklist. If you also need the page to reopen with Node stopped, try the [service worker notebook](/writing/offline-mobile-trip-notes). If a fresh checkout cannot install at all, start with the [npm cache rehearsal](/writing/npm-ci-before-travel).
+
+[Cover photograph](https://images.unsplash.com/photo-1547658719-da2b51169166) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

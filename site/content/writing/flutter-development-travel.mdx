@@ -1,0 +1,107 @@
+---
+title: "Flutter Development While Traveling: Build and Test a Stop Counter"
+slug: "flutter-development-travel"
+summary: "Create a Flutter counter, run a widget test without a device and find which build steps still need a network connection."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Flutter","Mobile"]
+cover: "/images/writing/flutter-development-travel.jpg"
+ogImage: "/images/writing/flutter-development-travel.jpg"
+---
+
+A stop counter is a useful travel exercise because you can finish it without a map, an account or a location permission. Tap once when you start a new stop. Read the count. Reset at the end of the day.
+
+The more useful engineering question is whether you can change that screen away from a connection. A cached Flutter SDK can run a widget test while a separate Android build is still missing a Gradle dependency. Prove each step separately.
+
+## Try the screen
+
+This browser preview imitates the two actions in the Flutter example. Tap Add stop twice and reset. The count lives only in memory. Reloading the page starts a new session.
+
+<Workshop kind="flutter" />
+
+## Prepare a disposable Flutter project
+
+Run `flutter --version` and `flutter doctor` on your development machine. Resolve any missing components for the target you actually intend to use. In a new working directory create a small project while connected.
+
+~~~sh
+flutter create --empty --platforms=web trip_counter
+cd trip_counter
+flutter pub get
+~~~
+
+The web target keeps this exercise small. For a separate Android project include the Android platform during creation and test its toolchain before leaving. The [Flutter CLI reference](https://docs.flutter.dev/reference/flutter-cli) describes the available targets.
+
+Replace lib/main.dart inside this new exercise with the following code. The widget owns its count. The label is derived from that value so there is no second piece of state to keep in sync.
+
+~~~dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: Stops()));
+
+class Stops extends StatefulWidget {
+  const Stops({super.key});
+  @override
+  State<Stops> createState() => _StopsState();
+}
+
+class _StopsState extends State<Stops> {
+  int count = 0;
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('Stops: $count'),
+          ElevatedButton(
+            onPressed: () => setState(() => count++),
+            child: const Text('Add stop'),
+          ),
+          TextButton(
+            onPressed: () => setState(() => count = 0),
+            child: const Text('Reset'),
+          ),
+        ],
+      )),
+    );
+  }
+}
+~~~
+
+<Figure src="/images/travel/rewa-jungle-route-2026/02.jpg" alt="Sandy track winding through the Jawa forest" caption="Rewa district, November 2026. A small stop counter is a starting point for a field notebook." width={1920} height={1280} />
+
+## Test a passenger's two actions
+
+Create the test folder if necessary. Save this as test/stops_test.dart. The package name matches the folder name in the creation command.
+
+~~~dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:trip_counter/main.dart' as app;
+
+void main() {
+  testWidgets('count and reset', (tester) async {
+    app.main();
+    await tester.pumpAndSettle();
+    expect(find.text('Stops: 0'), findsOneWidget);
+    await tester.tap(find.text('Add stop'));
+    await tester.pump();
+    expect(find.text('Stops: 1'), findsOneWidget);
+    await tester.tap(find.text('Reset'));
+    await tester.pump();
+    expect(find.text('Stops: 0'), findsOneWidget);
+  });
+}
+~~~
+
+Run `flutter test --no-pub test/stops_test.dart`. The first pump renders the application and the later pumps process changes after each tap. Try changing the increment to add two. The middle expectation should fail. Restore the original and repeat after disconnecting.
+
+## Check what the test leaves out
+
+A passing widget test does not prove that the app restarts with yesterday's count. The current state disappears when the process is discarded. Decide whether that is acceptable before adding storage. A trip diary might need a date and a list of individual stops, while a temporary walking counter needs only the number.
+
+Run `flutter build web --no-pub` separately and record any missing artifacts. The flag skips package resolution. It cannot make a missing SDK artifact appear. For a phone check, use the [Android cable and build guide](/writing/android-debugging-backpack). For a durable save design, examine the [offline outbox](/writing/offline-first-travel-app).
+
+[Cover photograph](https://images.unsplash.com/photo-1511707171634-5f897ff02aa9) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

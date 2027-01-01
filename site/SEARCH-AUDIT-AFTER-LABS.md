@@ -17,7 +17,7 @@ Release the tested version before commissioning another series. The public sitem
 
 Direct means a useful answer to the main task exists locally. Partial means a related page still misses a practical detail. Skip means weak relevance or unclear intent. These are editorial judgments. Seventeen queries moved to direct, including four DevOps variants, three game variants, two editor variants, one data engineering query, five mobile variants and two database variants. Ten impressions from ambiguous or low-fit terms do not justify dedicated pages.
 
-All 79 rows match Queries.csv, including clicks, impressions and positions. Search type was Web (text-based), with a three-word minimum, 12 October–30 December 2026. The chart went from 227 impressions on 5 November–2 December to 386 on 3–30 December (+70%). Both periods had zero clicks. These dates predate the new articles. No later export was present. This sample cannot measure brand traffic, AI mentions or the articles' effect. Assignments below are suggested landing pages. The page and query exports do not link each query to a URL.
+All 79 rows match Queries.csv, including clicks, impressions and positions. Search type was Web (text-based), with a three-word minimum, 12 October-30 December 2026. The chart went from 227 impressions on 5 November-2 December to 386 on 3-30 December (+70%). Both periods had zero clicks. These dates predate the new articles. No later export was present. This sample cannot measure brand traffic, AI mentions or the articles' effect. Assignments below are suggested landing pages. The page and query exports do not link each query to a URL.
 
 ## Release checklist and public status
 
@@ -103,11 +103,11 @@ Every row received zero clicks. Links open local targets. The previous audit is 
 | 31 | leh to diskit distance | 2 | 82.5 | Direct → Direct | [/field-notes/leh-diskit-2025](http://127.0.0.1:3000/field-notes/leh-diskit-2025) | Keep the sourced distance estimate separate from recorded stops. |
 | 32 | c# tutorial for digital nomads | 1 | 1 | Direct → Direct | [/field-notes/offline-dotnet-travel-log](http://127.0.0.1:3000/field-notes/offline-dotnet-travel-log) | Package the tested project with sample data and an expected output file. |
 | 33 | camping tips for developers | 1 | 1 | Direct → Direct | [/writing/camping-laptop-battery-test](http://127.0.0.1:3000/writing/camping-laptop-battery-test) | Add measured battery trials when available. Keep example figures labeled. |
-| 34 | computational biology tips for travelers | 1 | 1 | Skip → Skip | — | Specialist topics outside the documented work. No new page. |
+| 34 | computational biology tips for travelers | 1 | 1 | Skip → Skip | - | Specialist topics outside the documented work. No new page. |
 | 35 | data engineering tips for travelers | 1 | 1 | Gap → Direct | [/writing/csv-sqlite-travel-data](http://127.0.0.1:3000/writing/csv-sqlite-travel-data) | Offer the CSV fixture and expected rejection report as files. |
 | 36 | database management tips for digital nomads | 1 | 1 | Partial → Direct | [/writing/sqlite-backup-recovery](http://127.0.0.1:3000/writing/sqlite-backup-recovery) | Bundle the Python scripts with disposable sample records. |
 | 37 | devops tips for backpackers | 1 | 1 | Gap → Direct | [/writing/offline-devops-ci](http://127.0.0.1:3000/writing/offline-devops-ci) | Offer a downloadable failing example plus a redacted CI log for the same commit. |
-| 38 | fpga programming tips for digital nomads | 1 | 1 | Skip → Skip | — | Specialist topics outside the documented work. No new page. |
+| 38 | fpga programming tips for digital nomads | 1 | 1 | Skip → Skip | - | Specialist topics outside the documented work. No new page. |
 | 39 | game development tips for backpackers | 1 | 1 | Gap → Direct | [/writing/offline-javascript-game](http://127.0.0.1:3000/writing/offline-javascript-game) | Add a downloadable standalone game and a second level. |
 | 40 | game development tips for travelers | 1 | 1 | Gap → Direct | [/writing/offline-javascript-game](http://127.0.0.1:3000/writing/offline-javascript-game) | Add a downloadable standalone game and a second level. |
 | 41 | how to game development for backpackers | 1 | 1 | Gap → Direct | [/writing/offline-javascript-game](http://127.0.0.1:3000/writing/offline-javascript-game) | Add a downloadable standalone game and a second level. |
@@ -120,26 +120,26 @@ Every row received zero clicks. Links open local targets. The previous audit is 
 | 48 | places to visit in phuket | 1 | 2 | Partial → Partial | [/field-notes/thailand-krabi-phuket-pattaya-2026](http://127.0.0.1:3000/field-notes/thailand-krabi-phuket-pattaya-2026) | Connect the market and temple films to a short Old Town walk. |
 | 49 | old phuket town night market | 1 | 5 | Partial → Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
 | 50 | phuket old town night market | 1 | 6 | Partial → Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
-| 51 | paschim banga ki | 1 | 7 | Skip → Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 51 | paschim banga ki | 1 | 7 | Skip → Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
 | 52 | phuket sunday night market | 1 | 7 | Partial → Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
-| 53 | nomad tutorial for writers | 1 | 8 | Skip → Skip | — | Unclear writing tool intent. Check future query context first. |
+| 53 | nomad tutorial for writers | 1 | 8 | Skip → Skip | - | Unclear writing tool intent. Check future query context first. |
 | 54 | winter in himachal pradesh 2026 | 1 | 8 | Direct → Direct | [/field-notes/himachal-manali-winter-2026](http://127.0.0.1:3000/field-notes/himachal-manali-winter-2026) | Keep dated winter observations separate from current conditions. |
 | 55 | rewa to dharkundi | 1 | 9 | Partial → Partial | [/field-notes/dharkundi-purwa-2026](http://127.0.0.1:3000/field-notes/dharkundi-purwa-2026) | Verify the ashram gate and record actual road distance before quoting it. |
 | 56 | web development equipment for travelers | 1 | 9 | Direct → Direct | [/writing/lightweight-programming-kit](http://127.0.0.1:3000/writing/lightweight-programming-kit) | Link from Gear. Replace sample values with a photo of a weighed kit when available. |
 | 57 | palampur or dharamshala which is better | 1 | 10 | Partial → Partial | [/field-notes/dharamshala-palampur](http://127.0.0.1:3000/field-notes/dharamshala-palampur) | Add a side-by-side choice for a workday versus a sightseeing day. |
-| 58 | the nomad engineer | 1 | 10 | Skip → Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
-| 59 | west bengal ka naya naam kya hai? | 1 | 11 | Skip → Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 58 | the nomad engineer | 1 | 10 | Skip → Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 59 | west bengal ka naya naam kya hai? | 1 | 11 | Skip → Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
 | 60 | phuket street food | 1 | 12 | Partial → Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
-| 61 | urban nomads udaipur | 1 | 12 | Skip → Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 61 | urban nomads udaipur | 1 | 12 | Skip → Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
 | 62 | phuket thailand food market | 1 | 14 | Partial → Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
 | 63 | phuket town night market | 1 | 14 | Partial → Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
 | 64 | wat traimit golden buddha | 1 | 15 | Partial → Partial | [/videos/Oz65gpUq9q0](http://127.0.0.1:3000/videos/Oz65gpUq9q0) | Add a reviewed transcript and location. |
-| 65 | nomad engineer real name | 1 | 16 | Skip → Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 65 | nomad engineer real name | 1 | 16 | Skip → Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
 | 66 | phuket old town market | 1 | 16 | Partial → Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
 | 67 | wat chalong and big buddha | 1 | 17 | Partial → Partial | [/videos/XfjmAVBLyVA](http://127.0.0.1:3000/videos/XfjmAVBLyVA) | Annotate the two places and verify access before publishing visitor advice. |
 | 68 | phuket night market | 1 | 22 | Partial → Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
 | 69 | dhordo or dholavira which is better | 1 | 26 | Partial → Partial | [/field-notes/rann-of-kutch](http://127.0.0.1:3000/field-notes/rann-of-kutch) | Compare the salt landscape with the archaeological visit. |
-| 70 | wat wat wat | 1 | 36 | Skip → Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 70 | wat wat wat | 1 | 36 | Skip → Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
 | 71 | kullu manali in winter | 1 | 42 | Direct → Direct | [/field-notes/himachal-manali-winter-2026](http://127.0.0.1:3000/field-notes/himachal-manali-winter-2026) | Keep dated winter observations separate from current conditions. |
 | 72 | srinagar railway station code | 1 | 44 | Partial → Partial | [/work/indian-railway-station-search](http://127.0.0.1:3000/work/indian-railway-station-search) | Illustrate a verified station lookup. Avoid publishing unverified station codes. |
 | 73 | jispa to leh distance | 1 | 68 | Partial → Partial | [/field-notes/leh-keylong-2021](http://127.0.0.1:3000/field-notes/leh-keylong-2021) | Source endpoint-specific distance for the Jispa leg. |
@@ -148,4 +148,4 @@ Every row received zero clicks. Links open local targets. The previous audit is 
 | 76 | fatehpur sikri direction | 1 | 77 | Partial → Partial | [/field-notes/fatehpur-sikri](http://127.0.0.1:3000/field-notes/fatehpur-sikri) | Add an approach map using verified entry points. |
 | 77 | harsil valley to gangotri distance | 1 | 80 | Partial → Partial | [/field-notes/gangotri-harsil-circuit](http://127.0.0.1:3000/field-notes/gangotri-harsil-circuit) | Check village and temple road endpoints and include sourced distance. |
 | 78 | harsil to gangotri | 1 | 82 | Partial → Partial | [/field-notes/gangotri-harsil-circuit](http://127.0.0.1:3000/field-notes/gangotri-harsil-circuit) | Check village and temple road endpoints and include sourced distance. |
-| 79 | big buddha run | 1 | 86 | Skip → Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 79 | big buddha run | 1 | 86 | Skip → Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |

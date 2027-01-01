@@ -1,0 +1,104 @@
+.trace {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.trace div {
+  background: var(--canvas);
+  color: var(--lime);
+  position: relative;
+  padding: 14px 4px;
+  text-align: center;
+  font-size: clamp(11px, 2vw, 14px);
+  overflow-wrap: anywhere;
+}
+.trace span {
+  display: block;
+  font-size: 22px;
+}
+.trace svg {
+  position: absolute;
+  right: -12px;
+  top: 25%;
+  z-index: 1;
+  background: var(--surface);
+}
+.trace [data-status="stop"] {
+  color: var(--accent-travel);
+}
+.trace [data-status="wait"] {
+  color: var(--text-muted);
+}
+.graph.graph {
+  width: 100%;
+  height: auto;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  fill: none;
+}
+.graph text {
+  stroke: none;
+  fill: var(--text-soft);
+  font-size: 13px;
+}
+.graph circle {
+  fill: var(--canvas);
+}
+.branch {
+  stroke: var(--lime);
+}
+.phone {
+  background: var(--canvas);
+  border: 3px solid var(--atlas-line);
+  border-radius: 28px;
+  padding: 24px;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 210px);
+  margin: auto;
+}
+.phone b {
+  font: 500 52px var(--font-display);
+  color: var(--lime);
+}
+.phone button {
+  margin-top: 22px;
+}
+.bar {
+  margin-bottom: 12px;
+}
+.bar i {
+  display: block;
+  height: 10px;
+  background: var(--accent-cyan);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trace div,
+  .phone b {
+    animation: arrive 0.4s ease-out backwards;
+  }
+  .branch path {
+    stroke-dasharray: 1;
+    animation: draw 0.75s ease-out backwards;
+  }
+  .bar i {
+    animation: grow 0.5s ease-out backwards;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(6px);
+    opacity: 0.2;
+  }
+}

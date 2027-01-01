@@ -1,0 +1,87 @@
+---
+title: "Contributing to Open Source While Traveling: A Small Fix From Issue to Review"
+slug: "open-source-travel"
+summary: "Reproduce a missing first row, write a regression test and prepare a reviewable Git patch during two short offline sessions."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Open Source","Git","Developer Tools"]
+cover: "/images/writing/open-source-travel.jpg"
+ogImage: "/images/writing/open-source-travel.jpg"
+---
+
+A user reports that their first photograph disappears when they import a list of captions. You have twenty minutes before checkout and another short stretch on the train. The most useful first contribution is a tiny input that makes the problem happen every time.
+
+This is a fictional bug in a line-based importer. You can reproduce it in an empty directory with Node.js and Git. The exercise ends with a local patch and a review note. No external issue or pull request is submitted.
+
+## Follow the change
+
+Choose Issue, Patch and Review. The last step belongs to the maintainer. A successful local test tells you that the reported case is covered. It does not establish that every supported input format still works.
+
+<Workshop kind="oss" />
+
+## First session, preserve the failure
+
+Imagine an old export format that always began with the word caption on a line of its own. A new format allows the header to be omitted. The original parser still discards the first line on every import.
+
+Save the following as captions.cjs in a new folder. This example accepts one plain caption per line and reserves the exact lowercase word caption for a header. It does not parse quoted CSV.
+
+~~~js
+module.exports = function captions(text) {
+  const rows = text.trim().split(/\r?\n/)
+  return rows.slice(1)
+}
+~~~
+
+Create a new local Git repository for this folder, configure an exercise identity as in the [travel Git guide](/writing/git-workflow-travel) and commit just the initial parser. Switch to a branch called fix/first-caption. Save this second block as test.cjs.
+
+~~~js
+const assert = require("node:assert/strict")
+const captions = require("./captions.cjs")
+const pair = ["Blue sheep", "Rocky slope"]
+assert.deepEqual(captions("caption\nBlue sheep\nRocky slope"), pair)
+assert.deepEqual(captions("Blue sheep\r\nRocky slope"), pair)
+assert.deepEqual(captions(""), [])
+console.log("Three cases passed")
+~~~
+
+Run `node test.cjs`. The second assertion fails. The first one proves the old format still works. Save both results in your notes. Replacing the header rule without preserving the old case would trade one bug for another.
+
+<Figure src="/images/travel/leh-diskit-2025/04.jpg" alt="Blue sheep on a rocky Ladakh slope" caption="Ladakh, June 2025. A single caption can stand in for a much larger travel dataset." width={1920} height={1080} />
+
+## Second session, change the smallest useful thing
+
+Replace the parser in captions.cjs with this version. Keep the same tests.
+
+~~~js
+module.exports = function captions(text) {
+  const clean = text.trim()
+  if (!clean) return []
+  const rows = clean.split(/\r?\n/)
+  return rows[0] === "caption" ? rows.slice(1) : rows
+}
+~~~
+
+Run the test again. Expect Three cases passed. Add a fourth example with a single caption and no newline. Then discuss the ambiguous case of a photograph whose entire first caption is literally caption. The current contract reserves that word. Changing the format to carry an explicit header flag would be a separate design decision.
+
+## Prepare a patch a maintainer can inspect
+
+~~~sh
+git add captions.cjs test.cjs
+git diff --cached --check
+git diff --cached
+git commit -m "Keep the first caption in headerless imports"
+git format-patch -1 --stdout > ../caption-fix.patch
+~~~
+
+Use Git Bash or a POSIX shell and choose a fresh filename outside the repository. Review the author information and patch before sharing it. Avoid including real private photographs or exported customer files in a public bug report.
+
+## Write the handoff while the output is visible
+
+Explain the input, the prior result and the intended result in three sentences. Include the exact test command, runtime version and remaining ambiguity. If another contributor has already changed the importer, rerun the test on the current branch before proposing your patch.
+
+For a project with automated checks, extend the [local CI rehearsal](/writing/offline-devops-ci) with this regression case. If you maintain your own project, put the minimal input into its test suite so the next contributor can reproduce the behavior without needing your travel archive.
+
+[Cover photograph](https://images.unsplash.com/photo-1521737711867-e3b97375f902) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

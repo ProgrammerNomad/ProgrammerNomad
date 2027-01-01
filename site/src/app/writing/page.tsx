@@ -32,7 +32,9 @@ export const metadata = indexPageMetadata(
 
 export default async function WritingIndexPage() {
   const entries = await getAllEntries("writing");
-  const labs = entries.filter(({ body }) => body.includes("<DeveloperLab "));
+  const labs = entries.filter(({ body }) =>
+    /<(DeveloperLab|Workshop) /.test(body),
+  );
   const pageEntries = paginateEntries(entries, 1, WRITING_PAGE_SIZE);
   const guides = (await getAllEntries("field-notes")).filter((e) =>
     isFieldGuide(e.frontmatter),

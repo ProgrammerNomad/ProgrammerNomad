@@ -12,6 +12,7 @@ import {
 } from "../src/lib/validation/schemas";
 
 const ALLOWED_COMPONENTS = new Set([
+  "Workshop",
   "DeveloperLab",
   "AtlasExplorer",
   "PangiEdit",

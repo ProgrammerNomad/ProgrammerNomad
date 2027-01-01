@@ -99,6 +99,22 @@ export default async function GearPage() {
             </p>
           </div>
         </div>
+        <p className="mt-6 text-paper/80">
+          <Link
+            className="underline"
+            href="/writing/lightweight-programming-kit"
+          >
+            Weigh your kit
+          </Link>
+          {" or "}
+          <Link
+            className="underline"
+            href="/writing/android-debugging-backpack"
+          >
+            test your Android cable
+          </Link>
+          {" before packing."}
+        </p>
         <Link
           href="/field-notes/offline-coding-travel"
           className="atlas-button mt-6"

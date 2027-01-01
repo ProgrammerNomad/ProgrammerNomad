@@ -1,0 +1,72 @@
+---
+title: "Build a Portable Development Environment for Travel"
+slug: "portable-development-environment"
+summary: "Make a small project reproducible on a second laptop with a runtime check, a dependency inventory and a test you can run offline."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Developer Tools","Travel"]
+cover: "/images/writing/portable-development-environment.jpg"
+ogImage: "/images/writing/portable-development-environment.jpg"
+---
+
+A portable setup should survive a change of folder, username and internet connection. A copied editor theme is easy to recognize on a second laptop. A missing compiler can take the first morning of a trip to notice.
+
+The exercise below asks a smaller question. Can another person take your folder, follow one note and produce the same output in a clean directory? Use a spare account or a new folder if you only have one laptop. A new folder cannot reveal every missing system dependency, but it catches surprising assumptions about paths.
+
+## Decide what travels
+
+Choose the three starting conditions below. The prepared case assumes a project that actually uses packages. The little diagnostic we are about to write needs only Node.
+
+<Workshop kind="kit" />
+
+Pack four kinds of information separately. Keep the source and dependency lockfile in version control. Keep the required tool versions in a setup note. Store test inputs next to their expected results. Keep personal configuration and account credentials outside the shared folder.
+
+## Make a path-independent smoke test
+
+Create a directory called trip-kit. Save the first block as sample.json and the second as check.cjs alongside it. The expected total is deliberately fixed. If a fixture changes unexpectedly, the check should complain.
+
+~~~json
+{"legs":[18,12],"expected":30}
+~~~
+
+~~~js
+const path = require("node:path")
+const fs = require("node:fs")
+const assert = require("node:assert/strict")
+const fixture = path.join(__dirname, "sample.json")
+const { legs, expected } = JSON.parse(fs.readFileSync(fixture, "utf8"))
+assert.ok(legs.every(Number.isFinite))
+const result = legs.reduce((a, b) => a + b, 0)
+assert.equal(result, expected)
+console.log(process.version, process.platform, process.arch)
+console.log("Fixture passed", result)
+~~~
+
+From the parent folder run `node trip-kit/check.cjs`. Then open the directory itself and run `node check.cjs`. Both should print Fixture passed 30. The directory of the script is stable even when the terminal starts somewhere else. Replace the file path with a bare sample.json in a disposable copy to see why this matters.
+
+<Figure src="/images/travel/kedarkantha-2024/02.jpg" alt="Road through pine forest on the drive to Sankri" caption="The drive toward Sankri, December 2024. A useful deadline for the last connected rehearsal." width={1920} height={3413} />
+
+## Rehearse the real project
+
+Write down the package manager and runtime versions that pass the real test suite. If a dependency compiles a native module, prepare it on the destination machine. A directory of installed packages copied across operating systems or processor architectures can contain unusable binaries.
+
+Use a clean checkout before packing. Install the project's approved dependencies while connected. Run the smallest local check, then the normal application build. Save the exact commands and a short sample of successful output. Repeat after closing the editor and disconnecting the network. A terminal that inherited special environment variables from yesterday can hide a missing step.
+
+## Write a recovery note for tomorrow morning
+
+~~~text
+First command    node check.cjs
+Expected         Fixture passed 30
+Data location    sample.json beside check.cjs
+Online only      package download and remote integration tests
+Before leaving   confirm the project opens from a second directory
+~~~
+
+Try a deliberate failure by changing 12 to 13. The assertion should report a mismatch. Restore 12 and repeat the check. A rehearsal that can detect the wrong answer is more useful than one that prints a success message unconditionally.
+
+For packages, follow the [offline npm exercise](/writing/npm-ci-before-travel). For a second machine with no network path to the repository, the [Git bundle exercise](/writing/git-workflow-travel) transfers committed history. A [local container image](/writing/docker-offline-development) can carry a particular runtime when the destination already has a compatible engine.
+
+[Cover photograph](https://images.unsplash.com/photo-1496181133206-80ce9b88a853) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

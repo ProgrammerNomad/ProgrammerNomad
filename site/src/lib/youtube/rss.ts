@@ -26,6 +26,13 @@ function getApiKey(): string | undefined {
   return process.env.YOUTUBE_API_KEY?.trim() || undefined;
 }
 
+function displayText(text = "") {
+  return text.replace(
+    /[\u{2013}\u{2014}]|&(?:[mn]dash|#821[12]|#x201[34]);/giu,
+    "-",
+  );
+}
+
 function decodeXml(text: string): string {
   return text
     .replace(/&amp;/g, "&")
@@ -68,8 +75,8 @@ export function parseEntries(xml: string): YouTubeVideo[] {
 
     videos.push({
       id,
-      title,
-      description,
+      title: displayText(title),
+      description: displayText(description),
       publishedAt,
       thumbnailUrl,
       watchUrl: `https://www.youtube.com/watch?v=${id}`,
@@ -94,8 +101,8 @@ function mapApiSnippetToVideo(snippet: {
     `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
   return {
     id,
-    title: snippet.title ?? "",
-    description: snippet.description ?? "",
+    title: displayText(snippet.title),
+    description: displayText(snippet.description),
     publishedAt: snippet.publishedAt ?? "",
     thumbnailUrl,
     watchUrl: `https://www.youtube.com/watch?v=${id}`,
@@ -214,8 +221,8 @@ async function fetchVideoByIdFromApi(
 
     return {
       id: item.id,
-      title: item.snippet?.title ?? "",
-      description: item.snippet?.description ?? "",
+      title: displayText(item.snippet?.title),
+      description: displayText(item.snippet?.description),
       publishedAt: item.snippet?.publishedAt ?? "",
       thumbnailUrl,
       watchUrl: `https://www.youtube.com/watch?v=${item.id}`,

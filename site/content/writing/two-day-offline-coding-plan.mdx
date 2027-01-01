@@ -1,5 +1,5 @@
 ---
-title: "How to Code While Traveling: A Two-Day Offline Work Plan"
+title: "Two-Day Offline Coding Plan With a Downloadable Checklist"
 slug: "two-day-offline-coding-plan"
 summary: "Use a six-step downloadable checklist to carry a small bug from a failing example to a reviewed change over two interrupted travel days."
 date: "2027-01-01"
@@ -82,6 +82,8 @@ Run the file. Add a test for an empty array and one for a repeated second ride. 
 Read the diff with fresh eyes. Run the full local check and then the authorized remote checks for the same revision. In the standalone exercise the file itself is the entire test suite. For a real application, list anything that still depends on an API or external runner.
 
 If the connection never returns, leave the final box unchecked. A useful handoff says exactly which inputs passed and what still needs verification. The [local pipeline lab](/writing/offline-devops-ci) shows how to keep a failed test from producing a misleading build artifact.
+
+If you need to switch machines, [transfer the committed changes using a Git bundle](/writing/git-workflow-travel).
 
 [Cover photograph](https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d) via [Unsplash](https://unsplash.com/license).
 

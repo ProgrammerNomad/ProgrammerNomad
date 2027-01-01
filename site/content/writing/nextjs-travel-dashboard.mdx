@@ -1,0 +1,85 @@
+---
+title: "Build a Personal Travel Dashboard With Next.js"
+slug: "nextjs-travel-dashboard"
+summary: "Filter a trip by road or walking distance, calculate totals from visible rows and keep the interactive part of a Next.js page small."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Next.js","JavaScript","Travel"]
+cover: "/images/writing/nextjs-travel-dashboard.jpg"
+ogImage: "/images/writing/nextjs-travel-dashboard.jpg"
+---
+
+A dashboard that says 33 km above a list of walking trips can be surprisingly misleading. In this sample only three kilometres were on foot. The headline and the list need to answer the same question, even when the visitor changes the filter repeatedly.
+
+We will use three sample legs. Two are road trips of 18 and 12 kilometres. One is a walk of 3 kilometres. The distance values are invented so you can check every state without a mapping service.
+
+## Test the dashboard first
+
+Select Road and expect two bars totalling 30 km. Select Walk and expect a single 3 km bar. All restores the three legs. The same scale is used across views so a short walk never appears longer just because it is the only result.
+
+<Workshop kind="dashboard" />
+
+## Start with a server page
+
+Use a disposable Next.js App Router project with TypeScript already installed. Add a new directory under app called journey-demo. If your project keeps app under src, use that location. Save the first file as page.tsx inside the new directory.
+
+~~~tsx
+import Legs from "./Legs"
+
+export default function JourneyPage() {
+  const rows = [
+    { id: "a", mode: "Road", km: 18 },
+    { id: "b", mode: "Walk", km: 3 },
+    { id: "c", mode: "Road", km: 12 }
+  ]
+  return <main>
+    <h1>Journey log</h1>
+    <Legs rows={rows} />
+  </main>
+}
+~~~
+
+The page supplies only serializable data. There is no reason to send an entire photo archive or raw location history to render three bars. In a larger project this is where I would read the published, public trip records and reduce them to the fields the visitor needs.
+
+<Figure src="/images/travel/leh-diskit-2025/cover.jpg" alt="Road beside the blue water of Pangong Tso" caption="Pangong Tso, June 2025. The dashboard uses invented distances to keep the arithmetic easy to verify." width={1920} height={1080} />
+
+## Derive the summary from the filtered list
+
+Create Legs.tsx next to the page. The state stores only the selected mode. The list and total are calculated together on each render.
+
+~~~tsx
+"use client"
+import { useState } from "react"
+
+type Leg = { id: string, mode: string, km: number }
+export default function Legs({ rows }: { rows: Leg[] }) {
+  const [filter, setFilter] = useState("All")
+  const visible = rows.filter(r => filter === "All" || r.mode === filter)
+  const km = visible.reduce((sum, row) => sum + row.km, 0)
+  const max = Math.max(1, ...rows.map(r => r.km))
+  return <section>
+    {["All", "Road", "Walk"].map(mode =>
+      <button key={mode} aria-pressed={filter === mode}
+        onClick={() => setFilter(mode)}>{mode}</button>
+    )}
+    <p aria-live="polite">{km} km</p>
+    {visible.map(r => <div key={r.id}>
+      {r.mode} · {r.km} km
+      <meter aria-label={r.id} max={max} value={r.km} />
+    </div>)}
+  </section>
+}
+~~~
+
+Start the project with `npm run dev` and open /journey-demo. Use the Tab key and press Enter on Walk. The summary should read 3 km even if you never touch a mouse. Try removing the walking row on the server. Walk should now show zero, and the meter scale remains valid even when there are no rows.
+
+## Choose the right unit for real trips
+
+A photograph at the start and another at the end cannot establish the distance along a winding road. Save the source of each measurement and label estimates. If some rows lack distance, count unknown legs separately. Treating missing measurements as zero would understate the journey.
+
+Read the [Next.js component guide](https://nextjs.org/docs/app/getting-started/server-and-client-components) for the boundary between the two files. The [travel atlas article](/writing/building-a-travel-atlas) explores another counting problem, multiple visits to the same place.
+
+[Cover photograph](https://images.unsplash.com/photo-1460925895917-afdab827c52f) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

@@ -1,0 +1,79 @@
+---
+title: "How I Built NomadProgrammer.in With Next.js and MDX"
+slug: "building-nomad-programmer"
+summary: "Trace a journal from its Markdown file to a public URL, inspect the travel atlas and see why project visibility needs a separate check."
+date: "2027-01-01"
+published: true
+featured: false
+tags: ["Next.js","Architecture","Open Source"]
+cover: "/images/writing/building-nomad-programmer.jpg"
+ogImage: "/images/writing/building-nomad-programmer.jpg"
+---
+
+A travel notebook and a software portfolio have different ideas about time. A photograph from an old trip can stay useful for years. A project that was public this morning can go private before lunch. Both appear on Nomad Programmer, so I need different rules for deciding what a visitor can see.
+
+Here is a tour of this implementation. You can follow it in a browser with the Writing archive, one article and the sitemap open. The paths in the walkthrough are relative to the site's source directory.
+
+## Follow one publication decision
+
+Choose Draft, Article or Private repo. The illustration condenses the decisions into three steps. A failed visibility check should keep a project out of the public collection even while the original Markdown file remains on disk.
+
+<Workshop kind="site" />
+
+## Start with one editable record
+
+The writing collection lives in content/writing. A file combines structured fields at the top with a prose body and optional interactive components. The slug connects that record to its URL. Here is a deliberately unpublished teaching example.
+
+~~~yaml
+title: "One morning in the valley"
+slug: "valley-morning"
+summary: "A small test of a page with a stable address."
+date: "2027-01-01"
+published: false
+tags: ["Travel"]
+~~~
+
+The content loader reads the file, parses its frontmatter and applies the collection schema. A malformed published record should fail validation while the editor can still work on a draft. The publication flag also matters when someone visits a detail URL directly. Hiding a card on an index would leave a second way into the page.
+
+In this project, src/lib/content/loader.ts supplies entries and src/app/writing/[slug]/page.tsx resolves the article. The page derives reading time and headings from the body, then sends the result through the shared article layout. The MDX component registry supplies figures and interactive exercises.
+
+<Figure src="/images/travel/rishikesh-2026/cover.jpg" alt="Terraced villages above the river valley near Shivpuri" caption="The Shivpuri photograph appears in the Rishikesh journal. The image, page and map entry serve different purposes." width={1920} height={1080} />
+
+## Keep a place separate from a visit
+
+Open the [Manali globe walkthrough](/writing/building-a-travel-atlas). A single pin can represent a destination with multiple documented journeys. Counting every photograph as a new destination would make the globe look busy and produce a misleading total.
+
+For a small version of this problem, save the following example as visits.cjs. The data is a simplified demonstration. The return visit deliberately uses the same place key.
+
+~~~js
+const visits = [
+  { place: "manali", year: 2022 },
+  { place: "manali", year: 2026 },
+  { place: "shivpuri", year: 2026 }
+]
+const grouped = new Map()
+for (const visit of visits) {
+  const years = grouped.get(visit.place) ?? []
+  years.push(visit.year)
+  grouped.set(visit.place, years)
+}
+console.log(visits.length, grouped.size, grouped.get("manali"))
+~~~
+
+Run `node visits.cjs`. Three visits produce two place keys. A production atlas needs a location identifier that distinguishes towns with identical names. The [travel dashboard](/writing/nextjs-travel-dashboard) shows another example of separating a list from the number displayed above it.
+
+## Keep public projects current
+
+The work collection checks the owner's public GitHub listing. In src/lib/content/github.mjs the filter excludes forks and test names. The visibility layer shares a successful lookup for five minutes. On an upstream failure it returns an empty public set and retries sooner. That choice can temporarily hide valid projects and there can be a delay after a privacy change.
+
+The same question affects an article linking to a project. A direct project URL and its links from other pages should agree. When reviewing a change I check the listing, detail page and site search as separate surfaces.
+
+## Check the page from the outside
+
+Open the [sitemap](/sitemap.xml) and search for building-nomad-programmer. Compare the address with the canonical link in the page source. Find the article headline and author in the structured data. Then disable JavaScript in a separate browser session and check that the explanation and sample code are still readable.
+
+The interactive switch at the top is an aid to understanding the architecture. The useful details belong in the page itself, where a reader can copy a filename or follow a link without waiting for the animation.
+
+[Cover photograph](https://images.unsplash.com/photo-1555066931-4365d14bab8c) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

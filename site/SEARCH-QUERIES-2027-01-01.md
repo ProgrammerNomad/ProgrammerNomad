@@ -11,8 +11,8 @@ The search export covers 12 October to 30 December 2026. All 79 rows had zero cl
 
 ## What to build first
 
-1. **Make the main guide worth opening.** Six general travel-programming searches accounted for 466 impressions. Check the landing page in Search Console first. If the guide is the match, test “How to Code While Traveling — A 2-Day Offline Work Plan” only after adding the two-day plan, sample repository and a printable checklist. Link the plan from Gear. Compare clicks on the same queries at similar positions.
-2. **DevOps without Wi-Fi — rehearse a failing CI job locally.** Four queries, eight impressions. Start with a tiny repository, a deliberately broken test, a local run and the exact change that fixes it. Include a side-by-side CI log after reconnecting. Animate the failing step and offer a keyboard-operated replay. No production deployment needed.
+1. **Make the main guide worth opening.** Six general travel-programming searches accounted for 466 impressions. Check the landing page in Search Console first. If the guide is the match, test “How to Code While Traveling - A 2-Day Offline Work Plan” only after adding the two-day plan, sample repository and a printable checklist. Link the plan from Gear. Compare clicks on the same queries at similar positions.
+2. **DevOps without Wi-Fi - rehearse a failing CI job locally.** Four queries, eight impressions. Start with a tiny repository, a deliberately broken test, a local run and the exact change that fixes it. Include a side-by-side CI log after reconnecting. Animate the failing step and offer a keyboard-operated replay. No production deployment needed.
 3. **Debug a mobile app from a backpack.** Five mobile workflow queries, nine impressions, plus three mobile equipment impressions. Expand the web notebook with a real device walkthrough before writing a native follow-up. Show a charge-only cable failure, local device detection and an offline cold start. Label the tested OS and tool versions.
 4. **Restore a SQLite travel journal after a bad import.** Four database impressions and one adjacent data engineering impression. Publish a small, intentionally messy CSV and sample database. Show expected row counts, a failed import, rollback and a verified restore in another file. Link from CountryKit.
 5. **One offline editor setup covering VS Code and IntelliJ.** Two impressions. Show the same tiny project opened in fresh profiles with network access disabled. Capture indexing and missing extensions. Wait for repeated interest before expanding.
@@ -46,13 +46,13 @@ Links identify intended routes on the local production preview. A dash means no 
 | 12 | how to camping for developers | 10 | 1 | Direct | [/writing/camping-laptop-battery-test](http://127.0.0.1:3000/writing/camping-laptop-battery-test) | Add measured battery trials when available. Keep example figures labeled. |
 | 13 | mobile development tips for digital nomads | 5 | 2.8 | Partial | [/writing/offline-mobile-trip-notes](http://127.0.0.1:3000/writing/offline-mobile-trip-notes) | The web example works. Add real-device debugging and a native build checklist. |
 | 14 | rewa to dharkundi distance | 5 | 10.2 | Partial | [/field-notes/dharkundi-purwa-2026](http://127.0.0.1:3000/field-notes/dharkundi-purwa-2026) | Verify the ashram gate and record actual road distance before quoting it. |
-| 15 | how to devops for backpackers | 3 | 1 | Gap | — | Write a local CI rehearsal with a failing build and a reconnect checklist. |
+| 15 | how to devops for backpackers | 3 | 1 | Gap | - | Write a local CI rehearsal with a failing build and a reconnect checklist. |
 | 16 | web development tips for backpackers | 3 | 1 | Partial | [/writing/npm-ci-before-travel](http://127.0.0.1:3000/writing/npm-ci-before-travel) | Add local API fixtures and offline font checks for web projects. |
 | 17 | how to database management for digital nomads | 3 | 6.33 | Partial | [/writing/countrykit-offline-sqlite](http://127.0.0.1:3000/writing/countrykit-offline-sqlite) | Show restoring a backup into a second file and checking row counts. |
 | 18 | programming equipment for digital nomads | 3 | 6.67 | Direct | [/gear](http://127.0.0.1:3000/gear) | Add measured full-kit weights, a cable test and an original overhead photograph. |
 | 19 | .net tutorial for travelers | 2 | 1 | Direct | [/field-notes/offline-dotnet-travel-log](http://127.0.0.1:3000/field-notes/offline-dotnet-travel-log) | Package the tested project with sample data and an expected output file. |
-| 20 | how to devops for digital nomads | 2 | 1 | Gap | — | Write a local CI rehearsal with a failing build and a reconnect checklist. |
-| 21 | how to devops for travelers | 2 | 1 | Gap | — | Write a local CI rehearsal with a failing build and a reconnect checklist. |
+| 20 | how to devops for digital nomads | 2 | 1 | Gap | - | Write a local CI rehearsal with a failing build and a reconnect checklist. |
+| 21 | how to devops for travelers | 2 | 1 | Gap | - | Write a local CI rehearsal with a failing build and a reconnect checklist. |
 | 22 | mobile development equipment for backpackers | 2 | 1 | Direct | [/gear](http://127.0.0.1:3000/gear) | Add measured full-kit weights, a cable test and an original overhead photograph. |
 | 23 | mobile development tips for backpackers | 2 | 1 | Partial | [/writing/offline-mobile-trip-notes](http://127.0.0.1:3000/writing/offline-mobile-trip-notes) | The web example works. Add real-device debugging and a native build checklist. |
 | 24 | npm tutorial for digital nomads | 2 | 5.5 | Direct | [/writing/npm-ci-before-travel](http://127.0.0.1:3000/writing/npm-ci-before-travel) | Retain the reproducible cache failure and solution. |
@@ -65,43 +65,43 @@ Links identify intended routes on the local production preview. A dash means no 
 | 31 | leh to diskit distance | 2 | 82.5 | Direct | [/field-notes/leh-diskit-2025](http://127.0.0.1:3000/field-notes/leh-diskit-2025) | Keep the sourced distance estimate separate from recorded stops. |
 | 32 | c# tutorial for digital nomads | 1 | 1 | Direct | [/field-notes/offline-dotnet-travel-log](http://127.0.0.1:3000/field-notes/offline-dotnet-travel-log) | Package the tested project with sample data and an expected output file. |
 | 33 | camping tips for developers | 1 | 1 | Direct | [/writing/camping-laptop-battery-test](http://127.0.0.1:3000/writing/camping-laptop-battery-test) | Add measured battery trials when available. Keep example figures labeled. |
-| 34 | computational biology tips for travelers | 1 | 1 | Skip | — | Specialist topics outside the documented work. No new page. |
-| 35 | data engineering tips for travelers | 1 | 1 | Gap | — | Consider a CSV to SQLite import lab after repeat demand. |
+| 34 | computational biology tips for travelers | 1 | 1 | Skip | - | Specialist topics outside the documented work. No new page. |
+| 35 | data engineering tips for travelers | 1 | 1 | Gap | - | Consider a CSV to SQLite import lab after repeat demand. |
 | 36 | database management tips for digital nomads | 1 | 1 | Partial | [/writing/countrykit-offline-sqlite](http://127.0.0.1:3000/writing/countrykit-offline-sqlite) | Show restoring a backup into a second file and checking row counts. |
-| 37 | devops tips for backpackers | 1 | 1 | Gap | — | Write a local CI rehearsal with a failing build and a reconnect checklist. |
-| 38 | fpga programming tips for digital nomads | 1 | 1 | Skip | — | Specialist topics outside the documented work. No new page. |
-| 39 | game development tips for backpackers | 1 | 1 | Gap | — | One offline JavaScript game tutorial if demand repeats. |
-| 40 | game development tips for travelers | 1 | 1 | Gap | — | One offline JavaScript game tutorial if demand repeats. |
-| 41 | how to game development for backpackers | 1 | 1 | Gap | — | One offline JavaScript game tutorial if demand repeats. |
+| 37 | devops tips for backpackers | 1 | 1 | Gap | - | Write a local CI rehearsal with a failing build and a reconnect checklist. |
+| 38 | fpga programming tips for digital nomads | 1 | 1 | Skip | - | Specialist topics outside the documented work. No new page. |
+| 39 | game development tips for backpackers | 1 | 1 | Gap | - | One offline JavaScript game tutorial if demand repeats. |
+| 40 | game development tips for travelers | 1 | 1 | Gap | - | One offline JavaScript game tutorial if demand repeats. |
+| 41 | how to game development for backpackers | 1 | 1 | Gap | - | One offline JavaScript game tutorial if demand repeats. |
 | 42 | how to mobile development for backpackers | 1 | 1 | Partial | [/writing/offline-mobile-trip-notes](http://127.0.0.1:3000/writing/offline-mobile-trip-notes) | The web example works. Add real-device debugging and a native build checklist. |
 | 43 | how to mobile development for travelers | 1 | 1 | Partial | [/writing/offline-mobile-trip-notes](http://127.0.0.1:3000/writing/offline-mobile-trip-notes) | The web example works. Add real-device debugging and a native build checklist. |
-| 44 | intellij tutorial for digital nomads | 1 | 1 | Gap | — | Test editor setup in a fresh profile. Cover the two editors in one guide. |
+| 44 | intellij tutorial for digital nomads | 1 | 1 | Gap | - | Test editor setup in a fresh profile. Cover the two editors in one guide. |
 | 45 | mobile development equipment for digital nomads | 1 | 1 | Direct | [/gear](http://127.0.0.1:3000/gear) | Add measured full-kit weights, a cable test and an original overhead photograph. |
-| 46 | vs code tutorial for backpackers | 1 | 1 | Gap | — | Test editor setup in a fresh profile. Cover the two editors in one guide. |
+| 46 | vs code tutorial for backpackers | 1 | 1 | Gap | - | Test editor setup in a fresh profile. Cover the two editors in one guide. |
 | 47 | web development tips for travelers | 1 | 1 | Partial | [/writing/npm-ci-before-travel](http://127.0.0.1:3000/writing/npm-ci-before-travel) | Add local API fixtures and offline font checks for web projects. |
 | 48 | places to visit in phuket | 1 | 2 | Partial | [/field-notes/thailand-krabi-phuket-pattaya-2026](http://127.0.0.1:3000/field-notes/thailand-krabi-phuket-pattaya-2026) | Connect the market and temple films to a short Old Town walk. |
 | 49 | old phuket town night market | 1 | 5 | Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
 | 50 | phuket old town night market | 1 | 6 | Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
-| 51 | paschim banga ki | 1 | 7 | Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 51 | paschim banga ki | 1 | 7 | Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
 | 52 | phuket sunday night market | 1 | 7 | Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
-| 53 | nomad tutorial for writers | 1 | 8 | Skip | — | Unclear writing tool intent. Check future query context first. |
+| 53 | nomad tutorial for writers | 1 | 8 | Skip | - | Unclear writing tool intent. Check future query context first. |
 | 54 | winter in himachal pradesh 2026 | 1 | 8 | Direct | [/field-notes/himachal-manali-winter-2026](http://127.0.0.1:3000/field-notes/himachal-manali-winter-2026) | Keep dated winter observations separate from current conditions. |
 | 55 | rewa to dharkundi | 1 | 9 | Partial | [/field-notes/dharkundi-purwa-2026](http://127.0.0.1:3000/field-notes/dharkundi-purwa-2026) | Verify the ashram gate and record actual road distance before quoting it. |
 | 56 | web development equipment for travelers | 1 | 9 | Direct | [/gear](http://127.0.0.1:3000/gear) | Add measured full-kit weights, a cable test and an original overhead photograph. |
 | 57 | palampur or dharamshala which is better | 1 | 10 | Partial | [/field-notes/dharamshala-palampur](http://127.0.0.1:3000/field-notes/dharamshala-palampur) | Add a side-by-side choice for a workday versus a sightseeing day. |
-| 58 | the nomad engineer | 1 | 10 | Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
-| 59 | west bengal ka naya naam kya hai? | 1 | 11 | Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 58 | the nomad engineer | 1 | 10 | Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 59 | west bengal ka naya naam kya hai? | 1 | 11 | Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
 | 60 | phuket street food | 1 | 12 | Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
-| 61 | urban nomads udaipur | 1 | 12 | Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 61 | urban nomads udaipur | 1 | 12 | Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
 | 62 | phuket thailand food market | 1 | 14 | Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
 | 63 | phuket town night market | 1 | 14 | Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
 | 64 | wat traimit golden buddha | 1 | 15 | Partial | [/videos/Oz65gpUq9q0](http://127.0.0.1:3000/videos/Oz65gpUq9q0) | Add a reviewed transcript and location. |
-| 65 | nomad engineer real name | 1 | 16 | Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 65 | nomad engineer real name | 1 | 16 | Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
 | 66 | phuket old town market | 1 | 16 | Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
 | 67 | wat chalong and big buddha | 1 | 17 | Partial | [/videos/XfjmAVBLyVA](http://127.0.0.1:3000/videos/XfjmAVBLyVA) | Annotate the two places and verify access before publishing visitor advice. |
 | 68 | phuket night market | 1 | 22 | Partial | [/videos/jLPh3DCiqkI](http://127.0.0.1:3000/videos/jLPh3DCiqkI) | Annotate the original market footage with verified stops and timestamps. Keep a single market page. |
 | 69 | dhordo or dholavira which is better | 1 | 26 | Partial | [/field-notes/rann-of-kutch](http://127.0.0.1:3000/field-notes/rann-of-kutch) | Compare the salt landscape with the archaeological visit. |
-| 70 | wat wat wat | 1 | 36 | Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 70 | wat wat wat | 1 | 36 | Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
 | 71 | kullu manali in winter | 1 | 42 | Direct | [/field-notes/himachal-manali-winter-2026](http://127.0.0.1:3000/field-notes/himachal-manali-winter-2026) | Keep dated winter observations separate from current conditions. |
 | 72 | srinagar railway station code | 1 | 44 | Partial | [/work/indian-railway-station-search](http://127.0.0.1:3000/work/indian-railway-station-search) | Illustrate a verified station lookup. Avoid publishing unverified station codes. |
 | 73 | jispa to leh distance | 1 | 68 | Partial | [/field-notes/leh-keylong-2021](http://127.0.0.1:3000/field-notes/leh-keylong-2021) | Source endpoint-specific distance for the Jispa leg. |
@@ -110,4 +110,4 @@ Links identify intended routes on the local production preview. A dash means no 
 | 76 | fatehpur sikri direction | 1 | 77 | Partial | [/field-notes/fatehpur-sikri](http://127.0.0.1:3000/field-notes/fatehpur-sikri) | Add an approach map using verified entry points. |
 | 77 | harsil valley to gangotri distance | 1 | 80 | Partial | [/field-notes/gangotri-harsil-circuit](http://127.0.0.1:3000/field-notes/gangotri-harsil-circuit) | Check village and temple road endpoints and include sourced distance. |
 | 78 | harsil to gangotri | 1 | 82 | Partial | [/field-notes/gangotri-harsil-circuit](http://127.0.0.1:3000/field-notes/gangotri-harsil-circuit) | Check village and temple road endpoints and include sourced distance. |
-| 79 | big buddha run | 1 | 86 | Skip | — | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
+| 79 | big buddha run | 1 | 86 | Skip | - | Ambiguous phrasing, other entities or unrelated intent. Avoid targeting. |
