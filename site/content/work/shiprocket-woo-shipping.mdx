@@ -3,7 +3,7 @@ title: "Shiprocket WooCommerce Shipping"
 slug: "shiprocket-woo-shipping"
 summary: "WooCommerce plugin connecting stores to Shiprocket shipping workflows."
 date: "2026-02-10"
-updatedAt: "2027-01-01"
+updatedAt: "2027-01-02"
 published: true
 featured: true
 detailPage: true
@@ -35,3 +35,7 @@ Checks delivery availability and retrieves shipping rates at WooCommerce checkou
 Keep the same destination and change the package from 500 g to 1 kg. Record weight, service code and amount in a local CSV with a unique test ID. If the label changes but the amount does not, inspect the quote response before treating it as a cache failure.
 
 [CSV data quality checker](/tools/csv-validator)
+
+## Reproduce a checkout on staging
+
+Use the packaged ZIP from [the plugin releases](https://github.com/ProgrammerNomad/shiprocket-woo-shipping/releases) in a disposable WooCommerce staging site. Upload it through Plugins, activate it and configure a test shipping zone. Keep live fulfillment disconnected. Use a staging fixture for a valid quote, then repeat with a timeout. A failed request should leave no earlier price attached to a new destination. Record the response class in the [HTTP explorer](/tools/http-status) and follow the [rate diagnosis guide](/writing/shiprocket-woocommerce-rates).

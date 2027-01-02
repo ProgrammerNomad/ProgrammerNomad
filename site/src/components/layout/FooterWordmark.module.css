@@ -7,6 +7,8 @@
   margin: clamp(56px, 8vw, 128px) 0 0;
   padding: 0 clamp(12px, 2vw, 40px);
   container-type: inline-size;
+  /* Contain stale glyph widths during a desktop to phone resize. */
+  overflow-x: clip;
   color: var(--footer-ink);
 }
 

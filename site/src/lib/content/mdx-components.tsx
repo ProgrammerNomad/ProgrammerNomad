@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { DeveloperLab } from "@/components/content/DeveloperLab";
+import { FieldRun } from "@/components/content/FieldRun";
 import { Workshop } from "@/components/content/Workshop";
 import { getPublishedSlugs } from "./loader";
 import Image from "next/image";
@@ -292,6 +293,7 @@ function MdxH3({
 }
 
 export const mdxComponents = {
+  FieldRun,
   Workshop,
   DeveloperLab,
   PangiEdit,

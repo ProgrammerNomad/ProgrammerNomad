@@ -69,3 +69,31 @@ it("counts readiness once only when all eight checks pass", async () => {
     vi.unstubAllGlobals();
   }
 });
+
+it("counts an AI referrer and one article interaction without input values", () => {
+  const send = vi.fn();
+  vi.stubGlobal("plausible", send);
+  const ref = vi
+    .spyOn(document, "referrer", "get")
+    .mockReturnValue("https://chatgpt.com/?q=private");
+  const view = render(
+    <>
+      <InteractionEvents />
+      <div data-run="train">
+        <button>Private task</button>
+      </div>
+    </>,
+  );
+  try {
+    fireEvent.click(view.getByText("Private task"));
+    fireEvent.click(view.getByText("Private task"));
+    expect(send.mock.calls).toEqual([
+      ["AI Referral"],
+      ["Article Example Changed"],
+    ]);
+  } finally {
+    view.unmount();
+    ref.mockRestore();
+    vi.unstubAllGlobals();
+  }
+});

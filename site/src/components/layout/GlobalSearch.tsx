@@ -127,6 +127,7 @@ export function GlobalSearch({ records }: { records: SearchRecord[] }) {
               "Destinations",
               "Writing",
               "Guides",
+              "Videos",
             ].map((value) => (
               <button
                 type="button"

@@ -1,0 +1,51 @@
+{
+  "node": "v24.22.1",
+  "zlib": "1.3.2.1-motley-285e94b",
+  "data": [
+    {
+      "count": 10,
+      "formats": [
+        {
+          "type": "json",
+          "bytes": 351,
+          "gzip": 129
+        },
+        {
+          "type": "csv",
+          "bytes": 132,
+          "gzip": 105
+        }
+      ]
+    },
+    {
+      "count": 100,
+      "formats": [
+        {
+          "type": "json",
+          "bytes": 3602,
+          "gzip": 576
+        },
+        {
+          "type": "csv",
+          "bytes": 1313,
+          "gzip": 495
+        }
+      ]
+    },
+    {
+      "count": 1000,
+      "formats": [
+        {
+          "type": "json",
+          "bytes": 37020,
+          "gzip": 4525
+        },
+        {
+          "type": "csv",
+          "bytes": 14031,
+          "gzip": 4081
+        }
+      ]
+    }
+  ]
+}

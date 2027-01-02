@@ -1,3 +1,5 @@
+import archive from "../../../content/youtube/catalog.json";
+import { DEFAULT_YOUTUBE_CHANNEL_ID } from "@/lib/seo/site-config";
 import { paths } from "@/lib/paths";
 import { getAllEntries } from "./loader";
 import { isFieldGuide } from "./field-guides";
@@ -15,6 +17,13 @@ export async function getSearchIndex(): Promise<SearchRecord[]> {
   ]);
   return [
     {
+      title: "Learning paths",
+      kind: "Pages",
+      href: "/paths",
+      summary: "Practice offline coding, motorcycle planning and open source",
+      tags: ["Learning"],
+    },
+    {
       title: "Offline development research",
       kind: "Pages",
       href: "/research",
@@ -27,6 +36,17 @@ export async function getSearchIndex(): Promise<SearchRecord[]> {
       kind: "Pages",
       summary: p.summary,
       tags: ["Learning path"],
+    })),
+    ...((process.env.YOUTUBE_CHANNEL_ID?.trim() ||
+      DEFAULT_YOUTUBE_CHANNEL_ID) === DEFAULT_YOUTUBE_CHANNEL_ID
+      ? archive.videos
+      : []
+    ).map((v) => ({
+      title: v.title,
+      kind: "Videos",
+      href: "/videos/" + v.id,
+      summary: v.description.slice(0, 130),
+      tags: ["Video"],
     })),
     ...tools.map((t) => ({
       title: t.title,

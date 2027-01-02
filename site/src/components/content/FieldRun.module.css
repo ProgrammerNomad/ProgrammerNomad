@@ -1,0 +1,124 @@
+.run {
+  margin: 2rem 0;
+  border: 1px solid var(--border-subtle);
+  padding: clamp(0.85rem, 3vw, 1.6rem);
+  background: var(--canvas);
+  border-radius: 0.75rem;
+  font: 0.92rem/1.55 var(--font-body);
+  color: var(--paper);
+}
+.run strong,
+.run small,
+.run output {
+  display: block;
+}
+.run strong {
+  font: 600 1.25rem/1.2 var(--font-display);
+}
+.run small,
+.run output {
+  font-family: var(--font-mono);
+  margin-top: 0.6rem;
+}
+.run output {
+  color: var(--lime);
+  padding-top: 1rem;
+}
+.options,
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.options {
+  margin: 1.25rem 0;
+}
+.options button {
+  border: 1px solid currentColor;
+  padding: 0.5rem 0.8rem;
+  min-height: 44px;
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+.options button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--canvas);
+}
+.line {
+  justify-content: space-between;
+  margin: 0.8rem 0 0.35rem;
+}
+.track {
+  height: 0.5rem;
+  background: color-mix(in srgb, var(--paper) 12%, transparent);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  background: var(--lime);
+  transform-origin: left;
+}
+.rows > div:nth-child(even) .track div {
+  background: var(--paper);
+}
+.run input {
+  display: block;
+  width: 100%;
+  accent-color: var(--lime);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track div {
+    transition: transform 0.3s ease;
+    animation: plot 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+  .rows > div:nth-child(2) .track div {
+    animation-delay: 0.07s;
+  }
+  .rows > div:nth-child(3) .track div {
+    animation-delay: 0.14s;
+  }
+  .rows > div:nth-child(4) .track div {
+    animation-delay: 0.21s;
+  }
+}
+@keyframes plot {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.timeline {
+  display: flex;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  gap: 2px;
+  margin-top: 1.25rem;
+}
+.timeline span {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  background: var(--lime);
+  color: var(--canvas);
+  padding: 0.8rem 0;
+  font: 600 0.8rem var(--font-mono);
+  min-width: 0;
+  overflow-wrap: normal;
+}
+.timeline span:nth-child(even) {
+  background: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline span {
+    transition: width 0.55s ease;
+  }
+}
+@media (max-width: 480px) {
+  .timeline span {
+    font-size: 0;
+  }
+  .timeline {
+    height: 1rem;
+  }
+}

@@ -8,6 +8,7 @@ export type YouTubeVideo = {
   title: string;
   description: string;
   publishedAt: string;
+  durationSeconds?: number;
   thumbnailUrl: string;
   watchUrl: string;
 };
@@ -193,7 +194,7 @@ async function fetchVideoByIdFromApi(
 
   try {
     const url = new URL("https://www.googleapis.com/youtube/v3/videos");
-    url.searchParams.set("part", "snippet");
+    url.searchParams.set("part", "snippet,status");
     url.searchParams.set("id", videoId);
     url.searchParams.set("key", apiKey);
 
@@ -203,7 +204,9 @@ async function fetchVideoByIdFromApi(
     const json = (await res.json()) as {
       items?: {
         id?: string;
+        status?: { privacyStatus?: string };
         snippet?: {
+          channelId?: string;
           title?: string;
           description?: string;
           publishedAt?: string;
@@ -212,7 +215,12 @@ async function fetchVideoByIdFromApi(
       }[];
     };
     const item = json.items?.[0];
-    if (!item?.id) return null;
+    if (
+      !item?.id ||
+      item.snippet?.channelId !== getChannelId() ||
+      item.status?.privacyStatus !== "public"
+    )
+      return null;
 
     const thumbnailUrl =
       item.snippet?.thumbnails?.high?.url ??
@@ -261,7 +269,7 @@ export async function getVideoLibrary(): Promise<YouTubeVideo[]> {
     getChannelId() === DEFAULT_YOUTUBE_CHANNEL_ID ? videoCatalog.videos : [];
   return [
     ...new Map(
-      [...archive, ...recent].map((video) => [video.id, video]),
+      [...recent, ...archive].map((video) => [video.id, video]),
     ).values(),
   ].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 }
@@ -276,13 +284,12 @@ export async function fetchVideoById(
     getChannelId() === DEFAULT_YOUTUBE_CHANNEL_ID
       ? videoCatalog.videos.find((video) => video.id === videoId)
       : undefined;
+  if (archived) return archived;
   if (fromFeed)
     return {
       ...fromFeed,
-      description:
-        fromFeed.description.trim() || archived?.description || fromFeed.title,
+      description: fromFeed.description.trim() || fromFeed.title,
     };
-  if (archived) return archived;
   return fetchVideoByIdFromApi(videoId);
 }
 

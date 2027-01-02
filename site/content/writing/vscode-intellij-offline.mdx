@@ -3,6 +3,7 @@ title: "VS Code vs IntelliJ IDEA Offline: Run the Same Java Project"
 slug: "vscode-intellij-offline"
 summary: "Compare a tiny Java exercise in both editors using a terminal baseline, a cold restart and a repeatable offline scorecard."
 date: "2027-01-01"
+updatedAt: "2027-01-02"
 published: true
 featured: false
 tags: ["Java","Developer Tools"]
@@ -68,6 +69,25 @@ For a predictable fallback, save the compile and run commands in your project no
 Open the same folder as a Java project. Select the project JDK and confirm the source file belongs to a source root. Use the gutter action beside main, inspect the sum at a breakpoint and repeat the 13 km edit offline. Check the run configuration's working directory if the results differ.
 
 For a Gradle application, check the Gradle JVM and run the actual task while connected before trying [Gradle offline mode in IntelliJ IDEA](https://www.jetbrains.com/help/idea/work-with-gradle-projects.html). The plain Java exercise cannot tell you whether third-party dependencies are available.
+
+## Time a second run with networking off
+
+<FieldRun topic="editor" />
+
+The two sets of numbers above are invented to show how a longer restart can cancel a faster rename. Adjust the first build time. Try 45 seconds and compare the totals. Record your own numbers separately before choosing an editor.
+
+Open the same revision in each editor, let initial indexing finish while online and record the JDK path. Disconnect, quit both editors and open just one. Start the timer at launch and stop when the first successful test result appears. Start a second timer for renaming a method across two files. Save, run the test again and close the workspace. Repeat in the other editor.
+
+| Check | Record | Failure clue |
+| --- | --- | --- |
+| Build | Seconds to result | Missing JDK or build tool |
+| Rename | Files changed | Incomplete index |
+| Test | Pass count | Test discovery differs |
+| Restart | Time to usable editor | Remote extension dependency |
+
+Alternate the order on the next run. If only the first editor is slow, repeat with the other editor first before drawing a conclusion. Use the median of three independent sessions. A failed build belongs in the failure column instead of being recorded as zero seconds.
+
+Try the [offline readiness test](/tools/offline-score) before measuring. If both editors fail the same command, fix the project first.
 
 ## Score the things that interrupt a journey
 

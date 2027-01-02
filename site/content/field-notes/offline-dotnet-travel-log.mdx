@@ -3,7 +3,7 @@ title: "Offline .NET Tutorial for Travelers: Build a C# Trip Log"
 slug: "offline-dotnet-travel-log"
 summary: "Build a C# console app that reads a local trip log, totals kilometers by day and flags bad rows. Prepare it online, then run it on a train without Wi-Fi."
 date: "2027-01-01"
-updatedAt: "2027-01-01"
+updatedAt: "2027-01-02"
 published: true
 tags: ["Field Guide", ".NET", "C#", "Offline", "Developer Workflow"]
 cover: "/images/writing/laptop.webp"
@@ -96,6 +96,12 @@ Check row 4
 ~~~
 
 The [Microsoft command reference](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-run) explains how the flag skips automatic restore. The program still builds your latest edits. That distinction matters when you change a line of code halfway through the journey.
+
+## Make the second run prove something
+
+Record the result of `dotnet --version` and keep the same project directory. After a successful connected restore, disconnect and run `dotnet build --no-restore`, then `dotnet run --no-build`. Change one entry and build again. If the displayed total remains unchanged, check the working directory and which binary you launched.
+
+Use the [offline readiness score](/tools/offline-score) to record whether dependencies, local data and tests all work. Keep the exact SDK version beside your log.
 
 ## Three checks for the return trip
 

@@ -1,5 +1,5 @@
 ---
-title: "Build a Travel Expense Tracker With JavaScript"
+title: "Build an Offline Travel Expense Tracker With JavaScript and SQLite"
 slug: "travel-expense-tracker"
 summary: "Calculate a day budget in rupees, avoid floating-point rounding errors and test what happens when a receipt arrives twice."
 date: "2027-01-01"
@@ -66,6 +66,40 @@ Save this as budget.cjs and run `node budget.cjs`. The output should be 3, 14000
 Change the final ID to bus-2 and leave the amount alone. Now two different tickets cost the same amount. Both count and the balance falls to ₹60. Next change the ID back to bus-1 but enter 145.00. This time the program should stop and ask you to resolve a conflicting receipt.
 
 Try entering 0.5. The parser pads the fractional part to 50 paise. The string 0.05 becomes five paise. A third decimal place is rejected. These tiny examples do more to establish the input contract than a screenshot of a chart.
+
+## Save the receipts with SQLite and JavaScript
+
+<FieldRun topic="expense" />
+
+The bus ticket arrives twice in this example. Select Unique ID. The total drops by ₹140 because the same purchase was delivered twice, even though two legitimate tickets could cost the same amount. A receipt ID must be stable across retries. Generating a new ID on every upload defeats the check.
+
+Use a recent Node installation with the built-in SQLite module. The example was checked with Node 24. Save it as `receipts.mjs` or [download the runnable file](/examples/receipts.mjs).
+
+```js
+import { DatabaseSync } from "node:sqlite"
+import assert from "node:assert/strict"
+const db = new DatabaseSync(":memory:")
+db.exec(`CREATE TABLE receipts (
+  trip TEXT NOT NULL, id TEXT NOT NULL,
+  paise INTEGER NOT NULL CHECK (paise > 0),
+  PRIMARY KEY (trip,id)
+) STRICT`)
+const save = db.prepare(`INSERT INTO receipts VALUES (?, ?, ?)
+  ON CONFLICT(trip,id) DO NOTHING`)
+for (const [id, value] of [["room",90000],["meal",36000],
+                            ["bus",14000],["bus",14000]]) {
+  save.run("dwarka", id, value)
+}
+const row = db.prepare("SELECT count(*) n, sum(paise) total FROM receipts WHERE trip=?").get("dwarka")
+assert.equal(row.n, 3)
+assert.equal(row.total, 140000)
+console.log("Remaining INR", (160000-row.total)/100)
+db.close()
+```
+
+Run `node receipts.mjs`. The output is `Remaining INR 200`. The database lives only for this run. Replace the second bus ID with bus2 to model a different ticket. Both assertions should now need new expectations, four rows and 154000 paise. The remaining amount becomes ₹60.
+
+Before using a disk file, decide how to handle corrections. This example ignores any conflicting ID, including a revised price. In a real importer, read the stored amount on conflict and flag differences for review. Keep each currency separate. If the group paid together, [split the reconciled total](/tools/ride-split) after deduplicating the receipts.
 
 ## Move from a calculator to a journal
 

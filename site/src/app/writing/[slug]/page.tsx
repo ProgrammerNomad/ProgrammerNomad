@@ -35,8 +35,9 @@ export default async function WritingDetailPage({
   const entry = await getEntryBySlug("writing", slug);
   if (!entry?.frontmatter.published) notFound();
 
-  // Only this article needs a live visibility check for its project link.
-  if (slug === "shiprocket-woocommerce-rates") await connection();
+  // Resolve project visibility per request even when a new article adds a project link.
+  if (slug === "shiprocket-woocommerce-rates" || entry.body.includes("/work/"))
+    await connection();
   const content = await renderMdx(entry.body);
   const toc = extractTocFromMdx(entry.body);
   const minutes = readingTimeMinutes(entry.body);

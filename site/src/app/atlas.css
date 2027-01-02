@@ -341,6 +341,10 @@ dialog::backdrop {
   letter-spacing: -0.035em;
 }
 .reading-layout .prose {
+  box-sizing: border-box;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
   background: #0b0e0b99;
 }
 .writing-index-grid {
@@ -956,13 +960,17 @@ dialog::backdrop {
   top: 6rem;
   align-self: start;
 }
-@media (max-width: 700px) {
-  .project-opening,
+@media (max-width: 900px) {
   .article-columns {
     grid-template-columns: minmax(0, 1fr);
   }
   .article-columns > aside {
     position: static;
+  }
+}
+@media (max-width: 700px) {
+  .project-opening {
+    grid-template-columns: minmax(0, 1fr);
   }
   .capability-nodes {
     grid-template-columns: minmax(0, 1fr);

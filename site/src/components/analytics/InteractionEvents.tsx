@@ -20,6 +20,22 @@ export function InteractionEvents() {
     function record(e: Event) {
       if (!(e.target instanceof Element)) return;
       const a = e.target.closest("a");
+      const example = e.target.closest("[data-run]");
+      if (
+        example &&
+        !completed.has(example) &&
+        ((e.type === "click" && e.target.closest("button")) ||
+          e.type === "change")
+      ) {
+        completed.add(example);
+        send("Article Example Changed");
+      }
+      if (
+        e.type === "click" &&
+        a?.pathname.startsWith("/paths/") &&
+        location.pathname === "/paths"
+      )
+        send("Learning Path Opened");
       if (e.type === "change" && e.target.closest("[data-learning]")) {
         const panel = e.target.closest("[data-learning]")!;
         send("Learning Step");

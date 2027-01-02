@@ -57,6 +57,7 @@ export default async function WritingIndexPage() {
         className="flex flex-wrap gap-4 my-6 text-sm text-lime underline"
         aria-label="Learning paths"
       >
+        <Link href="/paths">All learning paths ↗</Link>
         <Link href="/research">Research and data ↗</Link>
         {paths.map((p) => (
           <Link key={p.slug} href={"/paths/" + p.slug}>

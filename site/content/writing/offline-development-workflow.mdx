@@ -1,10 +1,74 @@
 ---
-title: "Git and Docker Workflows for Offline Development"
+title: "Build an Offline Development Environment With Git and Node"
 slug: "offline-development-workflow"
-summary: "Branching, local containers, and sync patterns when you are off the network for days."
-date: "2027-01-01"
-published: false
-tags: ["Developer Workflow", "Offline", "Git"]
+summary: "Start with a Git bundle, restore sample data and run a test without a network. Practice the recovery steps in a second folder."
+date: "2027-01-02"
+updatedAt: "2027-01-02"
+published: true
+featured: false
+tags: ["Offline","Git","Developer Workflow"]
+cover: "/images/writing/docker-offline-development.jpg"
+ogImage: "/images/writing/docker-offline-development.jpg"
 ---
 
-Draft reserved for Month 4.
+A useful offline environment starts in an empty folder. If the only way to get a passing test is to reopen the terminal you used yesterday, you have a running session but no recovery plan.
+
+This exercise builds a tiny fare report. It needs Git, Node 24 and a POSIX shell. There are no packages to install. The purpose is to separate three failures that look similar on a travel day. You can lose the code, the inputs or the ability to execute it.
+
+## Put a working project in a clean directory
+
+Create an empty practice folder. Use the local Git identity you normally use for a test repository. The data in this exercise is invented. Never put a private itinerary in a public demo.
+
+```sh
+mkdir fare-demo
+cd fare-demo
+git init
+printf '[80,45,125]\n' > fares.json
+cat > report.cjs <<'EOF'
+const assert = require("node:assert/strict")
+const fares = require("./fares.json")
+const sum = fares.reduce((a, b) => a + b, 0)
+assert.equal(sum, 250)
+console.log(fares.length, "rides", sum, "INR")
+EOF
+node report.cjs
+git add report.cjs fares.json
+git commit -m "Add local fare exercise"
+git bundle create ../fares.bundle --all
+git bundle verify ../fares.bundle
+```
+
+Look for `3 rides 250 INR`. The assertion catches a changed total but cannot detect every bad input. Swap two amounts and the total stays the same. Add an assertion for the number of rides if that count matters to the report.
+
+<FieldRun topic="offline" />
+
+## Test the backup before the bus leaves
+
+Turn networking off. Start a new terminal and move to the parent directory containing the bundle. The following clone uses the local file. Give it a fresh destination to keep your original checkout intact.
+
+```sh
+git clone fares.bundle restored-fares
+cd restored-fares
+node report.cjs
+git status --short
+```
+
+Expect the same three rides and no tracked changes. To deliberately break the test, move `fares.json` to `spare.json` inside this practice checkout. Run the report again. A missing-module error now refers to a local data file. Reinstalling Node would not help. Put the file back and run the command once more.
+
+<Figure src="/images/travel/himachal-manali-winter-2026/02.jpg" alt="Mist on the slopes of Kullu Valley" caption="Kullu Valley. The fare exercise uses synthetic data and can be rehearsed anywhere." width={1080} height={720} />
+
+## Apply the same test to a larger application
+
+[Compare the JSON fixtures](/tools/json-diff) when a local test unexpectedly changes. A Git bundle stores committed history. It does not package a runtime, ignored environment files, external submodules or a package registry. In your own project, inventory those items separately. Run a trusted install before departure. Rehearse the [npm cache check](/writing/npm-ci-before-travel) and decide what data can travel as a sanitized fixture.
+
+For a service that normally calls a remote API, save one successful response and one empty response. Feed both through the same parser used by the application. An empty array should produce an empty state. An absent file should produce a helpful error. If both give the same blank screen, the next useful task is improving that distinction.
+
+## Return with a reviewable change
+
+Before reconnecting, run `git diff --stat` and inspect the files you intend to transfer. Commit the smallest change that explains the fix. After reconnecting, fetch the upstream work and review differences before integrating it. Practice the [merge conflict simulator](/tools/merge-conflict) with sample text before resolving a real conflict.
+
+For the next rehearsal, choose one failure in the [offline learning path](/paths/offline-development). Record the command, the error and the smallest thing you had to bring back online. That list is more useful on the following trip than a screenshot showing one green build.
+
+[Cover photograph](https://images.unsplash.com/photo-1605745341112-85968b19335b) via [Unsplash](https://unsplash.com/license).
+
+<AuthorBio />

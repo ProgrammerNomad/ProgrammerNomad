@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { indexPageMetadata } from "@/lib/seo/metadata";
 import { JsonLdScript } from "@/lib/seo/json-ld";
 import { siteUrl } from "@/lib/env";
+import compare from "../../../public/examples/format-test.json";
 import results from "../../../public/examples/kit-sizes.json";
 import css from "../tools/tools.module.css";
 export const metadata = indexPageMetadata(
@@ -125,6 +126,55 @@ export default function Research() {
         <Link href="/tools/download-time-calculator">
           Estimate transfer time ↗
         </Link>
+      </div>
+      <h2>How much does a receipt export cost?</h2>
+      <p>
+        We generated the same synthetic bus, food and room receipts at three
+        sizes. Each row has a numeric ID, a category and an integer amount in
+        paise. The script verifies a lossless CSV round trip for these simple
+        strings. It measures UTF-8 bytes with no trailing newline, before and
+        after gzip level 9.
+      </p>
+      <div className={css.cards}>
+        {compare.data.map(({ count, formats }) => (
+          <article key={count} className={css.panel}>
+            <h3>{count} receipts</h3>
+            {formats.map((f) => (
+              <p key={f.type}>
+                <strong>{f.type.toUpperCase()}</strong>
+                <br />
+                {f.bytes} bytes raw
+                <br />
+                {f.gzip} bytes compressed
+              </p>
+            ))}
+          </article>
+        ))}
+      </div>
+      <p>
+        For 1,000 rows the raw difference is{" "}
+        {compare.data[2].formats[0].bytes - compare.data[2].formats[1].bytes}{" "}
+        bytes. After compression the absolute gap is{" "}
+        {Math.abs(
+          compare.data[2].formats[0].gzip - compare.data[2].formats[1].gzip,
+        )}{" "}
+        bytes. Repeated keys compress well. This sample excludes quoted fields,
+        photographs, transport headers and database overhead.
+      </p>
+      <p>
+        In a new folder run <code>node format-test.mjs</code> with Node{" "}
+        {compare.node} and zlib {compare.zlib}. This writes format-test.json in
+        the working directory.
+      </p>
+      <div className={css.actions}>
+        <a download href="/examples/format-test.mjs">
+          Get the script ↓
+        </a>
+        <a download href="/examples/format-test.json">
+          Get results ↓
+        </a>
+        <Link href="/tools/json-to-csv">Convert sample rows ↗</Link>
+        <Link href="/writing/travel-expense-tracker">Build the tracker ↗</Link>
       </div>
       <h2>Field test protocols</h2>
       <p>

@@ -1,5 +1,5 @@
 ---
-title: "Build a Portable Development Environment for Travel"
+title: "How to Prepare a Development Laptop for a Mountain Trip"
 slug: "portable-development-environment"
 summary: "Make a small project reproducible on a second laptop with a runtime check, a dependency inventory and a test you can run offline."
 date: "2027-01-01"
@@ -50,6 +50,27 @@ console.log("Fixture passed", result)
 From the parent folder run `node trip-kit/check.cjs`. Then open the directory itself and run `node check.cjs`. Both should print Fixture passed 30. The directory of the script is stable even when the terminal starts somewhere else. Replace the file path with a bare sample.json in a disposable copy to see why this matters.
 
 <Figure src="/images/travel/kedarkantha-2024/02.jpg" alt="Road through pine forest on the drive to Sankri" caption="The drive toward Sankri, December 2024. A useful deadline for the last connected rehearsal." width={1920} height={3413} />
+
+## A laptop rehearsal before a mountain trip
+
+Give yourself one evening with a good connection and a second session with the network off. The first session is for fetching packages. The second should start after a reboot. A running server can hide an expired login, a missing runtime and a database you forgot was remote.
+
+<FieldRun topic="mountain" />
+
+For a Node project with a lockfile, make a separate rehearsal directory. From the repository root, use the following commands in a POSIX shell. Choose a new destination each time. Install only a project you trust.
+
+```sh
+git worktree add --detach ../ridge-check HEAD
+cd ../ridge-check
+npm ci --cache .trip-cache
+npm test
+```
+
+Disconnect, close the editor, then reopen the rehearsal folder. Run `npm ci --offline --cache .trip-cache` and repeat the same tests. The install replaces the dependency directory in this rehearsal copy. A cache miss identifies a package to fetch at home. A successful install followed by a timeout usually needs a different investigation. Find which test tried to reach a service and prepare an approved local fixture.
+
+Record the commit with `git rev-parse --short HEAD`, the Node version and the number of passing tests. Put that short record beside the project. If tomorrow's count drops from 18 to 16, check the two missing tests before assuming the new altitude or a weak connection is responsible.
+
+Before closing the bag, compare your [offline score](/tools/offline-score) with the [equipment checklist](/writing/lightweight-programming-kit). My rule for this exercise is simple. A missing fixture blocks the trip task even if every other check passes.
 
 ## Rehearse the real project
 

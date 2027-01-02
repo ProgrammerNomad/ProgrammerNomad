@@ -14,7 +14,7 @@ export async function GET() {
       Array.from(v.description?.trim() || v.title)
         .slice(0, 2048)
         .join(""),
-    )}</video:description><video:player_loc>https://www.youtube-nocookie.com/embed/${id}</video:player_loc><video:publication_date>${xml(v.publishedAt)}</video:publication_date></video:video></url>`;
+    )}</video:description><video:player_loc>https://www.youtube-nocookie.com/embed/${id}</video:player_loc>${v.durationSeconds ? "<video:duration>" + v.durationSeconds + "</video:duration>" : ""}<video:publication_date>${xml(v.publishedAt)}</video:publication_date></video:video></url>`;
   });
   return new Response(
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">' +

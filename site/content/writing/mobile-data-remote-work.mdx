@@ -1,12 +1,13 @@
 ---
-title: "How Much Mobile Data Do You Need for Remote Work?"
+title: "Developing Software on a Mobile Hotspot: Measure Your Data Budget"
 slug: "mobile-data-remote-work"
 summary: "Estimate a workday in gigabytes from a measured call, regular browsing and large developer downloads, then calculate a travel allowance."
-date: "2026-12-20"
-published: false
+date: "2027-01-02"
+updatedAt: "2027-01-02"
+published: true
 tags: ["Remote Work","Travel Gear"]
-cover: "/images/writing/mobile-data-remote-work.png"
-ogImage: "/images/writing/mobile-data-remote-work.png"
+cover: "/images/writing/android-debugging-backpack.jpg"
+ogImage: "/images/writing/android-debugging-backpack.jpg"
 ---
 
 A data plan lasts very differently on a writing day and on a day when the team replaces a development environment. Measure one repeatable activity and separate it from the big downloads. You can then change the estimate without doing the whole experiment again.
@@ -28,6 +29,30 @@ Imagine two hours of meetings, 350 MB of other activity and one 1,200 MB downloa
 For five similar days with that download happening only once, the estimate is 5 × 1,790 plus 1,200, or 10,150 MB. Multiplying the heaviest day by five would count the download five times.
 
 <Figure src="/images/writing/mobile-data-remote-work-guide.svg" alt="Daily data in MB. Two call hours - 1440. Other work - 350. One download - 1200." caption="This example adds up to 2,990 MB for the day." width={840} height={560} />
+
+## What a failed download costs
+
+<FieldRun topic="hotspot" />
+
+The first scenario includes two attempts at a 1,200 MB SDK download. A full retry takes the day from 2.99 to 4.19 GB. With a 3 GB allowance you have 10 MB left before that retry. Select Defer SDK to see how much room a preloaded toolchain buys you.
+
+<Figure src="/images/writing/data.jpg" width={720} height={940} alt="Four USB mobile broadband modems" caption="Different ways to get a mobile connection. These are reference devices, not hardware used for the example. Dr.KBAHT, CC BY-SA 4.0." />
+
+## Count the bytes of a real development task
+
+Start in a folder containing a disposable copy of your own project. Choose the exact lockfile you expect to take. Save the output of `node --version` and `npm --version`. Measure the hotspot counter at three points. Close unrelated downloads and record whether other devices share the connection.
+
+1. Record A just before installing packages over a connection you are willing to meter.
+2. Run `npm ci --ignore-scripts --no-audit --no-fund` in that disposable copy. Record B when the command exits.
+3. Disconnect and try `npm ci --offline --ignore-scripts --no-audit --no-fund`. Reconnect only after recording the outcome.
+
+If A is 1,230 MB and B is 1,485 MB, the observed increase was 255 MB. That includes other network activity during the test. Skipping scripts isolates package retrieval but also skips post-install setup. A native dependency may still need its own assets. Repeat a normal trusted build at home before taking it on a trip.
+
+For a five-day plan, separate regular calls from one-time setup in the [remote data planner](/tools/remote-data). Then compare a [monthly stay](/tools/workation-month) with the cost of buying additional data. If an upload is the constraint, time a small representative file and estimate the [transfer duration](/tools/download-time-calculator). An upload that fits the data budget can still miss a meeting.
+
+[Cover photograph](https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb) via [Unsplash](https://unsplash.com/license).
+
+[Modem photograph by Dr.KBAHT](https://commons.wikimedia.org/wiki/File:USB_broadband_modems.jpg) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Look for the hidden transfer
 

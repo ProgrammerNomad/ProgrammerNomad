@@ -1,0 +1,83 @@
+---
+title: "Build a Raspberry Pi Travel Dashboard With DashPiX"
+slug: "dashpix-travel-dashboard"
+summary: "Prepare a Pygame display for a temporary desk, configure the clock and message, and rehearse a lost connection with sample weather data."
+date: "2027-01-02"
+updatedAt: "2027-01-02"
+published: true
+featured: false
+tags: ["Python","Open Source","Developer Tools"]
+cover: "/images/writing/pi.webp"
+ogImage: "/images/writing/pi.webp"
+---
+
+At a temporary desk I want to see the time, the next departure and whether the weather reading is current. An old forecast with a fresh-looking clock is easy to misread. That makes a travel dashboard a good exercise in keeping local information separate from network information.
+
+DashPiX provides two Python entry points. The basic version concentrates on a greeting, date, clock and weather. The full display adds options including a custom message and system information. Start with the full version for this exercise. See the [DashPiX project notes](/work/dashpix) for a quick display check. The stale reading example below is a proposed extension. It is independent of the shipped display.
+
+## Prepare a screen at home
+
+You need a Raspberry Pi with HDMI output, a compatible display, Python 3 and a graphical desktop session. Check that the monitor works before changing any dashboard code. A Pi sitting on a desk without a display is still useful for validating the configuration and testing time calculations.
+
+From a shell on the Pi, use a fresh directory and a virtual environment. Check the [project instructions](https://github.com/ProgrammerNomad/DashPiX) for changes before installing. These are POSIX shell equivalents for the example file copies.
+
+```sh
+git clone https://github.com/ProgrammerNomad/DashPiX.git
+cd DashPiX
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install pygame requests pillow psutil
+cp -n config.json.example config.json
+cp -n env.example.py env.py
+python update_config.py
+python -m json.tool config.json
+```
+
+Keep the local city and provider configuration private. Check the working tree before committing. If a file is missing, compare your checkout with the current repository instructions before making a replacement. The JSON tool checks syntax. A valid JSON object can still contain settings the display does not recognize.
+
+<Figure src="/images/writing/board.webp" alt="Front of an early Raspberry Pi board with its connectors" caption="Early Raspberry Pi board by Maiakaat. Connector positions vary by model. CC BY-SA 2.0." width={1440} height={1075} />
+
+## Give the desk one useful message
+
+Choose a 24-hour clock in the existing configuration. Set a sample note in a new practice checkout. Keep booking references and private names off a screen visible to other people.
+
+```sh
+printf 'Pack adapter at 16:20\n' > message.txt
+python display.py
+```
+
+Look for the clock, date and reminder. Press Escape to close the full display. If the window never opens, run the script from a terminal inside the graphical session and look at the first exception. A missing Python package and a missing display connection require different fixes. Test the simpler layout with `python basic.py` before adding custom behavior.
+
+## Separate stale weather from a live clock
+
+<FieldRun topic="pi" />
+
+Try Signal lost. The clock and message are local. The weather tile should tell the viewer how old the reading is. Here is one small testable rule for a prototype with a ten-minute refresh interval. Treat twenty minutes as the point when two refreshes have been missed.
+
+```python
+def weather_label(age_seconds):
+    if age_seconds is None:
+        return "No reading"
+    if age_seconds < 0:
+        return "Check clock"
+    if age_seconds >= 1200:
+        return "Stale"
+    return "Recent"
+
+assert weather_label(None) == "No reading"
+assert weather_label(1199) == "Recent"
+assert weather_label(1200) == "Stale"
+assert weather_label(-1) == "Check clock"
+```
+
+Save this as `freshness.py` and run `python freshness.py`. Successful assertions produce no text. For a live integration, use the time of the last successful response. Updating that time after a failed request would make stale weather look current.
+
+## Rehearse the move
+
+Before packing, stop the network connection and observe one refresh. Record what actually happens with your checkout. If the clock freezes during a request, investigate blocking work in the display loop. If the forecast disappears, decide whether an age label or a blank tile better suits your desk. These are tests to run on hardware, not reported measurements.
+
+Use the [meeting planner](/tools/world-meeting) to confirm the local time of a handoff. For a browser-based companion, compare [CSS Grid](/tools/css-grid-playground) for the main panels with [Flexbox](/tools/flexbox-playground) for one row of status labels.
+
+Resized WebP photographs. [Pi 5 cover by Anil Öztas](https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_--_2025_--_0009-16.jpg) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Early board by Maiakaat](https://commons.wikimedia.org/wiki/File:Front_of_Raspberry_Pi.jpg) under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+
+<AuthorBio />

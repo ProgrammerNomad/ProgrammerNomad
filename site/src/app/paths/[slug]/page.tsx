@@ -24,7 +24,7 @@ export default async function Route(props: Props) {
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: "/" },
-          { name: "Writing", path: "/writing" },
+          { name: "Learning paths", path: "/paths" },
           { name: p.title, path: "/paths/" + p.slug },
         ]}
       />
@@ -41,7 +41,7 @@ export default async function Route(props: Props) {
           })),
         }}
       />
-      <Link href="/writing">← Writing</Link>
+      <Link href="/paths">← Learning paths</Link>
       <h1>{p.title}</h1>
       <p>{p.summary}</p>
       <ol className={css.cards}>
@@ -58,7 +58,7 @@ export default async function Route(props: Props) {
         ))}
       </ol>
       <Progress key={p.slug} slug={p.slug} steps={p.steps} />
-      <nav className={css.actions} aria-label="More learning paths">
+      <nav className={css.actions} aria-label="More learning paths"><Link href="/paths">All learning paths ↗</Link>
         {paths
           .filter((x) => x !== p)
           .map((x) => (

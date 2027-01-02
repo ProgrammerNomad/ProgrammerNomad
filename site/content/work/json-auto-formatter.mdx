@@ -3,6 +3,7 @@ title: "JSON Auto Formatter"
 slug: "json-auto-formatter"
 summary: "The project aims to create a Chrome extension that enhances the experience of viewing and interacting with JSON files directly in the browser."
 date: "2026-12-20"
+updatedAt: "2027-01-02"
 published: true
 directoryOnly: true
 repoUrl: "https://github.com/ProgrammerNomad/JSON-Auto-Formatter"
@@ -25,3 +26,7 @@ Expand stop. The ID should still have both leading zeros, labels should have zer
 ## Source guide
 
 The [repository root](https://github.com/ProgrammerNomad/JSON-Auto-Formatter) includes `icons`, `src`, `package.json`, `postcss.config.js` and `tailwind.config.js`. Read the [project README](https://github.com/ProgrammerNomad/JSON-Auto-Formatter#readme) for the author’s notes.
+
+## Load a development build
+
+Clone the [extension source](https://github.com/ProgrammerNomad/JSON-Auto-Formatter) and run `npm install` then `npm run build`. In a disposable Chrome profile, open the extensions manager, enable developer mode and choose Load unpacked. Select the generated extension folder containing manifest.json. Visit a local JSON response containing a string ID such as 004. Compare the original and copied value in the [JSON diff checker](/tools/json-diff). Formatting may change indentation but the leading zeros must remain inside the string.

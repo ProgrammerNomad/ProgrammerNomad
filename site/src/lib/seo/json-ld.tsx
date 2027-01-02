@@ -140,6 +140,7 @@ export function VideoObjectJsonLd({ video }: { video: YouTubeVideo }) {
     mainEntityOfPage: siteUrl + "/videos/" + video.id,
     thumbnailUrl: video.thumbnailUrl,
     uploadDate: video.publishedAt,
+    duration: video.durationSeconds ? "PT" + video.durationSeconds + "S" : undefined,
     embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
     url: siteUrl + "/videos/" + video.id,
     sameAs: video.watchUrl,

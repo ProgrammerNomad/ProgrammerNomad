@@ -116,6 +116,13 @@ describe("fetchChannelVideos", () => {
       "-Vpb8nXS4NI",
       "XfjmAVBLyVA",
       "jn2OLn_xonc",
+      "DZH0tjZxetg",
+      "qMyDSgP3hWU",
+      "9izcxPhPw6U",
+      "Wni1tt9tVcU",
+      "NvNR-hbgaSU",
+      "-wTR2MjyZ1g",
+      "ckPfzp1RMuQ",
     ]) {
       expect(ids).toContain(id);
       expect((await fetchVideoById(id))?.id).toBe(id);
