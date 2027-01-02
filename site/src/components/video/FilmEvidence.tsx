@@ -1,22 +1,34 @@
+import { transcripts } from "@/lib/transcripts";
 import Link from "next/link";
 import { JsonLdScript } from "@/lib/seo/json-ld";
 import { siteUrl } from "@/lib/env";
 type Film = {
-  transcript?: string;
-  chapters: { seconds: number; title: string }[];
+  chapters: { seconds: number; title: string; hi: string }[];
   source: string;
 };
 // Only add checked material from the original film.
 const verified: Record<string, Film> = {
   VZnuoGkIyEA: {
     source:
-      "Chapter times from the original YouTube film. English chapter summaries.",
+      "Chapter times from the original YouTube film. English and Hindi chapter summaries.",
     chapters: [
-      { seconds: 0, title: "Leaving the village" },
-      { seconds: 20, title: "The family picnic near Dharkundi" },
-      { seconds: 119, title: "Angakar roti with chokha" },
-      { seconds: 148, title: "Sharing lunch" },
-      { seconds: 166, title: "Dharkundi Ashram and Purwa Falls" },
+      { seconds: 0, hi: "गाँव से प्रस्थान", title: "Leaving the village" },
+      {
+        seconds: 20,
+        hi: "धारकुंडी के पास पारिवारिक पिकनिक",
+        title: "The family picnic near Dharkundi",
+      },
+      {
+        seconds: 119,
+        hi: "अंगाकर रोटी और चोखा",
+        title: "Angakar roti with chokha",
+      },
+      { seconds: 148, hi: "साथ बैठकर दोपहर का खाना", title: "Sharing lunch" },
+      {
+        seconds: 166,
+        hi: "धारकुंडी आश्रम और पुरवा जलप्रपात",
+        title: "Dharkundi Ashram and Purwa Falls",
+      },
     ],
   },
 };
@@ -67,11 +79,17 @@ export function FilmEvidence({ id }: { id: string }) {
           <Link href="/tools/photo-storage">Plan camera storage ↗</Link>
         </div>
       )}
+      {transcripts(id).map(([lang, text]) => (
+        <details className="my-6" key={lang} lang={lang}>
+          <summary>
+            {lang === "hi" ? "हिंदी प्रतिलेख" : "English transcript"}
+          </summary>
+          <p className="whitespace-pre-line">{text}</p>
+        </details>
+      ))}
       {f && (
         <section>
-          <h2 className="text-2xl font-display">
-            Film chapters{f.transcript ? " and transcript" : ""}
-          </h2>
+          <h2 className="text-2xl font-display">Film chapters</h2>
           <JsonLdScript
             data={{
               "@context": "https://schema.org",
@@ -93,12 +111,11 @@ export function FilmEvidence({ id }: { id: string }) {
               href={"https://www.youtube.com/watch?v=" + id + "&t=" + c.seconds}
             >
               {Math.floor(c.seconds / 60)}:
-              {String(c.seconds % 60).padStart(2, "0")} {c.title}
+              {String(c.seconds % 60).padStart(2, "0")} {c.title}{" "}
+              <span lang="hi"> / {c.hi}</span>
             </a>
           ))}
-          {f.transcript && (
-            <p className="whitespace-pre-line">{f.transcript}</p>
-          )}
+
           <p>{f.source}</p>
         </section>
       )}

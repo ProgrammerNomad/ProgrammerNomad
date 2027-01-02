@@ -364,7 +364,7 @@
 .recorded-itinerary li:not(:last-child)::after {
   content: "→";
   margin-left: 10px;
-  color: #e8b86d80;
+  color: var(--text-muted);
 }
 
 [data-theme="light"] .journey-frame > div,

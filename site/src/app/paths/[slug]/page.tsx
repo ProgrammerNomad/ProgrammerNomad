@@ -1,3 +1,4 @@
+import { practice } from "@/lib/practice";
 import Progress from "../Progress";
 import { paths } from "@/lib/paths";
 import { notFound } from "next/navigation";
@@ -57,8 +58,16 @@ export default async function Route(props: Props) {
           </li>
         ))}
       </ol>
+      {practice
+        .filter((x) => x.path === p.slug)
+        .map((x) => (
+          <Link className="dispatch-link" key={x.slug} href={"/labs/" + x.slug}>
+            {x.title} ↗
+          </Link>
+        ))}
       <Progress key={p.slug} slug={p.slug} steps={p.steps} />
-      <nav className={css.actions} aria-label="More learning paths"><Link href="/paths">All learning paths ↗</Link>
+      <nav className={css.actions} aria-label="More learning paths">
+        <Link href="/paths">All learning paths ↗</Link>
         {paths
           .filter((x) => x !== p)
           .map((x) => (

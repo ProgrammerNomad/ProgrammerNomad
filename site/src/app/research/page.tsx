@@ -1,3 +1,5 @@
+import { Lookup } from "./Lookup";
+import lookup from "../../../public/examples/lookup-results.json";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { indexPageMetadata } from "@/lib/seo/metadata";
@@ -8,7 +10,7 @@ import results from "../../../public/examples/kit-sizes.json";
 import css from "../tools/tools.module.css";
 export const metadata = indexPageMetadata(
   "Offline development research and field tests",
-  "Compare measured exercise archive sizes, reproduce the compression test and collect laptop, bandwidth and packing measurements.",
+  "Compare measured JavaScript array and Map lookup times, offline archive sizes and CSV compression with downloadable datasets and repeatable scripts.",
   "/research",
 );
 const protocols = [
@@ -176,6 +178,53 @@ export default function Research() {
         <Link href="/tools/json-to-csv">Convert sample rows ↗</Link>
         <Link href="/writing/travel-expense-tracker">Build the tracker ↗</Link>
       </div>
+      <h2 id="lookup">Array.find or Map for offline station search?</h2>
+      <p>
+        Imagine a timetable with unique station codes. For one search you can
+        stop at the first matching row. For a thousand searches, is it worth
+        building an index? Choose a table size. Each bar is relative to the
+        longest stage at that size.
+      </p>
+      <Lookup />
+      <p>
+        Each batch contains 1,000 exact key searches with 200 misses. The script
+        checks both sums, discards three warmups and reports the median of seven
+        batches per stage on Node {lookup.runtime} ({lookup.platform},{" "}
+        {lookup.arch}). These are synthetic records on one machine. A real
+        station name search also needs spelling and alias handling.
+      </p>
+      <p>
+        For a fresh index, budget for both build and read time. If the index
+        already exists, compare only the reads. Try reducing the batch to a
+        single key in the script and measure again. The Map consumes extra
+        memory and must be updated when the source changes.
+      </p>
+      <JsonLdScript
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Dataset",
+          name: "JavaScript station key lookup benchmark",
+          description:
+            "Median milliseconds for 1000 searches across three synthetic table sizes.",
+          url: siteUrl + "/research#lookup",
+          creator: { "@type": "Person", name: "Shiv Singh" },
+          distribution: {
+            "@type": "DataDownload",
+            contentUrl: siteUrl + "/examples/lookup-results.json",
+            encodingFormat: "application/json",
+          },
+        }}
+      />
+      <div className="flex flex-wrap gap-5">
+        <a href="/examples/lookup-benchmark.mjs" download>
+          Download script ↗
+        </a>
+        <a href="/examples/lookup-results.json" download>
+          Results JSON ↗
+        </a>
+        <Link href="/labs/javascript-interview">Practise JavaScript ↗</Link>
+      </div>
+      <pre>node lookup-benchmark.mjs</pre>
       <h2>Field test protocols</h2>
       <p>
         These are repeatable exercises. Supply your own readings in the linked

@@ -1,0 +1,28 @@
+{
+  "runtime": "v24.22.1",
+  "platform": "win32",
+  "arch": "x64",
+  "rows": [
+    {
+      "size": 100,
+      "scan": 0.7752,
+      "build": 0.0207,
+      "read": 0.0259,
+      "checksum": 40800
+    },
+    {
+      "size": 1000,
+      "scan": 2.7807,
+      "build": 0.0766,
+      "read": 0.042,
+      "checksum": 400800
+    },
+    {
+      "size": 10000,
+      "scan": 34.3308,
+      "build": 1.535,
+      "read": 0.078,
+      "checksum": 3990800
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { practice } from "@/lib/practice";
 import { paths } from "@/lib/paths";
 import { tools } from "@/lib/tools";
 import { totalPages, WRITING_PAGE_SIZE } from "@/lib/utils";
@@ -17,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/research",
     "/paths",
+    ...practice.map((x) => "/labs/" + x.slug),
     "/tools",
     ...paths.map((p) => "/paths/" + p.slug),
     ...tools.map((t) => "/tools/" + t.slug),

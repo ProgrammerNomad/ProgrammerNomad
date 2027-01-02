@@ -16,6 +16,7 @@ export default function Tools() {
         {tools.length} utilities / Runs locally
       </span>
       <h1>Developer & travel tools</h1>
+      <Link className="dispatch-link" href="/paths#practice">Try a hands-on simulator ↗</Link>
       <p>
         Start with a working example. Change the inputs and see the result here
         in your browser.

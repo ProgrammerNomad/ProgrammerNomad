@@ -1,3 +1,4 @@
+import { practice } from "@/lib/practice";
 import Link from "next/link";
 import { paths } from "@/lib/paths";
 import { Container } from "@/components/ui/Container";
@@ -38,6 +39,15 @@ export default function Directory() {
             <h2>{p.title}</h2>
             <p>{p.summary}</p>
             <p>First step · {p.steps[0][1]}</p>
+          </Link>
+        ))}
+      </div>
+      <h2 id="practice">Hands-on practice</h2>
+      <div className={css.cards}>
+        {practice.map((x) => (
+          <Link key={x.slug} href={"/labs/" + x.slug}>
+            <strong>{x.title} ↗</strong>
+            <p>{x.summary}</p>
           </Link>
         ))}
       </div>

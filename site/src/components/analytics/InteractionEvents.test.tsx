@@ -13,7 +13,7 @@ it("sends fixed event labels only and counts a passing lab once", async () => {
         <input type="checkbox" value="private" />
         <textarea defaultValue="private" />
       </section>
-      <div data-lab="test">
+      <div data-lab="test" data-practice="exercise">
         <span data-state="pass" />
         <button>Review</button>
       </div>
@@ -27,6 +27,9 @@ it("sends fixed event labels only and counts a passing lab once", async () => {
     fireEvent.click(view.getByRole("button"));
     fireEvent.click(view.getByRole("button"));
     await waitFor(() => expect(send).toHaveBeenCalledWith("Lab Steps Passed"));
+    expect(
+      send.mock.calls.filter(([event]) => event === "Practice Interaction"),
+    ).toHaveLength(1);
     expect(
       send.mock.calls.filter(([label]) => label === "Lab Steps Passed"),
     ).toHaveLength(1);

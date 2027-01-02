@@ -1,5 +1,6 @@
 import archive from "../../../content/youtube/catalog.json";
 import { DEFAULT_YOUTUBE_CHANNEL_ID } from "@/lib/seo/site-config";
+import { practice } from "@/lib/practice";
 import { paths } from "@/lib/paths";
 import { getAllEntries } from "./loader";
 import { isFieldGuide } from "./field-guides";
@@ -30,6 +31,10 @@ export async function getSearchIndex(): Promise<SearchRecord[]> {
       summary: "Compression results and field test protocols",
       tags: ["Research"],
     },
+    ...practice.map((p) => ({
+      title: p.title, href: "/labs/" + p.slug, summary: p.summary,
+      kind: "Guides", tags: ["Interactive", "Practice"],
+    })),
     ...paths.map((p) => ({
       title: p.title,
       href: "/paths/" + p.slug,

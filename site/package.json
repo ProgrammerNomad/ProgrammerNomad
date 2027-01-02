@@ -14,6 +14,7 @@
     "start": "node scripts/next-cli.cjs start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "search:review": "node scripts/search-review.cjs",
     "audit:local":"node scripts/audit-local.cjs",
     "validate:content": "tsx scripts/validate-content.ts",
     "test": "vitest run",

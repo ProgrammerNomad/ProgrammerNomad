@@ -1,0 +1,191 @@
+.page {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  overflow-wrap: anywhere;
+  color: var(--paper);
+}
+.page h1,
+.page h2 {
+  font: 600 clamp(1.35rem, 2.6vw, 2rem)/1.09 var(--font-display);
+  letter-spacing: -0.04em;
+  margin: 1.2rem 0;
+}
+.page h1 {
+  font-size: clamp(2rem, 5vw, 4.7rem);
+}
+.page p {
+  margin: 1rem 0;
+  max-width: 59ch;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+.page a,
+.eyebrow {
+  color: var(--lime);
+  font-family: var(--font-mono);
+}
+.hero,
+.notes,
+.fields {
+  display: grid;
+  gap: clamp(1rem, 3vw, 3rem);
+  margin: 2rem 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+.hero {
+  grid-template-columns: 1.35fr 1fr;
+}
+.hero img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+.hero figcaption {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+.notes {
+  align-items: start;
+}
+.panel {
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 2.6rem);
+  background: var(--surface);
+}
+.controls,
+.stages,
+.cargo {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+.controls a,
+.panel button,
+.panel select {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  border: 1px solid var(--text-muted);
+  font: 500 0.875rem var(--font-mono);
+  border-radius: 0.5rem;
+  padding: 0.8rem;
+  min-height: 44px;
+  max-width: 100%;
+  cursor: pointer;
+  color: var(--paper);
+  background: var(--canvas);
+}
+.panel button:enabled:hover,
+.panel button[aria-pressed="true"],
+.controls a:hover {
+  background: var(--lime);
+  color: var(--canvas);
+}
+.panel button:disabled:not([aria-pressed="true"]) {
+  opacity: 0.5;
+  cursor: default;
+}
+.panel pre {
+  padding: 1.25rem;
+  border-radius: 0.6rem;
+  font: clamp(0.8rem, 1.5vw, 1rem)/1.7 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #101711;
+  color: #c9fc8d;
+  margin: 1.2rem 0;
+}
+.panel progress {
+  width: 100%;
+  height: 0.6rem;
+  accent-color: var(--lime);
+}
+.panel .reset {
+  border: none;
+  color: var(--text-muted);
+  margin-top: 1rem;
+}
+.stages > div,
+.cargo > div {
+  flex: 1;
+  text-align: center;
+  font: 500 0.85rem var(--font-mono);
+}
+.stages > div {
+  background: var(--canvas);
+  padding: 1.3rem 0.5rem;
+  min-width: 7rem;
+  border-radius: 0.6rem;
+  border-bottom: 3px solid var(--border-subtle);
+}
+.stages svg {
+  margin: 0 auto 0.6rem;
+}
+.stages [data-ready="true"] {
+  color: var(--lime);
+  border-color: currentColor;
+}
+.bag {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  height: 9rem;
+  border: 2px solid var(--paper);
+  border-radius: 1rem 0.4rem 1rem 0.4rem;
+  margin: 1rem auto;
+  max-width: 12rem;
+}
+.bag div {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  background: color-mix(in srgb, var(--lime) 45%, transparent);
+  z-index: -1;
+}
+.fields select {
+  width: 100%;
+  margin-top: 0.45rem;
+}
+@media (max-width: 740px) {
+  .hero,
+  .notes,
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cargo {
+    gap: 0.4rem;
+  }
+  .bag {
+    height: 6rem;
+  }
+  .notes {
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bag div {
+    transition: height 0.45s ease;
+  }
+  .panel pre,
+  .stages [data-ready="true"] svg {
+    animation: arrive 0.36s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.2;
+      transform: translateY(0.45rem);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shot {
+    animation: arrive 0.32s ease-out;
+  }
+}

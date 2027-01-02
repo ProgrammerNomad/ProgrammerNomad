@@ -668,6 +668,9 @@ dialog::backdrop {
 .travel-story {
   background: linear-gradient(#171a1360, #0b0c0b 1500px);
 }
+[data-theme="light"] .travel-story {
+  background-image: none;
+}
 .travel-story-heading h1 {
   font:
     500 clamp(2.7rem, 6.5vw, 5.5rem)/1.05 var(--font-display),

@@ -1,3 +1,4 @@
+import { ProjectDemo } from "@/components/work/ProjectDemo";
 import { ProjectCheck } from "@/components/work/ProjectCheck";
 import { siteUrl } from "@/lib/env";
 import repos from "../../../../content/github-repos.json";
@@ -157,6 +158,7 @@ export default async function WorkDetailPage({
           <CapabilityDiagram nodes={projectDiagrams[slug]} />
         )
       )}
+      <ProjectDemo slug={slug}/>
       <ProjectCheck slug={slug} />
       <div className="article-columns mt-16">
         <aside>

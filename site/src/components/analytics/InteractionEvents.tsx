@@ -16,9 +16,20 @@ export function InteractionEvents() {
       )
     )
       send("AI Referral");
+    const started = new WeakSet<Element>();
     const completed = new WeakSet<Element>();
     function record(e: Event) {
       if (!(e.target instanceof Element)) return;
+      const practice = e.target.closest("[data-practice]");
+      if (
+        practice &&
+        !started.has(practice) &&
+        ((e.type === "click" && e.target.closest("button")) ||
+          e.type === "change")
+      ) {
+        started.add(practice);
+        send("Practice Interaction");
+      }
       const a = e.target.closest("a");
       const example = e.target.closest("[data-run]");
       if (

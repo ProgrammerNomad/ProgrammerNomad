@@ -1,3 +1,4 @@
+import {transcripts} from "@/lib/transcripts";
 import { siteUrl } from "@/lib/env";
 import {
   ADDRESS,
@@ -135,6 +136,7 @@ export function VideoObjectJsonLd({ video }: { video: YouTubeVideo }) {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: video.title,
+ transcript: transcripts(video.id).map(([,text])=>text).join("\n")||undefined,
     description: video.description || video.title,
     author: { "@type": "Person", name: "Shiv Singh", url: siteUrl + "/about" },
     mainEntityOfPage: siteUrl + "/videos/" + video.id,
