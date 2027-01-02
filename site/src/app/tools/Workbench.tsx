@@ -495,10 +495,12 @@ function Panel({ slug, initial }: { slug: string; initial?: string[] }) {
     </>
   );
 }
-const Studio = dynamic(()=>import("./Studio"));
+const Studio = dynamic(() => import("./Studio"));
 const Planner = dynamic(() => import("./Planner"));
 const Utilities = dynamic(() => import("./Utilities"));
 const formats: Record<string, string> = {
+  "json-tree-explorer": "tree.json",
+  "sql-playground": "rows.tsv",
   "csv-to-json": "output.json",
   "json-to-typescript": "record.ts",
   "gitignore-generator": ".gitignore",
@@ -545,24 +547,27 @@ export default function Workbench({ slug }: { slug: string }) {
   }
   const index = tools.findIndex((t) => t.slug === slug);
   const Body =
-    index >= 31 ? Studio : index < 10
-      ? Panel
-      : [
-            "csv-to-json",
-            "csv-validator",
-            "json-to-typescript",
-            "npm-dependency-analyzer",
-            "markdown-preview",
-            "sql-formatter",
-          ].includes(slug)
-        ? Utilities
-        : Planner;
+    index >= 31
+      ? Studio
+      : index < 10
+        ? Panel
+        : [
+              "csv-to-json",
+              "csv-validator",
+              "json-to-typescript",
+              "npm-dependency-analyzer",
+              "markdown-preview",
+              "sql-formatter",
+            ].includes(slug)
+          ? Utilities
+          : Planner;
   async function exportResult(copy: boolean) {
     const root = panel.current!;
     const result =
       slug === "markdown-preview"
         ? root.querySelector("textarea")?.value
-        : root.querySelector<HTMLElement>("[role=status]")?.innerText;
+        : (root.querySelector<HTMLElement>("[data-result]")?.dataset.result ??
+          root.querySelector<HTMLElement>("[role=status]")?.innerText);
     if (root.querySelector("[data-invalid=true]")) {
       notify("Fix the input before exporting.");
       return;
@@ -618,6 +623,8 @@ export default function Workbench({ slug }: { slug: string }) {
         <button
           onClick={() => {
             notify("");
+            if (slug === "trip-lab")
+              history.replaceState(null, "", location.pathname);
             restart(reset + 1);
           }}
         >

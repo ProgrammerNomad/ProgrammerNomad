@@ -23,6 +23,7 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
       "scripts/**/*.cjs",
+      "public/tools/sql-wasm-browser.js",
     ],
   },
 ];

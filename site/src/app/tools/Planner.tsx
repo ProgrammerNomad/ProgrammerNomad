@@ -14,6 +14,42 @@ export default function Planner({ slug }: { slug: string }) {
       ),
     ),
     [done, tick] = useState<string[]>([]);
+  const [scenario, choose] = useState("Motorcycle");
+  const presets: Record<string, number[]> = {
+    Motorcycle: [3, 60, 15, 3, 600, 2, 6, 7, 1800, 3000, 9000],
+    Train: [1, 54, 12, 2, 0, 0, 3, 5, 500, 1400, 2200],
+    Camping: [2, 48, 16, 3, 0, 0, 8, 7, 700, 1800, 4000],
+    International: [7, 72, 12, 4, 1200, 6, 6, 7, 4400, 30000, 65000],
+  };
+  const tripInputs = () =>
+    Object.fromEntries(
+      Object.entries(values).filter(
+        ([k]) => !["Stack", "Connection"].includes(k),
+      ),
+    );
+  useEffect(() => {
+    if (slug !== "trip-lab") return;
+    const params = new URLSearchParams(location.hash.slice(1));
+    const numbers = params.getAll("v");
+    if (
+      numbers.length !== 11 ||
+      !numbers.every((x) => /^\d{1,10}(\.\d+)?$/.test(x) && +x <= 1e9)
+    )
+      return;
+    let i = 0;
+    set(
+      Object.fromEntries(
+        Object.entries(planners[slug].fields).map(([k, field]) => [
+          k,
+          Array.isArray(field)
+            ? (field[Number(params.get(k))] ?? field[0])
+            : numbers[i++],
+        ]),
+      ),
+    );
+    choose("Shared");
+  }, [slug]);
+  const [notice, note] = useState("");
   let result: Report;
   let invalid = false;
   try {
@@ -47,6 +83,7 @@ export default function Planner({ slug }: { slug: string }) {
   return (
     <fieldset
       data-invalid={invalid}
+      data-ready={trip && !invalid && fraction === 1}
       disabled={!interactive}
       style={{ minWidth: 0 }}
     >
@@ -98,9 +135,55 @@ export default function Planner({ slug }: { slug: string }) {
           checks
         </p>
       )}
+      {trip && (
+        <>
+          <div className={css.actions}>
+            {Object.entries(presets).map(([name, nums]) => (
+              <button
+                key={name}
+                aria-pressed={name === scenario}
+                onClick={() => {
+                  let i = 0;
+                  set(
+                    Object.fromEntries(
+                      spec.map(([k, field]) => [
+                        k,
+                        Array.isArray(field)
+                          ? k === "Connection"
+                            ? field[
+                                name === "Train" || name === "Camping"
+                                  ? 2
+                                  : name === "International"
+                                    ? 1
+                                    : 0
+                              ]
+                            : field[0]
+                          : String(nums[i++]),
+                      ]),
+                    ),
+                  );
+                  choose(name);
+                  tick([]);
+                  note("");
+                }}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <p>
+            Example settings in INR. Switching scenarios resets the checks. Each
+            day assumes a full recharge.
+          </p>
+        </>
+      )}
       <div className={css.fields}>
         {spec.map(([k, v]) => {
-          const change = (x: string) => set({ ...values, [k]: x });
+          const change = (x: string) => {
+            set({ ...values, [k]: x });
+            choose("Custom");
+            note("");
+          };
           return (
             <label key={k}>
               {k}
@@ -173,7 +256,41 @@ export default function Planner({ slug }: { slug: string }) {
           ))}
         </dl>
       )}
-      {trip && <button onClick={() => window.print()}>Print plan ↗</button>}
+      {trip && (
+        <div className={css.actions}>
+          <button
+            data-print-plan
+            disabled={invalid}
+            onClick={() => window.print()}
+          >
+            Print plan ↗
+          </button>
+          <button
+            data-share-scenario
+            disabled={invalid}
+            onClick={async () => {
+              const params = new URLSearchParams();
+              Object.values(tripInputs()).forEach((x) =>
+                params.append("v", String(+x)),
+              );
+              for (const [k, v] of spec)
+                if (Array.isArray(v))
+                  params.set(k, String(v.indexOf(values[k])));
+              try {
+                await navigator.clipboard.writeText(
+                  location.origin + location.pathname + "#" + params.toString(),
+                );
+                note("Link copied with estimates. Checks stay private.");
+              } catch {
+                note("Clipboard unavailable.");
+              }
+            }}
+          >
+            Copy scenario link
+          </button>
+          <small aria-live="polite">{notice}</small>
+        </div>
+      )}
     </fieldset>
   );
 }

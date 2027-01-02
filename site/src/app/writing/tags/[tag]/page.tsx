@@ -97,6 +97,54 @@ export default async function WritingTagPage({
     ],
   };
   const tip = hub[tagToParam(tag)];
+  const pair: Record<string, [string, string, string]> = {
+    "data-engineering": [
+      "csv-validator",
+      "Check a CSV before importing it",
+      "developer-open-source",
+    ],
+    docker: [
+      "docker-compose-generator",
+      "Prepare a local service",
+      "offline-development",
+    ],
+    flutter: [
+      "android-usb-debugging",
+      "Test the device connection",
+      "offline-development",
+    ],
+    ai: [
+      "local-ai-memory-calculator",
+      "Check whether the model fits",
+      "offline-development",
+    ],
+    "game-development": [
+      "offline-development-simulator",
+      "Rehearse building the game offline",
+      "offline-development",
+    ],
+    wordpress: [
+      "api-response-visualizer",
+      "Compare API status codes",
+      "developer-open-source",
+    ],
+    java: [
+      "offline-environment-generator",
+      "Prepare supporting tools",
+      "offline-development",
+    ],
+    photography: [
+      "regex-playground",
+      "Match dates in photo filenames",
+      "motorcycle-remote-work",
+    ],
+    web: [
+      "json-tree-explorer",
+      "Trace the response structure",
+      "developer-open-source",
+    ],
+  };
+  const more = pair[tagToParam(tag)];
 
   return (
     <Container className="py-16 md:py-24">
@@ -114,6 +162,12 @@ export default async function WritingTagPage({
           {tip?.[2] ?? "Try a tool"}
         </Link>
       </p>
+      {more && (
+        <div className="mt-6 flex flex-wrap gap-4 text-lime underline">
+          <Link href={"/tools/" + more[0]}>{more[1]}</Link>
+          <Link href={"/paths/" + more[2]}>Follow the learning path ↗</Link>
+        </div>
+      )}
       <div className="mt-12">
         <WritingCards entries={entries} />
       </div>

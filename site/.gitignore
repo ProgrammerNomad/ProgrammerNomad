@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/public/tools/sql-wasm-browser.*
+/public/tools/sql-js-LICENSE.txt

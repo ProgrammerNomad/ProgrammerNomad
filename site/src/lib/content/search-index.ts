@@ -1,3 +1,4 @@
+import { paths } from "@/lib/paths";
 import { getAllEntries } from "./loader";
 import { isFieldGuide } from "./field-guides";
 import { getTravelDestinations } from "@/lib/travel/merge-places";
@@ -13,6 +14,13 @@ export async function getSearchIndex(): Promise<SearchRecord[]> {
     getTravelDestinations(),
   ]);
   return [
+    ...paths.map((p) => ({
+      title: p.title,
+      href: "/paths/" + p.slug,
+      kind: "Pages",
+      summary: p.summary,
+      tags: ["Learning path"],
+    })),
     ...tools.map((t) => ({
       title: t.title,
       href: "/tools/" + t.slug,

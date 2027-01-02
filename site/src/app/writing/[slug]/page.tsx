@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuideArticleLayout } from "@/components/content/GuideArticleLayout";
 import { getEntryBySlug, getPublishedSlugs } from "@/lib/content/loader";
@@ -33,14 +35,12 @@ export default async function WritingDetailPage({
   const entry = await getEntryBySlug("writing", slug);
   if (!entry?.frontmatter.published) notFound();
 
+  // Only this article needs a live visibility check for its project link.
+  if (slug === "shiprocket-woocommerce-rates") await connection();
   const content = await renderMdx(entry.body);
   const toc = extractTocFromMdx(entry.body);
   const minutes = readingTimeMinutes(entry.body);
-  const related = await getRelatedArticles(
-    slug,
-    entry.frontmatter.tags,
-    3,
-  );
+  const related = await getRelatedArticles(slug, entry.frontmatter.tags, 3);
   const path = `/writing/${slug}`;
 
   return (
@@ -62,6 +62,12 @@ export default async function WritingDetailPage({
         related={related}
       >
         {content}
+        {slug === "shiprocket-woocommerce-rates" &&
+          (await getEntryBySlug("work", "shiprocket-woo-shipping")) && (
+            <Link href="/work/shiprocket-woo-shipping">
+              Inspect the Shiprocket WooCommerce project ↗
+            </Link>
+          )}
       </GuideArticleLayout>
     </>
   );

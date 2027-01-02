@@ -10,9 +10,17 @@ tech: ["TypeScript"]
 tags: ["Repository"]
 ---
 
-## What to explore
+## Check nested values after formatting
 
 Use a small JSON document with an empty array, a nested object and a string containing braces. A readable formatter should preserve the string exactly while making the surrounding structure easier to scan.
+
+Paste this input into the [JSON tree explorer](/tools/json-tree-explorer) before comparing the extension output.
+
+~~~json
+{"labels":[],"stop":{"id":"004","caption":"{hill}"}}
+~~~
+
+Expand stop. The ID should still have both leading zeros, labels should have zero children and the caption should include the braces. Save a before and after file if a formatter changes any value.
 
 ## Source guide
 

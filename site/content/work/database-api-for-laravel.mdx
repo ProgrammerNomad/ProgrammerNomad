@@ -10,9 +10,11 @@ tech: ["PHP"]
 tags: ["Repository"]
 ---
 
-## What to explore
+## Compare a missing route with an empty collection
 
 Trace one request from a route into the application code and back to the response. For a missing record, inspect the status code as well as the response body. An empty list and a missing item have different meanings to a client.
+
+Use the [HTTP response visualizer](/tools/api-response-visualizer) to compare 200 and 404. A list with zero rows can still be a successful read. For a missing item, compare the documented error contract with the actual status. Save a minimal response with sensitive fields removed. The visualizer uses illustrative data.
 
 ## Source guide
 

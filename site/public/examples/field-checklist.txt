@@ -1,0 +1,11 @@
+NOMAD PROGRAMMER / FIELD CHECKLIST
+[ ] Record branch and revision with git status -sb and git rev-parse HEAD.
+[ ] Fetch online and check incoming changes.
+[ ] Start with a clean tree and git switch -c travel/session.
+[ ] Install locked dependencies, prepare local fixtures and save docs.
+[ ] Disable Wi-Fi and run tests, build and cold launch.
+[ ] Weigh laptop, charger, adapters and backup drive.
+[ ] Save tickets and directions offline.
+[ ] Review git diff, stage selected files, inspect git diff --cached.
+[ ] Commit locally and record the next test.
+[ ] Fetch and review again before pushing.

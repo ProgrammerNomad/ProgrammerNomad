@@ -317,3 +317,57 @@
     font-size: 2rem;
   }
 }
+
+.graph {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  margin: auto;
+}
+.panel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.preview details {
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--atlas-line);
+}
+.preview summary {
+  cursor: pointer;
+  min-height: 2.2rem;
+  color: var(--lime);
+}
+.preview mark {
+  color: var(--canvas);
+  background: var(--lime);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trace {
+    stroke-dasharray: 1;
+    animation: draw 0.55s ease-out both;
+  }
+  .preview .track span {
+    animation: fill 0.42s ease-out;
+  }
+  .preview details[open] > div {
+    animation: arrive 0.25s ease-out;
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+.actions button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--canvas);
+}
+
+.range {
+  width: 100%;
+  display: block;
+}

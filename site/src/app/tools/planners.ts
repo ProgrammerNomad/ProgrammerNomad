@@ -169,6 +169,8 @@ export const planners: Record<string, Plan> = {
             money(Math.abs(budget - cost)) +
             (cost <= budget ? " remaining" : " over budget"),
           ...hints.filter((_, i) => !tests[i]),
+          "Packing check: laptop, charger, adapters, backup drive and cables.",
+          "Save tickets, maps and a local copy of the itinerary.",
           "",
           "Before departure",
           stackTasks[0],

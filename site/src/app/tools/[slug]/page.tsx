@@ -22,13 +22,41 @@ export default async function Tool(props: Props) {
   const t = await lookup(props),
     path = "/tools/" + t.slug;
   const guide = await getEntryBySlug("writing", t.guide);
+  if (!guide) throw Error("Missing published guide for " + t.slug);
   const groups = [
-["trip-lab","laptop-battery-calculator","packing-optimizer","travel-backpack-calculator","power-bank-calculator"],
-["trip-lab","motorcycle-fuel-range","motorcycle-trip-calculator","packing-optimizer"],
-["trip-lab","nomad-destination-comparator","internet-speed-calculator","workation-comparison","mobile-data-calculator"],
-["offline-development-simulator","offline-development-checklist","git-branch-visualizer","git-command-builder"],
-["api-response-visualizer","json-tree-explorer","json-formatter","regex-playground"],
-["sql-playground","sql-formatter","csv-validator","json-tree-explorer"],
+    [
+      "trip-lab",
+      "laptop-battery-calculator",
+      "packing-optimizer",
+      "travel-backpack-calculator",
+      "power-bank-calculator",
+    ],
+    [
+      "trip-lab",
+      "motorcycle-fuel-range",
+      "motorcycle-trip-calculator",
+      "packing-optimizer",
+    ],
+    [
+      "trip-lab",
+      "nomad-destination-comparator",
+      "internet-speed-calculator",
+      "workation-comparison",
+      "mobile-data-calculator",
+    ],
+    [
+      "offline-development-simulator",
+      "offline-development-checklist",
+      "git-branch-visualizer",
+      "git-command-builder",
+    ],
+    [
+      "api-response-visualizer",
+      "json-tree-explorer",
+      "json-formatter",
+      "regex-playground",
+    ],
+    ["sql-playground", "sql-formatter", "csv-validator", "json-tree-explorer"],
     [
       "trip-lab",
       "travel-budget-calculator",
@@ -94,7 +122,12 @@ export default async function Tool(props: Props) {
   const peers = groups.filter((g) => g.includes(t.slug)).flat();
   const related = tools
     .filter((x) => x.slug !== t.slug && peers.includes(x.slug))
-    .sort((a,b)=>Number(b.slug==="trip-lab")-Number(a.slug==="trip-lab") || Number(tools.indexOf(b)>=31)-Number(tools.indexOf(a)>=31)).slice(0, 5);
+    .sort(
+      (a, b) =>
+        Number(b.slug === "trip-lab") - Number(a.slug === "trip-lab") ||
+        Number(tools.indexOf(b) >= 31) - Number(tools.indexOf(a) >= 31),
+    )
+    .slice(0, 5);
   const extra: Record<string, string> = {
     "laptop-battery-calculator":
       "At 10 W a 50 Wh battery with 20% reserved gives 4 hours. At 20 W it gives 2 hours. If the observed time is shorter, measure the load during a build and check current full-charge capacity.",
@@ -167,6 +200,17 @@ export default async function Tool(props: Props) {
               </a>{" "}
               / <a href="/tools/CountryKit-LICENSE.txt">MIT license</a>
             </p>
+          )}
+          {t.slug === "trip-lab" && (
+            <>
+              <span>03 / Three days by motorcycle</span>
+              <p>
+                60 Wh at 15 W gives 3.2 hours a day after reserve. Three days at
+                600 MB use 1.8 GB. The example kit weighs 6 kg and spending
+                totals ₹8,400. All four resources fit. Complete the four
+                rehearsal steps separately to reach 8/8.
+              </p>
+            </>
           )}
           {extra[t.slug] && (
             <>

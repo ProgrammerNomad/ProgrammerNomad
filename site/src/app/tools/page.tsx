@@ -1,3 +1,4 @@
+import { paths } from "@/lib/paths";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { tools } from "@/lib/tools";
@@ -11,7 +12,9 @@ export const metadata = indexPageMetadata(
 export default function Tools() {
   return (
     <Container className={css.shell}>
-      <span className="atlas-meta">{tools.length} utilities / Runs locally</span>
+      <span className="atlas-meta">
+        {tools.length} utilities / Runs locally
+      </span>
       <h1>Developer & travel tools</h1>
       <p>
         Start with a working example. Change the inputs and see the result here
@@ -22,14 +25,26 @@ export default function Tools() {
         <h2>Can your setup handle the trip?</h2>
         <p>Check power, data, luggage and cost. Print a plan for the road.</p>
       </Link>
+      <nav
+        className="flex flex-wrap gap-4 my-6 text-sm text-lime underline"
+        aria-label="Learning paths"
+      >
+        {paths.map((p) => (
+          <Link key={p.slug} href={"/paths/" + p.slug}>
+            {p.title} ↗
+          </Link>
+        ))}
+      </nav>
       <nav className={css.actions} aria-label="Tool categories">
         <a href="#planning">Trip planning</a>
         <a href="#development">Development</a>
         <a href="#data">Data and time</a>
       </nav>
       {Object.entries({
-        planning: [0, 1, 5, 6, 8, 9, 10, 11, 12, 13, 18, 19, 29,32,38,39,40],
-        development: [2, 7, 14, 15, 17, 26, 27,31,33,34,35,36,37],
+        planning: [
+          0, 1, 5, 6, 8, 9, 10, 11, 12, 13, 18, 19, 29, 32, 38, 39, 40,
+        ],
+        development: [2, 7, 14, 15, 17, 26, 27, 31, 33, 34, 35, 36, 37],
         data: [3, 4, 16, 20, 21, 22, 23, 24, 25, 28],
       }).map(([group, ids]) => (
         <section key={group} id={group} style={{ scrollMarginTop: "6rem" }}>

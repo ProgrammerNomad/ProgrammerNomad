@@ -1,3 +1,4 @@
+import { paths } from "@/lib/paths";
 import { WritingCards } from "@/components/writing/WritingCards";
 import { WRITING_PAGE_SIZE } from "@/lib/utils";
 import {
@@ -52,6 +53,16 @@ export default async function WritingIndexPage() {
         <a href="/writing/feed.xml">RSS feed</a> ·{" "}
         <Link href="/tools">Open the toolkit ↗</Link>
       </p>
+      <nav
+        className="flex flex-wrap gap-4 my-6 text-sm text-lime underline"
+        aria-label="Learning paths"
+      >
+        {paths.map((p) => (
+          <Link key={p.slug} href={"/paths/" + p.slug}>
+            {p.title} ↗
+          </Link>
+        ))}
+      </nav>
       <nav className={styles.paths} aria-label="Choose a reading path">
         <div className={styles.intro}>
           <span className="atlas-meta">03.1 / Code exercises</span>

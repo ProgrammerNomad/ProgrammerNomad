@@ -7,6 +7,8 @@
   },
   "scripts": {
     "sync:repos": "node scripts/sync-public-repos.mjs",
+    "predev": "node scripts/sql-assets.cjs",
+    "prebuild": "node scripts/sql-assets.cjs",
     "dev": "node scripts/next-cli.cjs dev",
     "build": "node scripts/next-cli.cjs build",
     "start": "node scripts/next-cli.cjs start",

@@ -4,6 +4,27 @@ export const projectDiagrams: Record<
   string,
   { label: string; detail: string }[]
 > = {
+  "json-auto-formatter": [
+    { label: "Input", detail: "Try an object containing an empty array." },
+    { label: "Format", detail: "Keep braces inside strings unchanged." },
+    {
+      label: "Verify",
+      detail: "Parse again and compare keys and value types.",
+    },
+  ],
+  "database-api-for-laravel": [
+    { label: "Route", detail: "Find a read endpoint in the project routes." },
+    { label: "Fixture", detail: "Use a disposable record, then an absent ID." },
+    { label: "Response", detail: "Compare HTTP status and the JSON shape." },
+  ],
+  "date-and-time-range-picker": [
+    { label: "Start", detail: "Choose 23:45 on day one." },
+    { label: "End", detail: "Choose 00:15 on day two." },
+    {
+      label: "Check",
+      detail: "The elapsed time is 30 minutes at a fixed offset.",
+    },
+  ],
   countrykit: [
     { label: "ISO record", detail: "Use CA as the saved country key." },
     { label: "Prefix index", detail: "Look up +1 and retain both CA and US." },

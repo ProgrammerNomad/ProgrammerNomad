@@ -32,7 +32,20 @@ export async function generateMetadata({
     title: video.title,
     description: video.description.slice(0, 160),
     alternates: { canonical: `/videos/${videoId}` },
+    twitter: {
+      card: "summary_large_image",
+      title: video.title,
+      description: video.description.slice(0, 160),
+      images: [video.thumbnailUrl],
+    },
     openGraph: {
+      type: "video.other",
+      videos: [
+        {
+          url: "https://www.youtube-nocookie.com/embed/" + video.id,
+          type: "text/html",
+        },
+      ],
       title: video.title,
       description: video.description.slice(0, 160),
       url: `/videos/${videoId}`,
@@ -73,16 +86,16 @@ export default async function VideoDetailPage({
       <h1 className="mt-4 font-display text-3xl font-semibold md:text-5xl">
         {video.title}
       </h1>
-      <div className="mt-10">
+      <figure className="mt-10">
         <VideoPlayer
           id={video.id}
           title={video.title}
           poster={video.thumbnailUrl}
         />
-        <p className="atlas-meta mt-3">
+        <figcaption className="atlas-meta mt-3">
           Click to load YouTube · playback connects to YouTube
-        </p>
-      </div>
+        </figcaption>
+      </figure>
       {video.description ? (
         <div className="prose prose-invert mt-10 max-w-prose whitespace-pre-wrap text-paper/80">
           {video.description}

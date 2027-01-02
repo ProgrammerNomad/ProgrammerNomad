@@ -37,3 +37,35 @@ it("sends fixed event labels only and counts a passing lab once", async () => {
     vi.unstubAllGlobals();
   }
 });
+
+it("counts readiness once only when all eight checks pass", async () => {
+  const send = vi.fn();
+  vi.stubGlobal("plausible", send);
+  const view = render(
+    <>
+      <InteractionEvents />
+      <section data-tool="trip-lab">
+        <fieldset data-ready="false">
+          <input type="checkbox" />
+          <input type="number" />
+        </fieldset>
+      </section>
+    </>,
+  );
+  try {
+    fireEvent.click(view.getByRole("checkbox"));
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(send).not.toHaveBeenCalledWith("Checklist Complete");
+    expect(send).not.toHaveBeenCalledWith("Trip Lab Ready");
+    view.getByRole("group").setAttribute("data-ready", "true");
+    for (const value of ["50", "60"])
+      fireEvent.change(view.getByRole("spinbutton"), { target: { value } });
+    await waitFor(() => expect(send).toHaveBeenCalledWith("Trip Lab Ready"));
+    expect(
+      send.mock.calls.filter(([label]) => label === "Trip Lab Ready"),
+    ).toHaveLength(1);
+  } finally {
+    view.unmount();
+    vi.unstubAllGlobals();
+  }
+});

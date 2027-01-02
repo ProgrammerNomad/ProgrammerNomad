@@ -10,9 +10,28 @@ export function InteractionEvents() {
     function record(e: Event) {
       if (!(e.target instanceof Element)) return;
       const a = e.target.closest("a");
-      if (e.type === "click" && e.target.closest("[data-export]"))
+      if (e.type === "click" && e.target.closest("[data-share-scenario]"))
+        send("Trip Link Requested");
+      if (e.type === "click" && e.target.closest("[data-print-plan]"))
+        send("Trip Print Requested");
+      if (
+        e.type === "click" &&
+        a?.pathname.startsWith("/tools/") &&
+        /^\/(writing|field-notes|paths)\//.test(location.pathname)
+      )
+        send("Guide to Tool");
+      if (
+        e.type === "click" &&
+        e.target.closest("[data-export]") &&
+        !e.target.closest("[data-tool]")?.querySelector("[data-invalid=true]")
+      ) {
         send("Tool Export");
-      else if (e.type === "click" && a?.hasAttribute("download"))
+        if (e.target.closest('[data-tool="trip-lab"]'))
+          send("Trip Plan Export");
+      } else if (
+        e.type === "click" &&
+        (a?.hasAttribute("download") || a?.pathname.startsWith("/examples/"))
+      )
         send("Checklist Download");
       else if (e.type === "click" && a?.hostname === "github.com")
         send("Repository Click");
@@ -35,10 +54,24 @@ export function InteractionEvents() {
             send("Lab Steps Passed");
           }
         });
-      } else if (e.type === "change" && e.target.closest("[data-tool]")) {
+      } else if (
+        (e.type === "change" ||
+          (e.type === "click" &&
+            e.target.closest("button") &&
+            !e.target.closest("[data-export]"))) &&
+        e.target.closest("[data-tool]")
+      ) {
         send("Tool Interaction");
         const checks = e.target.closest("[data-tool]")!;
-        if (
+        if (checks.getAttribute("data-tool") === "trip-lab") {
+          requestAnimationFrame(() => {
+            const plan = checks.querySelector('[data-ready="true"]');
+            if (plan && !completed.has(plan)) {
+              completed.add(plan);
+              send("Trip Lab Ready");
+            }
+          });
+        } else if (
           e.target.matches('input[type="checkbox"]') &&
           !checks.querySelector('input[type="checkbox"]:not(:checked)')
         )

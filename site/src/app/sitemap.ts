@@ -1,3 +1,4 @@
+import { paths } from "@/lib/paths";
 import { tools } from "@/lib/tools";
 import { totalPages, WRITING_PAGE_SIZE } from "@/lib/utils";
 import type { MetadataRoute } from "next";
@@ -15,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = [
     "",
     "/tools",
+    ...paths.map((p) => "/paths/" + p.slug),
     ...tools.map((t) => "/tools/" + t.slug),
     "/work",
     "/writing",

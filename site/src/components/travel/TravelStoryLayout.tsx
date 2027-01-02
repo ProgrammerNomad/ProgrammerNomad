@@ -92,13 +92,24 @@ export function TravelStoryLayout({
               {recordedFact(entry.route) ?? "Route notes not yet recorded."}
             </dd>
           </div>
-          <div>
-            <dt>Budget from this journal</dt>
-            <dd>
-              {recordedFact(entry.estimatedCost) ??
-                "Trip costs not yet recorded."}
-            </dd>
-          </div>
+          {recordedFact(entry.estimatedCost) ? (
+            <div>
+              <dt>Budget from this journal</dt>
+              <dd>{entry.estimatedCost}</dd>
+            </div>
+          ) : (
+            <div>
+              <dt>Plan your costs</dt>
+              <dd>
+                <Link
+                  className="text-lime underline"
+                  href="/tools/travel-budget-calculator"
+                >
+                  Estimate your own budget ↗
+                </Link>
+              </dd>
+            </div>
+          )}
           <div>
             <dt>Season noted</dt>
             <dd>
