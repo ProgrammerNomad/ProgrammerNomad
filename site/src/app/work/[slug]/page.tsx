@@ -1,3 +1,4 @@
+import { ProjectCheck } from "@/components/work/ProjectCheck";
 import { siteUrl } from "@/lib/env";
 import repos from "../../../../content/github-repos.json";
 import Link from "next/link";
@@ -156,6 +157,7 @@ export default async function WorkDetailPage({
           <CapabilityDiagram nodes={projectDiagrams[slug]} />
         )
       )}
+      <ProjectCheck slug={slug} />
       <div className="article-columns mt-16">
         <aside>
           <TableOfContents items={extractTocFromMdx(entry.body)} />

@@ -49,7 +49,10 @@ export function indexPageMetadata(
   description: string,
   path: string,
 ): Metadata {
-  const image = path.startsWith("/tools/") ? "/share" + path : DEFAULT_OG_IMAGE;
+  const image =
+    path.startsWith("/tools/") || path.startsWith("/paths/")
+      ? "/share" + path
+      : DEFAULT_OG_IMAGE;
   const canonical = path.startsWith("/") ? path : `/${path}`;
   return {
     title,

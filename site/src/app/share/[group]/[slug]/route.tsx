@@ -1,3 +1,4 @@
+import { paths } from "@/lib/paths";
 import { ImageResponse } from "next/og";
 import { getAllEntries } from "@/lib/content/loader";
 import { tools } from "@/lib/tools";
@@ -19,7 +20,11 @@ export async function GET(
       : undefined;
   const title =
     entry?.title ??
-    (group === "tools" ? tools.find((t) => t.slug === slug)?.title : undefined);
+    (group === "paths"
+      ? paths.find((p) => p.slug === slug)?.title
+      : group === "tools"
+        ? tools.find((t) => t.slug === slug)?.title
+        : undefined);
   if (!title) return new Response(null, { status: 404 });
   return new ImageResponse(
     <div
@@ -43,7 +48,8 @@ export async function GET(
           letterSpacing: 4,
         }}
       >
-        NOMAD PROGRAMMER / {entry ? "PROJECTS" : "TOOLS"}
+        NOMAD PROGRAMMER /{" "}
+        {entry ? "PROJECTS" : group === "paths" ? "LEARNING PATH" : "TOOLS"}
       </div>
       <div
         style={{

@@ -25,6 +25,14 @@ export const projectDiagrams: Record<
       detail: "The elapsed time is 30 minutes at a fixed offset.",
     },
   ],
+  gitsyncwp: [
+    {
+      label: "Sample post",
+      detail: "Record a disposable post and attachment.",
+    },
+    { label: "Snapshot", detail: "Compare database and media revisions." },
+    { label: "Restore", detail: "Open the restored post and image together." },
+  ],
   countrykit: [
     { label: "ISO record", detail: "Use CA as the saved country key." },
     { label: "Prefix index", detail: "Look up +1 and retain both CA and US." },

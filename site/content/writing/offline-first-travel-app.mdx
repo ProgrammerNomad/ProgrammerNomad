@@ -3,7 +3,7 @@ title: "Build an Offline-First Travel App: Save, Retry and Sync Once"
 slug: "offline-first-travel-app"
 summary: "Use IndexedDB to save a trip note and an outbox item together, then simulate a lost receipt without duplicating the server record."
 date: "2027-01-01"
-updatedAt: "2027-01-01"
+updatedAt: "2027-01-02"
 published: true
 featured: false
 tags: ["JavaScript","Mobile","Databases"]
@@ -14,6 +14,9 @@ ogImage: "/images/writing/offline-first-travel-app.jpg"
 You tap Save at a viewpoint. Later, the phone connects long enough to send the note but loses the connection before the confirmation arrives. Your app now has two plausible stories. The server might have saved the caption, or it might never have received it.
 
 A reliable retry needs a stable identifier. Create that identifier on the device, save the note and a pending operation together, then retry the same operation until the server acknowledges it.
+
+[Open the JSON diff checker](/tools/json-diff). Change a distance from 45 to "45" to reveal a type change.
+
 
 ## Lose a receipt deliberately
 

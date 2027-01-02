@@ -3,7 +3,7 @@ title: "Data Engineering on the Road: Import CSV Into SQLite"
 slug: "csv-sqlite-travel-data"
 summary: "Turn a messy trip log into a repeatable Python import with duplicate detection, rejected rows and a verified distance total."
 date: "2027-01-01"
-updatedAt: "2027-01-01"
+updatedAt: "2027-01-02"
 published: true
 featured: false
 tags: ["Python","Databases","Data Engineering"]
@@ -14,6 +14,9 @@ ogImage: "/images/writing/csv-sqlite-travel-data.jpg"
 A travel log arrives twice. One row contains a question mark where the distance should be. The spreadsheet total looks plausible, but you cannot tell whether a ride was counted twice. This is a useful first data engineering project because the correct answer is small enough to verify by hand.
 
 The source format here has two columns. The first is a stable leg ID. The second is a nonnegative distance in whole kilometres. Two different IDs may have the same distance. Keep the first valid occurrence of an ID and flag later repeats for review.
+
+[Open the JSON to CSV converter](/tools/json-to-csv). Add a second record with a new key. Missing fields become empty cells.
+
 
 ## Clean four rows by hand
 

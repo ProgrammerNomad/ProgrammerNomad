@@ -14,6 +14,13 @@ export async function getSearchIndex(): Promise<SearchRecord[]> {
     getTravelDestinations(),
   ]);
   return [
+    {
+      title: "Offline development research",
+      kind: "Pages",
+      href: "/research",
+      summary: "Compression results and field test protocols",
+      tags: ["Research"],
+    },
     ...paths.map((p) => ({
       title: p.title,
       href: "/paths/" + p.slug,

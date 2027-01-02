@@ -6,7 +6,7 @@ import { indexPageMetadata } from "@/lib/seo/metadata";
 import css from "./tools.module.css";
 export const metadata = indexPageMetadata(
   "Free developer and travel tools",
-  "Plan laptop power, convert meeting times, format JSON and find railway stations with 41 browser tools for developers on the road.",
+  "Plan laptop power, convert meeting times, format JSON and find railway stations with 61 browser tools for developers on the road.",
   "/tools",
 );
 export default function Tools() {
@@ -29,6 +29,7 @@ export default function Tools() {
         className="flex flex-wrap gap-4 my-6 text-sm text-lime underline"
         aria-label="Learning paths"
       >
+        <Link href="/research">Research and data ↗</Link>
         {paths.map((p) => (
           <Link key={p.slug} href={"/paths/" + p.slug}>
             {p.title} ↗
@@ -42,10 +43,14 @@ export default function Tools() {
       </nav>
       {Object.entries({
         planning: [
-          0, 1, 5, 6, 8, 9, 10, 11, 12, 13, 18, 19, 29, 32, 38, 39, 40,
+          0, 1, 5, 6, 8, 9, 10, 11, 12, 13, 18, 19, 29, 32, 38, 39, 40, 51, 52,
+          53, 54, 55, 56, 57, 58, 59, 60,
         ],
-        development: [2, 7, 14, 15, 17, 26, 27, 31, 33, 34, 35, 36, 37],
-        data: [3, 4, 16, 20, 21, 22, 23, 24, 25, 28],
+        development: [
+          2, 7, 14, 15, 17, 26, 27, 31, 33, 34, 35, 36, 37, 45, 46, 47, 48, 49,
+          50,
+        ],
+        data: [3, 4, 16, 20, 21, 22, 23, 24, 25, 28, 41, 42, 43, 44],
       }).map(([group, ids]) => (
         <section key={group} id={group} style={{ scrollMarginTop: "6rem" }}>
           <h2>

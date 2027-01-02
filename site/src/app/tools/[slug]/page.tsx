@@ -1,3 +1,4 @@
+import { extraTools } from "@/lib/extra-tools";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -24,6 +25,11 @@ export default async function Tool(props: Props) {
   const guide = await getEntryBySlug("writing", t.guide);
   if (!guide) throw Error("Missing published guide for " + t.slug);
   const groups = [
+    ...extraTools.map((x, i) => [
+      x.slug,
+      x.peer,
+      i >= 10 ? "trip-lab" : i < 4 ? "json-formatter" : "git-command-builder",
+    ]),
     [
       "trip-lab",
       "laptop-battery-calculator",

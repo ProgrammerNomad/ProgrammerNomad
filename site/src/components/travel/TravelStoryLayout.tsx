@@ -1,3 +1,4 @@
+import { FieldPlan } from "./FieldPlan";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -134,6 +135,7 @@ export function TravelStoryLayout({
           </aside>
           <div data-reading-body className="min-w-0">
             <RecordedItinerary route={entry.route} />
+            <FieldPlan slug={entry.slug} place={geo?.label ?? entry.title} />
             <Prose>{children}</Prose>
           </div>
         </div>

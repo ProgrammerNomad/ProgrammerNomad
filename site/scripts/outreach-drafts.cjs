@@ -31,6 +31,11 @@ for (const video of list) {
 }
 lines.push("", "## GitHub README suggestions");
 for (const [slug, label, href] of [
+  ["fynos", "Walk through the boot exercise", "/work/fynos"],
+  ["gitsyncwp", "Practice resolving a Git conflict", "/tools/merge-conflict"],
+  ["nomad-alarm", "Compare local times before a call", "/tools/world-meeting"],
+  ["laracorekit", "Explore joins with a sample dataset", "/tools/sql-joins"],
+  ["dashpix", "Try a responsive grid", "/tools/css-grid-playground"],
   [
     "json-auto-formatter",
     "Inspect nested fields in a JSON tree",

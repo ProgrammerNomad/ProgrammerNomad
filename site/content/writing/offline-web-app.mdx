@@ -3,6 +3,7 @@ title: "Web Development Without Wi-Fi: Run a Local App and API"
 slug: "offline-web-app"
 summary: "Build a small Node app with a local API, test a cold browser reload and find the external requests that can stop a backpacking work session."
 date: "2027-01-01"
+updatedAt: "2027-01-02"
 published: true
 featured: false
 tags: ["JavaScript","Developer Tools","Travel"]
@@ -13,6 +14,9 @@ ogImage: "/images/writing/offline-web-app.jpg"
 You saved the repository before leaving. The home page opens in the train, but the trip list is blank. The last browser tab still has yesterday's CSS and the editor has all the source files. What is missing is the response from the staging API.
 
 For a traveling web developer, the most revealing test is a fresh browser window with the internet disconnected and the local server running. Start with a known response so you can tell a blank page from a genuinely empty trip.
+
+[Open the HTTP status code explorer](/tools/http-status). Compare a 304 response with a 404 and decide whether to reuse a stored body.
+
 
 ## Try the three failure states
 

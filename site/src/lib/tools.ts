@@ -1,3 +1,4 @@
+import { extraTools } from "./extra-tools";
 export const tools = [
   {
     slug: "laptop-battery-calculator",
@@ -450,4 +451,5 @@ export const tools = [
     method:
       "Costs score relative to the cheaper stay. Speed and hours score relative to the higher reading. Equal inputs tie. Starting figures are fictional.",
   },
+  ...extraTools,
 ];

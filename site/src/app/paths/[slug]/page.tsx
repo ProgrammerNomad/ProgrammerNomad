@@ -1,3 +1,4 @@
+import Progress from "../Progress";
 import { paths } from "@/lib/paths";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -56,6 +57,7 @@ export default async function Route(props: Props) {
           </li>
         ))}
       </ol>
+      <Progress key={p.slug} slug={p.slug} steps={p.steps} />
       <nav className={css.actions} aria-label="More learning paths">
         {paths
           .filter((x) => x !== p)

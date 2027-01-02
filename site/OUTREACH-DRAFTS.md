@@ -146,6 +146,26 @@ Watch this film and explore the travel archive https://www.nomadprogrammer.in/vi
 
 ## GitHub README suggestions
 
+### https://github.com/ProgrammerNomad/FynOS
+
+[Walk through the boot exercise](https://www.nomadprogrammer.in/work/fynos)
+
+### https://github.com/ProgrammerNomad/GitSyncWP
+
+[Practice resolving a Git conflict](https://www.nomadprogrammer.in/tools/merge-conflict)
+
+### https://github.com/ProgrammerNomad/Nomad-Alarm
+
+[Compare local times before a call](https://www.nomadprogrammer.in/tools/world-meeting)
+
+### https://github.com/ProgrammerNomad/LaraCoreKit
+
+[Explore joins with a sample dataset](https://www.nomadprogrammer.in/tools/sql-joins)
+
+### https://github.com/ProgrammerNomad/DashPiX
+
+[Try a responsive grid](https://www.nomadprogrammer.in/tools/css-grid-playground)
+
 ### https://github.com/ProgrammerNomad/JSON-Auto-Formatter
 
 [Inspect nested fields in a JSON tree](https://www.nomadprogrammer.in/tools/json-tree-explorer)

@@ -1,0 +1,36 @@
+{
+  "node": "v24.22.1",
+  "zlib": "1.3.2.1-motley-285e94b",
+  "data": [
+    {
+      "file": "commute.zip",
+      "bytes": 948,
+      "gzip": 839
+    },
+    {
+      "file": "leg.zip",
+      "bytes": 558,
+      "gzip": 490
+    },
+    {
+      "file": "local-server.zip",
+      "bytes": 590,
+      "gzip": 459
+    },
+    {
+      "file": "recover.zip",
+      "bytes": 1180,
+      "gzip": 1089
+    },
+    {
+      "file": "trip-log.zip",
+      "bytes": 1085,
+      "gzip": 917
+    },
+    {
+      "file": "trip-notebook.zip",
+      "bytes": 1188,
+      "gzip": 1166
+    }
+  ]
+}

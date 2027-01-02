@@ -3,7 +3,7 @@ title: "SQLite Backup and Recovery: Restore a Travel Journal Safely"
 slug: "sqlite-backup-recovery"
 summary: "Make a consistent SQLite snapshot, simulate a deleted caption in a disposable database and verify the restored file before switching."
 date: "2027-01-01"
-updatedAt: "2027-01-01"
+updatedAt: "2027-01-02"
 published: true
 featured: false
 tags: ["Databases","Python"]
@@ -16,6 +16,9 @@ A photo journal opens normally after an import. The thumbnails are still there. 
 Use two caption records to practise a recovery from start to finish. You will create a snapshot, remove one row from a disposable live file and restore into a third file. Keep the original database untouched when adapting the process to real data.
 
 [Download the Python recovery scripts for a disposable SQLite journal (ZIP)](/examples/recover.zip). Extract into a new folder and follow README.txt.
+
+[Open the SQL JOIN visualizer](/tools/sql-joins). Change the booking key to 2. Compare an unmatched city with a repeated booking.
+
 
 ## Follow the three files
 

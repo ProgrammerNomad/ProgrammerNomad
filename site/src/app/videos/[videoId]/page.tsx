@@ -1,3 +1,4 @@
+import { FilmEvidence } from "@/components/video/FilmEvidence";
 import { notFound } from "next/navigation";
 import { FilmNotes } from "@/components/content/FilmNotes";
 import Link from "next/link";
@@ -110,6 +111,7 @@ export default async function VideoDetailPage({
         Watch on YouTube →
       </Link>
       <FilmNotes id={videoId} />
+      <FilmEvidence id={videoId} />
       {stories.length > 0 && (
         <section className="mt-12">
           <h2 className="font-display text-2xl">Field notes from this film</h2>

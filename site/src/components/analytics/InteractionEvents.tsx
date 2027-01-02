@@ -2,14 +2,46 @@
 import { useEffect } from "react";
 export function InteractionEvents() {
   useEffect(() => {
-    const send = (event: string) =>
-      (window as Window & { plausible?: (event: string) => void }).plausible?.(
-        event,
-      );
+    type Tracker = ((name: string) => void) & { q?: string[][] };
+    const analytics = window as Window & { plausible?: Tracker };
+    // Queue early events until the configured analytics script has loaded.
+    const queue: Tracker = (...args) => {
+      if ((queue.q?.length ?? 0) < 50) (queue.q ??= []).push(args);
+    };
+    analytics.plausible ??= queue;
+    const send = (event: string) => analytics.plausible?.(event);
+    if (
+      /^(chatgpt\.com|www\.perplexity\.ai|perplexity\.ai|gemini\.google\.com|claude\.ai)$/.test(
+        document.referrer ? new URL(document.referrer).hostname : "",
+      )
+    )
+      send("AI Referral");
     const completed = new WeakSet<Element>();
     function record(e: Event) {
       if (!(e.target instanceof Element)) return;
       const a = e.target.closest("a");
+      if (e.type === "change" && e.target.closest("[data-learning]")) {
+        const panel = e.target.closest("[data-learning]")!;
+        send("Learning Step");
+        if (
+          !panel.querySelector("input:not(:checked)") &&
+          !completed.has(panel)
+        ) {
+          completed.add(panel);
+          send("Learning Path Complete");
+        }
+      }
+      if (
+        e.type === "click" &&
+        a?.pathname.startsWith("/tools/") &&
+        a.closest("[data-tool]") == null
+      )
+        send("Tool Open Requested");
+      if (
+        e.type === "click" &&
+        e.target.closest(".video-player button[aria-label]")
+      )
+        send("Film Play Requested");
       if (e.type === "click" && e.target.closest("[data-share-scenario]"))
         send("Trip Link Requested");
       if (e.type === "click" && e.target.closest("[data-print-plan]"))

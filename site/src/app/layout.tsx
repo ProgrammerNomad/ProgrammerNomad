@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+
 import { Inter, JetBrains_Mono, Syne } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -34,6 +34,9 @@ const body = Inter({
 });
 
 const mono = JetBrains_Mono({
+  // Keep metadata and tag widths stable while the web font loads.
+  adjustFontFallback: false,
+  fallback: ["Courier New", "monospace"],
   subsets: ["latin"],
   variable: "--font-mono",
 });
@@ -48,12 +51,15 @@ export default async function RootLayout({
   const searchRecords = await getSearchIndex();
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          id="theme-bootstrap"
+          dangerouslySetInnerHTML={{ __html: themeBootstrap }}
+        />
+      </head>
       <body
         className={`${display.variable} ${body.variable} ${mono.variable} min-h-screen bg-canvas text-paper antialiased`}
       >
-        <Script id="theme-bootstrap" strategy="beforeInteractive">
-          {themeBootstrap}
-        </Script>
         <ExpeditionIntro />
         <BackgroundAmbient />
         <div className="relative z-10">

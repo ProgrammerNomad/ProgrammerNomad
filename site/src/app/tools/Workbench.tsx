@@ -495,10 +495,16 @@ function Panel({ slug, initial }: { slug: string; initial?: string[] }) {
     </>
   );
 }
+const Lab = dynamic(() => import("./Lab"));
 const Studio = dynamic(() => import("./Studio"));
 const Planner = dynamic(() => import("./Planner"));
 const Utilities = dynamic(() => import("./Utilities"));
 const formats: Record<string, string> = {
+  "json-to-csv": "table.csv",
+  "markdown-table": "table.md",
+  "css-grid-playground": "grid.css",
+  "flexbox-playground": "flex.css",
+  "battery-benchmark": "runs.csv",
   "json-tree-explorer": "tree.json",
   "sql-playground": "rows.tsv",
   "csv-to-json": "output.json",
@@ -547,20 +553,22 @@ export default function Workbench({ slug }: { slug: string }) {
   }
   const index = tools.findIndex((t) => t.slug === slug);
   const Body =
-    index >= 31
-      ? Studio
-      : index < 10
-        ? Panel
-        : [
-              "csv-to-json",
-              "csv-validator",
-              "json-to-typescript",
-              "npm-dependency-analyzer",
-              "markdown-preview",
-              "sql-formatter",
-            ].includes(slug)
-          ? Utilities
-          : Planner;
+    index >= 41
+      ? Lab
+      : index >= 31
+        ? Studio
+        : index < 10
+          ? Panel
+          : [
+                "csv-to-json",
+                "csv-validator",
+                "json-to-typescript",
+                "npm-dependency-analyzer",
+                "markdown-preview",
+                "sql-formatter",
+              ].includes(slug)
+            ? Utilities
+            : Planner;
   async function exportResult(copy: boolean) {
     const root = panel.current!;
     const result =

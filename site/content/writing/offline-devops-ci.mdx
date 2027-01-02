@@ -3,7 +3,7 @@ title: "DevOps Without Wi-Fi: Rehearse a CI Pipeline Locally"
 slug: "offline-devops-ci"
 summary: "Reproduce a failing Node test, stop a bad build and compare your local result with a remote runner after reconnecting."
 date: "2027-01-01"
-updatedAt: "2027-01-01"
+updatedAt: "2027-01-02"
 published: true
 featured: false
 tags: ["DevOps","JavaScript","Developer Tools"]
@@ -14,6 +14,9 @@ ogImage: "/images/writing/offline-devops-ci.jpg"
 You have a two-hour train ride and a pull request with a red check. The last remote log says the overnight journey took minus 1,416 minutes. You can fix that bug without reaching the CI service if you can reproduce the exact test on your laptop.
 
 The trick is to separate the parts of the pipeline you control from the ones that need the remote environment. In this exercise the laptop tests the arithmetic and builds a small report. Only the remote runner can confirm what happened on the submitted revision.
+
+[Open the Cron schedule visualizer](/tools/cron-visualizer). Use 30 8 * * 1-5 for weekday mornings. The weekend remains empty.
+
 
 ## Walk the failure through the pipeline
 

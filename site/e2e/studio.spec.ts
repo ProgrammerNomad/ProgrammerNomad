@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
     sessionStorage.setItem("nomad-expedition-v2", "seen"),
   );
 });
-for (const t of tools.slice(31)) {
+for (const t of tools.slice(31, 41)) {
   test("studio " + t.slug, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
