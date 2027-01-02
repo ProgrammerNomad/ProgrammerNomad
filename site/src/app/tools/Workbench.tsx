@@ -495,6 +495,7 @@ function Panel({ slug, initial }: { slug: string; initial?: string[] }) {
     </>
   );
 }
+const Studio = dynamic(()=>import("./Studio"));
 const Planner = dynamic(() => import("./Planner"));
 const Utilities = dynamic(() => import("./Utilities"));
 const formats: Record<string, string> = {
@@ -544,7 +545,7 @@ export default function Workbench({ slug }: { slug: string }) {
   }
   const index = tools.findIndex((t) => t.slug === slug);
   const Body =
-    index < 10
+    index >= 31 ? Studio : index < 10
       ? Panel
       : [
             "csv-to-json",

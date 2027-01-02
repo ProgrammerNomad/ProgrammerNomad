@@ -5,13 +5,13 @@ import { indexPageMetadata } from "@/lib/seo/metadata";
 import css from "./tools.module.css";
 export const metadata = indexPageMetadata(
   "Free developer and travel tools",
-  "Plan laptop power, convert meeting times, format JSON and find railway stations with 31 browser tools for developers on the road.",
+  "Plan laptop power, convert meeting times, format JSON and find railway stations with 41 browser tools for developers on the road.",
   "/tools",
 );
 export default function Tools() {
   return (
     <Container className={css.shell}>
-      <span className="atlas-meta">31 utilities / Runs locally</span>
+      <span className="atlas-meta">{tools.length} utilities / Runs locally</span>
       <h1>Developer & travel tools</h1>
       <p>
         Start with a working example. Change the inputs and see the result here
@@ -28,8 +28,8 @@ export default function Tools() {
         <a href="#data">Data and time</a>
       </nav>
       {Object.entries({
-        planning: [0, 1, 5, 6, 8, 9, 10, 11, 12, 13, 18, 19, 29],
-        development: [2, 7, 14, 15, 17, 26, 27],
+        planning: [0, 1, 5, 6, 8, 9, 10, 11, 12, 13, 18, 19, 29,32,38,39,40],
+        development: [2, 7, 14, 15, 17, 26, 27,31,33,34,35,36,37],
         data: [3, 4, 16, 20, 21, 22, 23, 24, 25, 28],
       }).map(([group, ids]) => (
         <section key={group} id={group} style={{ scrollMarginTop: "6rem" }}>

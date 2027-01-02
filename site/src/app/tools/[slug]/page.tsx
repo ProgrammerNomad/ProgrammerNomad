@@ -23,6 +23,12 @@ export default async function Tool(props: Props) {
     path = "/tools/" + t.slug;
   const guide = await getEntryBySlug("writing", t.guide);
   const groups = [
+["trip-lab","laptop-battery-calculator","packing-optimizer","travel-backpack-calculator","power-bank-calculator"],
+["trip-lab","motorcycle-fuel-range","motorcycle-trip-calculator","packing-optimizer"],
+["trip-lab","nomad-destination-comparator","internet-speed-calculator","workation-comparison","mobile-data-calculator"],
+["offline-development-simulator","offline-development-checklist","git-branch-visualizer","git-command-builder"],
+["api-response-visualizer","json-tree-explorer","json-formatter","regex-playground"],
+["sql-playground","sql-formatter","csv-validator","json-tree-explorer"],
     [
       "trip-lab",
       "travel-budget-calculator",
@@ -88,7 +94,7 @@ export default async function Tool(props: Props) {
   const peers = groups.filter((g) => g.includes(t.slug)).flat();
   const related = tools
     .filter((x) => x.slug !== t.slug && peers.includes(x.slug))
-    .slice(0, 3);
+    .sort((a,b)=>Number(b.slug==="trip-lab")-Number(a.slug==="trip-lab") || Number(tools.indexOf(b)>=31)-Number(tools.indexOf(a)>=31)).slice(0, 5);
   const extra: Record<string, string> = {
     "laptop-battery-calculator":
       "At 10 W a 50 Wh battery with 20% reserved gives 4 hours. At 20 W it gives 2 hours. If the observed time is shorter, measure the load during a build and check current full-charge capacity.",

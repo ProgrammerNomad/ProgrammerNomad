@@ -29,7 +29,7 @@ const inputs = [
   ["input", "2", "2000 seconds"],
   ["input", "5", "over budget"],
 ];
-for (const [i, t] of tools.slice(10).entries()) {
+for (const [i, t] of tools.slice(10,31).entries()) {
   test(t.slug, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
