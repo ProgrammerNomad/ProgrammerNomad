@@ -10,7 +10,9 @@ export function InteractionEvents() {
     function record(e: Event) {
       if (!(e.target instanceof Element)) return;
       const a = e.target.closest("a");
-      if (e.type === "click" && a?.hasAttribute("download"))
+      if (e.type === "click" && e.target.closest("[data-export]"))
+        send("Tool Export");
+      else if (e.type === "click" && a?.hasAttribute("download"))
         send("Checklist Download");
       else if (e.type === "click" && a?.hostname === "github.com")
         send("Repository Click");
@@ -37,7 +39,7 @@ export function InteractionEvents() {
         send("Tool Interaction");
         const checks = e.target.closest("[data-tool]")!;
         if (
-          checks.querySelector('input[type="checkbox"]') &&
+          e.target.matches('input[type="checkbox"]') &&
           !checks.querySelector('input[type="checkbox"]:not(:checked)')
         )
           send("Checklist Complete");

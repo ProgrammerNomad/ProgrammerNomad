@@ -3,6 +3,7 @@ title: "Can npm ci Work Offline? Test It Before You Travel"
 slug: "npm-ci-before-travel"
 summary: "Reproduce ENOTCACHED in a disposable project, recover with a warm cache and check whether your real app can build away from Wi-Fi."
 date: "2027-01-01"
+updatedAt: "2027-01-01"
 published: true
 featured: false
 tags: ["Developer Tools","JavaScript"]
@@ -76,3 +77,8 @@ If the test works but the build fails, leave a concrete note such as “Run the 
 Once the packages are present, [start a local web app with a fixture API and test a disconnected reload](/writing/offline-web-app).
 
 <AuthorBio />
+
+## Try it with your own inputs
+
+- [Offline npm dependency analyzer](/tools/npm-dependency-analyzer) / inspect a package-lock.json for direct dependencies, nested installations and packages with install scripts.
+- [Internet download time calculator](/tools/download-time-calculator) / estimate how long a dependency cache, SDK or offline map download will take on a limited connection.

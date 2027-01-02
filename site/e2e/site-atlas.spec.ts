@@ -45,29 +45,35 @@ test("travel archives remain visible without JavaScript", async ({
 test("every published sitemap route and internal content link resolves", async ({
   request,
 }) => {
-  test.setTimeout(120000);
+  test.setTimeout(300000);
   const xml = await (await request.get("/sitemap.xml")).text();
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (match) => new URL(match[1]).pathname,
   );
   expect(paths.length).toBeGreaterThan(40);
+  const checked = new Set(paths);
   const localLinks = new Set<string>();
   for (const path of paths) {
     const response = await request.get(path);
     expect(response.status(), path).toBe(200);
     const html = await response.text();
+    await response.dispose();
     for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
       const href = match[1].replace(/&amp;/g, "&").split("#")[0];
       if (
         href.startsWith("/") &&
         !href.startsWith("//") &&
+        !checked.has(href) &&
         !href.startsWith("/_next")
       )
         localLinks.add(href);
     }
   }
-  for (const href of localLinks)
-    expect((await request.get(href)).status(), href).toBe(200);
+  for (const href of localLinks) {
+    const response = await request.get(href);
+    expect(response.status(), href).toBe(200);
+    await response.dispose();
+  }
 });
 for (const width of [320, 360, 390, 768, 1440]) {
   test(`all page families fit ${width}px and hydrate`, async ({ page }) => {

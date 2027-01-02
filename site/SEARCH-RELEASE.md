@@ -14,7 +14,7 @@ Ten project pages have a source revision and a specific exercise. Test these aga
 
 ## M5 through M8. Reproduce locally
 
-From site run npm run validate:content, npm test, npm run build and npm run start. In a second terminal run npx --no-install playwright test. The optional historic comparison requires a separately running baseline on port 3001 and V3_COMPARE. Run npx --no-install tsx scripts/atlas-benchmark.ts for the standalone poster comparison. Check /tools at 320, 390, 768 and 1440 pixels in both themes. Compare the station and country sources linked below the finders when refreshing the bundled snapshots. The Indian station export has conflicting location fields on SINA. Confirm against a current operator directory before restoring that field. Confirm the rights to redistribute the station dataset before release.
+From site run npm run validate:content, npm test, npm run build and npm run start. In a second terminal run npx --no-install playwright test. The optional historic comparison requires a separately running baseline on port 3001 and V3_COMPARE. Run npx --no-install tsx scripts/atlas-benchmark.ts for the standalone poster comparison. Check /tools at 320, 390, 768 and 1440 pixels in both themes. Compare the station and country sources linked below the finders when refreshing the bundled snapshots. When refreshing the station snapshot, retain the correction for SINA from [Indian Railways entry 4148](https://indianrailways.gov.in/station_name.pdf#page=139). Confirm the rights to redistribute the station dataset before release.
 
 The first five Writing archive pages remain valid, page 6 now contains the final story. Legacy pages beyond the current archive through 15 redirect to the corresponding six-entry group. Review average page experience using field data after deployment.
 
@@ -45,3 +45,18 @@ Compare two complete 28 day periods with identical Search Console property, sear
 | /videos/jLPh3DCiqkI | | | | | | | | | | |
 | /tools | | | | | | | | | | |
 | /writing/atlas-svg-benchmark | | | | | | | | | | |
+
+## M11 to M20 local release
+
+The tool collection now has 31 pages plus the directory. The additional pages are listed by the same catalog used for the sitemap and site search. Check /tools/trip-lab, /tools/meeting-overlap-finder, /tools/npm-dependency-analyzer and /tools/markdown-preview after release. Trip Lab assumes a full laptop each day and holds 20 percent of capacity in reserve. Its score counts four resource checks and four manual preparation checks. It is an illustrative plan. The workation comparison uses one daily allowance per night, so add any extra travel day separately.
+
+### Local QA
+
+Stop the old Next.js preview before rebuilding in the same directory. An active server can cache a 404 for an incoming route. Run npm ci, npm run validate:content, npm run typecheck, npm run lint, npm test and npm run build from site. Start npm run start -- --hostname 127.0.0.1 --port 3000. Run npx playwright test --workers=3 --timeout=90000 in a second terminal. The separate historical performance comparison still needs the original baseline on port 3001.
+
+### Production follow-up for the owner
+
+1. Inspect /robots.txt, /sitemap.xml, /video-sitemap.xml and /writing/feed.xml. Project visibility and video feeds can change the totals. Check that each tool has one canonical and a working social image.
+2. Confirm the intended Plausible domain and dashboard, including Tool Export, Tool Interaction, Checklist Download and Checklist Complete. The event handlers use fixed names. Verify that CDN and analytics settings respect user consent. Numeric sharing is opt-in on the battery, backpack, memory and budget calculators. File contents stay in the browser.
+3. Compare the six high-impression programming queries and the main guide separately. Use exact-page filters for /tools/trip-lab and /tools/coding-readiness-planner. Export unfiltered results as well as the old three-word subset. Use the comparison script above. Record the date each new page first appears in Search Console before assessing changes.
+4. Review the ten project exercises against actual application runs. Add genuine project captures, measured power and travel observations, and reviewed chapter times only when available. The diagrams and sample values illustrate workflows. They do not represent customer usage or a physical trip test.

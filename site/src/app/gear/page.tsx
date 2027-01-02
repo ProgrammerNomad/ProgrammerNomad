@@ -69,7 +69,9 @@ export default async function GearPage() {
         <Link href="/tools/laptop-battery-calculator">
           Estimate battery life ↗
         </Link>{" "}
-        · <Link href="/tools/travel-backpack-calculator">Weigh your bag ↗</Link>
+        · <Link href="/tools/travel-backpack-calculator">Weigh your bag ↗</Link>{" "}
+        · <Link href="/tools/power-bank-calculator">Check a power bank ↗</Link>{" "}
+        · <Link href="/tools/trip-lab">Plan the full trip ↗</Link>
       </p>
 
       <section

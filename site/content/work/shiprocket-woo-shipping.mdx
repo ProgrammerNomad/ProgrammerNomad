@@ -3,6 +3,7 @@ title: "Shiprocket WooCommerce Shipping"
 slug: "shiprocket-woo-shipping"
 summary: "WooCommerce plugin connecting stores to Shiprocket shipping workflows."
 date: "2026-02-10"
+updatedAt: "2027-01-01"
 published: true
 featured: true
 detailPage: true
@@ -28,3 +29,9 @@ Checks delivery availability and retrieves shipping rates at WooCommerce checkou
 - PHP
 - WooCommerce hooks
 - Shiprocket API integration
+
+## Verification exercise
+
+Keep the same destination and change the package from 500 g to 1 kg. Record weight, service code and amount in a local CSV with a unique test ID. If the label changes but the amount does not, inspect the quote response before treating it as a cache failure.
+
+[CSV data quality checker](/tools/csv-validator)

@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useState, useRef } from "react";
 import { tools } from "@/lib/tools";
 import css from "./tools.module.css";
 
@@ -151,7 +152,19 @@ function Readout({ value, percent }: { value: string; percent?: number }) {
   );
 }
 function Lookup({ stations }: { stations: boolean }) {
-  const [rows, set] = useState<string[][]>([]),
+  const [rows, set] = useState<string[][]>(
+      stations
+        ? [
+            ["NDLS", "NEW DELHI", "Central", "Delhi", "नई दिल्ली", "નઈ દિલ્લી"],
+            ["AGC", "AGRA CANTT", "", "Uttar Pradesh", "", ""],
+          ]
+        : [
+            ["CA", "Canada", "CAN", "+1"],
+            ["US", "United States", "USA", "+1"],
+            ["IN", "India", "IND", "+91"],
+          ],
+    ),
+    [ready, loaded] = useState(false),
     [failed, fail] = useState(false),
     [q, query] = useState(stations ? "NDLS" : "+1");
   useEffect(() => {
@@ -160,7 +173,10 @@ function Lookup({ stations }: { stations: boolean }) {
       signal: controller.signal,
     })
       .then((r) => r.json())
-      .then(set)
+      .then((data) => {
+        set(data);
+        loaded(true);
+      })
       .catch(() => {
         if (!controller.signal.aborted) fail(true);
       });
@@ -195,9 +211,9 @@ function Lookup({ stations }: { stations: boolean }) {
       <Readout
         value={
           failed
-            ? "Directory unavailable. Reload to retry."
-            : !rows.length
-              ? "Loading directory..."
+            ? "Directory unavailable. Showing sample records only."
+            : !ready
+              ? "Sample records / Loading directory..."
               : !term
                 ? "Enter a search"
                 : results.length +
@@ -312,10 +328,10 @@ function Clock() {
     </>
   );
 }
-function Panel({ slug }: { slug: string }) {
+function Panel({ slug, initial }: { slug: string; initial?: string[] }) {
   const calc = calculators[slug];
   const [values, set] = useState(
-      () => calc?.fields.map((f) => String(f[1])) ?? [],
+      () => initial ?? calc?.fields.map((f) => String(f[1])) ?? [],
     ),
     [text, update] = useState(
       slug === "json-formatter" ? '{"city":"Delhi","days":2}' : "trip-notes",
@@ -408,15 +424,19 @@ function Panel({ slug }: { slug: string }) {
   }
   if (slug === "json-formatter") {
     let output;
+    let invalid = false;
     try {
       output = JSON.stringify(
         JSON.parse(text),
         null,
         mode === "Compact" ? 0 : 2,
       );
-      if (output.length > 500000)
+      if (output.length > 500000) {
+        invalid = true;
         output = "Output too large. Use compact mode.";
+      }
     } catch (e) {
+      invalid = true;
       output = e instanceof Error ? e.message : "Invalid JSON";
     }
     return (
@@ -440,7 +460,9 @@ function Panel({ slug }: { slug: string }) {
             <option>Compact</option>
           </select>
         </label>
-        <Readout value={output} />
+        <div data-invalid={invalid}>
+          <Readout value={output} />
+        </div>
       </>
     );
   }
@@ -473,10 +495,116 @@ function Panel({ slug }: { slug: string }) {
     </>
   );
 }
+const Planner = dynamic(() => import("./Planner"));
+const Utilities = dynamic(() => import("./Utilities"));
+const formats: Record<string, string> = {
+  "csv-to-json": "output.json",
+  "json-to-typescript": "record.ts",
+  "gitignore-generator": ".gitignore",
+  "docker-compose-generator": "compose.yaml",
+  "sql-formatter": "query.sql",
+  "json-formatter": "output.json",
+  "markdown-preview": "note.md",
+};
 export default function Workbench({ slug }: { slug: string }) {
   const [reset, restart] = useState(0);
+  const panel = useRef<HTMLElement>(null);
+  const [message, notify] = useState("");
+  const shareable = [
+    "laptop-battery-calculator",
+    "travel-backpack-calculator",
+    "local-ai-memory-calculator",
+    "travel-budget-calculator",
+  ].includes(slug);
+  useEffect(() => {
+    if (!shareable) return;
+    const values = new URLSearchParams(location.hash.slice(1)).getAll("v");
+    if (
+      values.length !== calculators[slug]?.fields.length ||
+      values.some((x) => !/^\d{1,9}(\.\d{1,6})?$/.test(x))
+    )
+      return;
+    setShared(values);
+  }, [shareable, slug]);
+  const [shared, setShared] = useState<string[]>();
+
+  async function share() {
+    const params = new URLSearchParams();
+    panel.current
+      ?.querySelectorAll<HTMLInputElement>('input[type="number"]')
+      .forEach((el) => params.append("v", el.value));
+    try {
+      await navigator.clipboard.writeText(
+        location.origin + location.pathname + "#" + params.toString(),
+      );
+      notify("Link copied with numeric values");
+    } catch {
+      notify("Clipboard unavailable.");
+    }
+  }
+  const index = tools.findIndex((t) => t.slug === slug);
+  const Body =
+    index < 10
+      ? Panel
+      : [
+            "csv-to-json",
+            "csv-validator",
+            "json-to-typescript",
+            "npm-dependency-analyzer",
+            "markdown-preview",
+            "sql-formatter",
+          ].includes(slug)
+        ? Utilities
+        : Planner;
+  async function exportResult(copy: boolean) {
+    const root = panel.current!;
+    const result =
+      slug === "markdown-preview"
+        ? root.querySelector("textarea")?.value
+        : root.querySelector<HTMLElement>("[role=status]")?.innerText;
+    if (root.querySelector("[data-invalid=true]")) {
+      notify("Fix the input before exporting.");
+      return;
+    }
+    if (!result) {
+      notify("Enter data first.");
+      return;
+    }
+    const full =
+      slug === "trip-lab"
+        ? Array.from(root.querySelectorAll("label"))
+            .flatMap((l) => {
+              const el = l.querySelector<HTMLInputElement | HTMLSelectElement>(
+                "input,select",
+              );
+              return el && el.type !== "checkbox"
+                ? [l.firstChild?.textContent + " = " + el.value]
+                : [];
+            })
+            .join("\n") +
+          "\n\n" +
+          result
+        : result;
+    if (copy) {
+      try {
+        await navigator.clipboard.writeText(full);
+        notify("Copied");
+      } catch {
+        notify("Select the result to copy manually.");
+      }
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([full], { type: "text/plain" }));
+    a.download = formats[slug] || slug + ".txt";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    notify("Download requested");
+  }
   return (
     <section
+      ref={panel}
+      onChange={() => notify("")}
       data-tool={slug}
       className={css.panel}
       aria-label="Interactive tool"
@@ -486,9 +614,34 @@ export default function Workbench({ slug }: { slug: string }) {
           LOCAL /{" "}
           {String(tools.findIndex((t) => t.slug === slug) + 1).padStart(2, "0")}
         </span>
-        <button onClick={() => restart(reset + 1)}>Reset ↺</button>
+        <button
+          onClick={() => {
+            notify("");
+            restart(reset + 1);
+          }}
+        >
+          Reset ↺
+        </button>
       </div>
-      <Panel key={reset} slug={slug} />
+      {shareable ? (
+        <Panel
+          key={reset + ":" + shared?.join(",")}
+          slug={slug}
+          initial={reset ? undefined : shared}
+        />
+      ) : (
+        <Body key={reset} slug={slug} />
+      )}
+      <div className={css.actions}>
+        <button onClick={() => exportResult(true)}>Copy result</button>
+        {shareable && <button onClick={share}>Copy link with values</button>}
+        {slug !== "offline-development-checklist" && (
+          <button data-export onClick={() => exportResult(false)}>
+            Download ↓
+          </button>
+        )}
+        <small aria-live="polite">{message}</small>
+      </div>
     </section>
   );
 }

@@ -39,6 +39,64 @@ export default async function WritingTagPage({
   if (!tag) notFound();
 
   const entries = await getEntriesByTag("writing", tag);
+  const hub: Record<string, string[]> = {
+    mobile: [
+      "Test a phone over USB before debugging app sync.",
+      "android-usb-debugging",
+      "Android USB debugging assistant",
+    ],
+    git: [
+      "Create a branch or bundle before working offline.",
+      "git-command-builder",
+      "Git command builder for offline work",
+    ],
+    engineering: [
+      "Start with a disconnected rehearsal, then measure what failed.",
+      "coding-readiness-planner",
+      "Travel coding readiness planner",
+    ],
+    travel: [
+      "Turn a route into a power and data plan.",
+      "trip-lab",
+      "Trip Lab",
+    ],
+    devops: [
+      "Check when scheduled jobs run while you are away.",
+      "cron-expression-builder",
+      "Cron expression builder",
+    ],
+    ai: [
+      "Budget model weights before testing a local model.",
+      "local-ai-memory-calculator",
+      "Local AI memory calculator",
+    ],
+    docker: [
+      "Prepare the service definition before downloading images.",
+      "docker-compose-generator",
+      "Docker Compose generator",
+    ],
+    databases: [
+      "Read a query before checking its results.",
+      "sql-formatter",
+      "SQL formatter for SQLite and MySQL",
+    ],
+    gear: [
+      "Compare storage capacity with energy delivered to your laptop.",
+      "power-bank-calculator",
+      "Power bank laptop calculator",
+    ],
+    python: [
+      "Validate a sample file before importing it.",
+      "csv-validator",
+      "CSV data quality checker",
+    ],
+    javascript: [
+      "Inspect the shapes returned by your API.",
+      "json-to-typescript",
+      "JSON to TypeScript interface generator",
+    ],
+  };
+  const tip = hub[tagToParam(tag)];
 
   return (
     <Container className="py-16 md:py-24">
@@ -47,10 +105,14 @@ export default async function WritingTagPage({
       />
       <MetaLabel>WRITING / TAG</MetaLabel>
       <h1 className="mt-4 font-display text-4xl text-paper">{tag}</h1>
-      <p className="mt-5 max-w-prose">{entries[0]?.frontmatter.summary}</p>
+      <p className="mt-5 max-w-prose">
+        {tip?.[0] ?? entries[0]?.frontmatter.summary}
+      </p>
       <p className="mt-4 text-lime">
         <Link href="/writing#developer-labs">Browse exercises</Link> ·{" "}
-        <Link href="/tools">Try a tool</Link>
+        <Link href={tip ? "/tools/" + tip[1] : "/tools"}>
+          {tip?.[2] ?? "Try a tool"}
+        </Link>
       </p>
       <div className="mt-12">
         <WritingCards entries={entries} />

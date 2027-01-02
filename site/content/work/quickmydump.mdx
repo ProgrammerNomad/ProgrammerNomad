@@ -3,6 +3,7 @@ title: "QuickMyDump"
 slug: "quickmydump"
 summary: "Export and import MySQL databases in PHP 8+, with support for resuming interrupted transfers."
 date: "2026-12-20"
+updatedAt: "2027-01-01"
 published: true
 detailPage: true
 repoUrl: "https://github.com/ProgrammerNomad/QuickMyDump"
@@ -25,3 +26,9 @@ Split a sample database into a small settings table and a large table of posts. 
 ## Inside the repository
 
 The [repository root](https://github.com/ProgrammerNomad/QuickMyDump) includes `docs/screenshots`, `QuickMyDump.php`, `QuickMyImport.php`, `config.example.json` and `favicon.svg`. Read the [project README](https://github.com/ProgrammerNomad/QuickMyDump#readme) for the author’s notes.
+
+## Verification exercise
+
+Use three keys such as 10, 15 and 80. Restore into an empty test database and compare the ordered IDs and one nullable column. Matching counts alone would miss a duplicated value or a changed null.
+
+[SQL formatter for SQLite and MySQL](/tools/sql-formatter)

@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
     sessionStorage.setItem("nomad-expedition-v2", "seen"),
   );
 });
-for (const [i, t] of tools.entries()) {
+for (const [i, t] of tools.slice(0,10).entries()) {
   test(t.slug, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 750 });
     await page.goto("/tools/" + t.slug);

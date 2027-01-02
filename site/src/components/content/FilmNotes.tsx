@@ -86,6 +86,13 @@ export function FilmNotes({ id }: { id: string }) {
         · <a href={note.source}>Tourism Authority of Thailand</a>
       </p>
       <Link href={note.related}>{note.label} ↗</Link>
+      <p>
+        Planning a call around this stop?{" "}
+        <Link href="/tools/timezone-converter">
+          Convert the time in Asia/Bangkok
+        </Link>{" "}
+        and check the date at both ends.
+      </p>
     </section>
   );
 }

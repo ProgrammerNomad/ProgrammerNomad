@@ -5,27 +5,55 @@ import { indexPageMetadata } from "@/lib/seo/metadata";
 import css from "./tools.module.css";
 export const metadata = indexPageMetadata(
   "Free developer and travel tools",
-  "Plan laptop power, convert meeting times, format JSON and find railway stations with ten browser tools for developers on the road.",
+  "Plan laptop power, convert meeting times, format JSON and find railway stations with 31 browser tools for developers on the road.",
   "/tools",
 );
 export default function Tools() {
   return (
     <Container className={css.shell}>
-      <span className="atlas-meta">10 utilities / Runs locally</span>
+      <span className="atlas-meta">31 utilities / Runs locally</span>
       <h1>Developer & travel tools</h1>
       <p>
         Start with a working example. Change the inputs and see the result here
         in your browser.
       </p>
-      <div className={css.cards}>
-        {tools.map((t, i) => (
-          <Link key={t.slug} href={"/tools/" + t.slug}>
-            <span>/{String(i + 1).padStart(2, "0")} ↗</span>
-            <h2>{t.title}</h2>
-            <p>{t.summary}</p>
-          </Link>
-        ))}
-      </div>
+      <Link className={css.feature} href="/tools/trip-lab">
+        <span>Featured / Trip Lab ↗</span>
+        <h2>Can your setup handle the trip?</h2>
+        <p>Check power, data, luggage and cost. Print a plan for the road.</p>
+      </Link>
+      <nav className={css.actions} aria-label="Tool categories">
+        <a href="#planning">Trip planning</a>
+        <a href="#development">Development</a>
+        <a href="#data">Data and time</a>
+      </nav>
+      {Object.entries({
+        planning: [0, 1, 5, 6, 8, 9, 10, 11, 12, 13, 18, 19, 29],
+        development: [2, 7, 14, 15, 17, 26, 27],
+        data: [3, 4, 16, 20, 21, 22, 23, 24, 25, 28],
+      }).map(([group, ids]) => (
+        <section key={group} id={group} style={{ scrollMarginTop: "6rem" }}>
+          <h2>
+            {group === "planning"
+              ? "Trip planning"
+              : group === "development"
+                ? "Development"
+                : "Data and time"}
+          </h2>
+          <div className={css.cards}>
+            {tools.map(
+              (t, i) =>
+                ids.includes(i) && (
+                  <Link key={t.slug} href={"/tools/" + t.slug}>
+                    <span>/{String(i + 1).padStart(2, "0")} ↗</span>
+                    <h2>{t.title}</h2>
+                    <p>{t.summary}</p>
+                  </Link>
+                ),
+            )}
+          </div>
+        </section>
+      ))}
     </Container>
   );
 }

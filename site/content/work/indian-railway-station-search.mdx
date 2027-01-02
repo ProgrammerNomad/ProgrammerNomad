@@ -3,6 +3,7 @@ title: "Indian Railway Station Search"
 slug: "indian-railway-station-search"
 summary: "Next.js app to search Indian Railway stations with fast, accessible UI."
 date: "2026-02-08"
+updatedAt: "2027-01-02"
 published: true
 featured: true
 detailPage: true
@@ -16,7 +17,7 @@ cover: "/images/work/default.svg"
 
 ## Catch a station collision
 
-Search for NDLS and compare the English and Hindi labels. Both should identify New Delhi. Then look up Srinagar. The source assigns the same district to SINA and SNAR. Our finder flags the conflicting location on SINA. Verify the code on the booking before using a result.
+Search for NDLS and compare the English and Hindi labels. Both should identify New Delhi. Then look up Srinagar. The source assigns the same district to SINA and SNAR. Our finder uses the Indian Railways directory for the SINA district and state. Verify the code on the booking before using a result.
 
 [Source revision a0c8dcb7](https://github.com/ProgrammerNomad/indian-railway-station-search/tree/a0c8dcb7cf4275b1017ebe5f6c0eb0daa2f099bc) · [Try the related tool](/tools/railway-station-finder)
 
@@ -69,3 +70,7 @@ Useful next steps include testing the data-loading failure paths, measuring firs
 - Next.js App Router
 - TypeScript
 - Static-friendly data loading
+
+## Verification exercise
+
+The bundled data pairs both Srinagar rows with Bundi in the upstream snapshot. The local finder corrects SINA to Srinagar, Jammu and Kashmir using directory entry 4148. Test that the search keeps SINA and SNAR distinct even when the displayed name matches. A recent list keyed by name would lose one entry.

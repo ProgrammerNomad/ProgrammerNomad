@@ -4,6 +4,75 @@ export const projectDiagrams: Record<
   string,
   { label: string; detail: string }[]
 > = {
+  countrykit: [
+    { label: "ISO record", detail: "Use CA as the saved country key." },
+    { label: "Prefix index", detail: "Look up +1 and retain both CA and US." },
+    {
+      label: "Saved selection",
+      detail: "Resolve CA after changing the list order.",
+    },
+  ],
+  fynos: [
+    { label: "Boot sector", detail: "Boot the test image in an emulator." },
+    { label: "Kernel entry", detail: "Record when the kernel takes control." },
+    {
+      label: "Command shell",
+      detail: "Confirm that a prompt accepts keyboard input.",
+    },
+  ],
+  storefuse: [
+    {
+      label: "Store data",
+      detail: "Inspect two product records with different price fields.",
+    },
+    {
+      label: "Page model",
+      detail: "Keep a missing sale price distinct from zero.",
+    },
+    {
+      label: "Product cards",
+      detail: "Compare the displayed price with the cart.",
+    },
+  ],
+  "nomad-alarm": [
+    {
+      label: "GPS sample",
+      detail: "Replay a location outside the selected radius.",
+    },
+    { label: "Radius check", detail: "Move inside the destination boundary." },
+    {
+      label: "Arrival alert",
+      detail: "Check a repeated fix for duplicate notifications.",
+    },
+  ],
+  quickmydump: [
+    {
+      label: "Source tables",
+      detail: "Record the primary keys before export.",
+    },
+    {
+      label: "Compressed dump",
+      detail: "Keep the archive separate from the working database.",
+    },
+    {
+      label: "Restore check",
+      detail: "Compare ordered keys after restoring a test copy.",
+    },
+  ],
+  "festive-scenes": [
+    {
+      label: "Calendar date",
+      detail: "Check the configured date near midnight.",
+    },
+    {
+      label: "Scene choice",
+      detail: "Compare automatic selection with an explicit scene.",
+    },
+    {
+      label: "Footer rendering",
+      detail: "Inspect the footer with page effects turned off.",
+    },
+  ],
   laracorekit: [
     {
       label: "Module boundaries",

@@ -3,6 +3,7 @@ title: "CountryKit"
 slug: "countrykit"
 summary: "Country and region datasets for apps (mysql-country-list lineage)."
 date: "2026-03-02"
+updatedAt: "2027-01-01"
 published: true
 featured: false
 detailPage: true
@@ -27,3 +28,7 @@ A country selector and a phone prefix selector look similar but need different k
 [Build an offline country picker with CountryKit and SQLite](/writing/countrykit-offline-sqlite) to test a shared calling prefix and reopen the selected country.
 
 The [repository root](https://github.com/ProgrammerNomad/CountryKit) includes `data`, `examples`, `flags`, `packages` and `scripts`. Read the [project README](https://github.com/ProgrammerNomad/CountryKit#readme) for the author’s notes.
+
+## Verification exercise
+
+CA and US share +1. A prefix index should return both keys. Reopen a Canadian record after reversing the list order. A stable ISO key preserves the choice while a numeric list position can silently change it.

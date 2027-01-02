@@ -3,6 +3,7 @@ title: "Nomad Alarm"
 slug: "nomad-alarm"
 summary: "Choose a destination and an alert radius. This offline-first Flutter app monitors your approach using background GPS."
 date: "2026-12-20"
+updatedAt: "2027-01-01"
 published: true
 detailPage: true
 repoUrl: "https://github.com/ProgrammerNomad/Nomad-Alarm"
@@ -25,3 +26,9 @@ Picture a train approaching a station on a curved track. A radius measures dista
 ## Inside the repository
 
 The [repository root](https://github.com/ProgrammerNomad/Nomad-Alarm) includes `android`, `assets`, `docs`, `integration_test` and `ios`. Read the [project README](https://github.com/ProgrammerNomad/Nomad-Alarm#readme) for the author’s notes.
+
+## Verification exercise
+
+Replay three emulator positions just outside the radius, inside it and still inside it. Record the alert count and whether the app was in the background. Duplicate notifications on the last two fixes are a reason to inspect how the app remembers an arrival.
+
+[Android USB debugging assistant](/tools/android-usb-debugging)

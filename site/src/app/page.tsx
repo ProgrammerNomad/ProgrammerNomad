@@ -139,7 +139,7 @@ export default async function HomePage() {
             </Link>
             <p className="mt-5 text-lime">
               <Link href="/writing#developer-labs">Developer labs ↗</Link> ·{" "}
-              <Link href="/tools">Travel tools ↗</Link>
+              <Link href="/tools/trip-lab">Plan with Trip Lab ↗</Link>
             </p>
           </div>
           <div>

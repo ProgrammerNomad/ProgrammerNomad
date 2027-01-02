@@ -216,3 +216,104 @@
     transition: left 0.45s ease-out;
   }
 }
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.25rem 0;
+}
+.actions button,
+.actions a {
+  border: 1px solid var(--atlas-line);
+  padding: 0.65rem 1rem;
+  background: var(--canvas);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.feature {
+  display: block;
+  background:
+    repeating-radial-gradient(
+      ellipse at 102% 110%,
+      transparent 0 23px,
+      var(--atlas-line) 24px 25px
+    ),
+    var(--surface);
+  padding: clamp(1rem, 4vw, 3rem);
+  border-left: 3px solid var(--lime);
+  margin: 2rem 0;
+}
+.feature h2 {
+  color: var(--paper);
+}
+.score {
+  font-family: var(--font-mono);
+  text-align: center;
+  border-bottom: 1px solid var(--atlas-line);
+  padding-bottom: 0.75rem;
+}
+.land {
+  width: 100%;
+  display: block;
+}
+.panel textarea,
+.preview {
+  font: 0.92rem/1.6 var(--font-mono);
+  overflow: auto;
+  max-width: 100%;
+}
+.preview {
+  border-top: 1px solid var(--atlas-line);
+  padding: 1rem 0;
+  max-height: 32rem;
+}
+.preview ul {
+  list-style: disc inside;
+}
+.preview ol {
+  list-style: decimal inside;
+}
+.preview td,
+.preview th {
+  border: 1px solid var(--atlas-line);
+  padding: 0.5rem;
+}
+.panel input[type="file"] {
+  font-size: 0.82rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .land > g,
+  .land > path {
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .preview {
+    animation: arrive 0.25s ease-out;
+  }
+}
+@media print {
+  :global(body):has(.shell) :global(header),
+  :global(body):has(.shell) :global(footer),
+  .shell button,
+  .shell a,
+  .shell aside,
+  .actions {
+    display: none !important;
+  }
+  .shell {
+    padding: 0;
+  }
+  .layout {
+    display: block;
+  }
+  .panel {
+    break-inside: auto;
+  }
+  .screen pre {
+    max-height: none;
+  }
+  .shell h1 {
+    font-size: 2rem;
+  }
+}

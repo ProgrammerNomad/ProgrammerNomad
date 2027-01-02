@@ -16,7 +16,7 @@ function Camp() {
     </g>
   );
 }
-function Bike() {
+export function Bike() {
   return (
     <g>
       {/* Original side-profile drawing informed by the author's Yezdi reference. */}
